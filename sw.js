@@ -1,4 +1,4 @@
-const CACHE_NAME = 'roca-v1';
+const CACHE_NAME = 'roca-v2';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
