@@ -1202,10 +1202,219 @@
       text-decoration: underline;
     }
 
+    /* Toggletips minimalistas e elegantes (?) */
+    .label-with-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .heading-with-tip {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .tip-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.45rem;
+      height: 1.45rem;
+      min-width: 1.45rem;
+      min-height: 1.45rem;
+      padding: 0;
+      border-radius: 999px;
+      border: 1.5px solid var(--color-border-soft);
+      background: var(--color-surface-subtle);
+      color: var(--color-primary);
+      font-family: var(--font-family);
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    /* Área de toque expandida sem poluir o visual */
+    .tip-trigger::after {
+      content: "";
+      position: absolute;
+      inset: -0.55rem;
+    }
+    .tip-trigger:hover,
+    .tip-trigger[aria-expanded="true"] {
+      background: var(--color-primary-container);
+      border-color: var(--color-primary);
+    }
+    .tip-popover {
+      max-width: min(19.5rem, calc(100vw - 2rem));
+      padding: 0.72rem 0.9rem;
+      border-radius: 0.85rem;
+      border: 1.5px solid var(--color-primary);
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      font-family: var(--font-family);
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.45;
+      box-shadow: 0 10px 26px rgba(17, 26, 20, 0.16);
+      text-align: left;
+    }
+    .tip-popover strong {
+      display: block;
+      font-size: 0.95em;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 0.2rem;
+    }
+    :root[data-theme="dark"] .tip-popover {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    @supports (position-area: block-start) {
+      .tip-popover {
+        inset: auto;
+        margin: 0 0 0.45rem 0;
+        position-area: block-start;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      }
+    }
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    /* Cabeçalho de gaveta com botão ? irmão (sem aninhar <button> em <button>) */
+    .drawer-header-row {
+      display: flex;
+      align-items: center;
+      background: var(--color-surface);
+    }
+    .drawer-header-row .drawer-heading {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+    }
+    .drawer-tip-wrap {
+      padding-right: 0.9rem;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Palco e tooltip didático do gráfico SVG */
+    .chart-stage {
+      position: relative;
+    }
+    .chart-hit {
+      cursor: pointer;
+      outline: none;
+    }
+    .chart-hit .chart-guide {
+      opacity: 0;
+    }
+    .chart-hit .chart-band {
+      fill: transparent;
+    }
+    .chart-hit:hover .chart-band,
+    .chart-hit:focus-visible .chart-band,
+    .chart-hit.active .chart-band {
+      fill: var(--color-primary-container);
+      fill-opacity: 0.45;
+    }
+    .chart-hit:hover .chart-guide,
+    .chart-hit:focus-visible .chart-guide,
+    .chart-hit.active .chart-guide {
+      opacity: 0.7;
+    }
+    .chart-hit:focus-visible .chart-band {
+      stroke: var(--focus-ring);
+      stroke-width: 2;
+    }
+    .chart-tooltip {
+      position: absolute;
+      z-index: 20;
+      width: min(19rem, calc(100% - 0.5rem));
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.85rem;
+      border: 1.5px solid var(--color-primary);
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      box-shadow: 0 10px 26px rgba(17, 26, 20, 0.16);
+      font-size: 0.88rem;
+      line-height: 1.42;
+    }
+    .chart-tooltip[hidden] {
+      display: none;
+    }
+    :root[data-theme="dark"] .chart-tooltip {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .chart-tooltip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .chart-tooltip-title {
+      font-weight: 800;
+      font-size: 0.96em;
+      color: var(--color-primary);
+    }
+    .chart-tooltip-close {
+      position: relative;
+      border: 1px solid var(--color-border-soft);
+      background: var(--color-surface-subtle);
+      color: var(--color-text-primary);
+      border-radius: 999px;
+      width: 1.55rem;
+      height: 1.55rem;
+      padding: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .chart-tooltip-close::after {
+      content: "";
+      position: absolute;
+      inset: -0.45rem;
+    }
+    .chart-tooltip-delta {
+      margin: 0 0 0.28rem 0;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+    .chart-tooltip-reason {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+    .chart-tooltip-tip {
+      margin: 0.35rem 0 0 0;
+      padding-top: 0.32rem;
+      border-top: 1px solid var(--color-border-subtle);
+      font-size: 0.9em;
+      font-weight: 700;
+      color: var(--color-ok-fg);
+    }
+    .chart-tooltip-tip.warn {
+      color: var(--color-warn-fg);
+    }
+    .chart-tooltip-tip.alert {
+      color: var(--color-alert-fg);
+    }
+
     @media (forced-colors: active) {
       .card, .drawer-card, .kpi-item, .main-tab, .crop-btn, .soil-chip, .btn,
       .pillar-card, .day-card, .enso-step, .news-item, .peer-card,
-      .quick-banner, .watchout-box, .peer-idea-box, .badge, .install-banner, .footer-note {
+      .quick-banner, .watchout-box, .peer-idea-box, .badge, .install-banner, .footer-note,
+      .tip-trigger, .tip-popover, .chart-tooltip {
         border: 2px solid CanvasText;
       }
       .main-tab.active, .crop-btn.active, .soil-chip.active, .btn-primary {
@@ -1381,7 +1590,11 @@
             <span id="kpi-cond" class="kpi-sub">Referência INMET</span>
           </div>
           <div class="kpi-item">
-            <span id="kpi-rain-label" class="kpi-label">Chuva (próx. 3 dias)</span>
+            <span class="label-with-tip">
+              <span id="kpi-rain-label" class="kpi-label">Chuva (próx. 3 dias)</span>
+              <button type="button" class="tip-trigger" interestfor="tip-chuva" popovertarget="tip-chuva" popovertargetaction="show" aria-label="Entender milímetros de chuva">?</button>
+              <span id="tip-chuva" class="tip-popover" popover="hint"><strong>O que significa “mm”?</strong>Cada 1 mm equivale a 1 litro de água por metro quadrado. Acima de 20 mm em 3 dias, a terra já fica bem molhada.</span>
+            </span>
             <span id="kpi-hum" class="kpi-value warn">70%–100%</span>
             <span id="kpi-hum-sub" class="kpi-sub">Umidade do ar</span>
           </div>
@@ -1391,7 +1604,11 @@
             <span id="kpi-rule-sub" class="kpi-sub">Veja a cultura abaixo</span>
           </div>
           <div class="kpi-item">
-            <span class="kpi-label">Pulverizar / Adubar</span>
+            <span class="label-with-tip">
+              <span class="kpi-label">Pulverizar / Adubar</span>
+              <button type="button" class="tip-trigger" interestfor="tip-pulverizar" popovertarget="tip-pulverizar" popovertargetaction="show" aria-label="Entender janela para pulverizar ou adubar">?</button>
+              <span id="tip-pulverizar" class="tip-popover" popover="hint"><strong>Como calculamos</strong>Cruza chuva e vento de hoje: chuva lava o produto e vento acima de 20 km/h carrega a calda para fora da folha.</span>
+            </span>
             <span id="kpi-spray" class="kpi-value alert">Observar</span>
             <span id="kpi-spray-sub" class="kpi-sub">Checando chuva e vento</span>
           </div>
@@ -1427,7 +1644,11 @@
           </div>
 
           <div class="soil-bar" role="group" aria-labelledby="soil-question">
-            <span id="soil-question" class="soil-label">Como está a terra aí hoje?</span>
+            <span class="soil-label label-with-tip">
+              <span id="soil-question">Como está a terra aí hoje?</span>
+              <button type="button" class="tip-trigger" interestfor="tip-solo" popovertarget="tip-solo" popovertargetaction="show" aria-label="Como saber o estado da terra com a mão">?</button>
+              <span id="tip-solo" class="tip-popover" popover="hint"><strong>Teste da mão</strong>Aperte um punhado de terra: se escorrer barro, está <em>encharcado</em>; se formar bolinha sem pingar, está <em>úmido</em>; se esfarelar seca, está <em>secando</em>.</span>
+            </span>
             <p id="soil-suggestion-note" class="soil-note" hidden></p>
             <button class="soil-chip active" data-soil="encharcado" type="button" aria-pressed="true">
               <span aria-hidden="true">🌧️</span> Choveu forte / encharcado
@@ -1449,7 +1670,11 @@
         <section class="card" aria-labelledby="sec-clima">
           <div class="section-head">
             <div class="section-head-text">
-              <h2 id="sec-clima" class="section-title">2. Clima dos Próximos 5 Dias em Divinópolis</h2>
+              <div class="heading-with-tip">
+                <h2 id="sec-clima" class="section-title">2. Clima dos Próximos 5 Dias em Divinópolis</h2>
+                <button type="button" class="tip-trigger" interestfor="tip-grafico" popovertarget="tip-grafico" popovertargetaction="show" aria-label="Como ler o gráfico do tempo">?</button>
+                <span id="tip-grafico" class="tip-popover" popover="hint"><strong>Como ler o gráfico</strong>Linha laranja = calor da tarde (máxima). Linha verde = frio da madrugada (mínima). Barras azuis = chuva ou umidade. Toque em um dia para saber o porquê da virada.</span>
+              </div>
               <p id="chart-caption" class="section-sub">Temperatura (°C) e chuva prevista (mm) ou umidade do ar (%).</p>
             </div>
           </div>
@@ -1460,11 +1685,14 @@
               <span class="legend-item"><span class="legend-swatch" style="background: var(--chart-min);"></span> Mínima (°C)</span>
               <span class="legend-item"><span class="legend-swatch bar" style="background: var(--chart-bar-fill); border: 1px solid var(--chart-bar);"></span> <span id="legend-bar-label">Chuva prevista (mm)</span></span>
             </div>
-            <div class="chart-scroll" role="region" aria-label="Gráfico de temperatura e chuva ou umidade dos próximos dias" tabindex="0">
-              <svg id="weather-svg" viewBox="0 0 540 270" role="img" aria-label="Gráfico de temperatura máxima, mínima e chuva para Divinópolis"></svg>
+            <div class="chart-stage">
+              <div class="chart-scroll" role="region" aria-label="Gráfico de temperatura e chuva ou umidade dos próximos dias" tabindex="0">
+                <svg id="weather-svg" viewBox="0 0 540 270" role="img" aria-label="Gráfico de temperatura máxima, mínima e chuva para Divinópolis"></svg>
+              </div>
+              <div id="chart-tooltip" class="chart-tooltip" role="region" aria-live="polite" aria-label="Explicação da variação do dia" hidden></div>
             </div>
             <figcaption class="chart-figcaption">
-              Os números ficam escritos direto nos pontos para facilitar a leitura no sol.
+              Os números ficam direto nos pontos. Toque ou passe o mouse em um dia para entender por que a linha sobe ou desce.
             </figcaption>
           </figure>
 
@@ -1525,15 +1753,21 @@
           </section>
 
           <section class="drawer-card" aria-labelledby="drawer-heading-elnino">
-            <h2 id="drawer-heading-elnino" class="drawer-heading">
-              <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-body-elnino">
-                <span class="drawer-toggle-main">
-                  <span><span aria-hidden="true">🌎</span> El Niño e Clima dos Próximos Meses</span>
-                  <span id="enso-badge" class="badge badge-warn">Forte (+2,3°C)</span>
-                </span>
-                <span class="drawer-chevron" aria-hidden="true">Abrir ▾</span>
-              </button>
-            </h2>
+            <div class="drawer-header-row">
+              <h2 id="drawer-heading-elnino" class="drawer-heading">
+                <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-body-elnino">
+                  <span class="drawer-toggle-main">
+                    <span><span aria-hidden="true">🌎</span> El Niño e Clima dos Próximos Meses</span>
+                    <span id="enso-badge" class="badge badge-warn">Forte (+2,3°C)</span>
+                  </span>
+                  <span class="drawer-chevron" aria-hidden="true">Abrir ▾</span>
+                </button>
+              </h2>
+              <div class="drawer-tip-wrap">
+                <button type="button" class="tip-trigger" interestfor="tip-elnino" popovertarget="tip-elnino" popovertargetaction="show" aria-label="O que é El Niño">?</button>
+                <span id="tip-elnino" class="tip-popover" popover="hint"><strong>O que é El Niño?</strong>É o aquecimento das águas do Oceano Pacífico. Quando fica forte, muda o ritmo de calor e de pancadas de chuva em Minas Gerais.</span>
+              </div>
+            </div>
             <div id="drawer-body-elnino" class="drawer-body" hidden>
               <p id="enso-subtitle" class="section-sub"></p>
               <div id="enso-grid" class="enso-grid"></div>
@@ -1586,7 +1820,11 @@
       <div id="tab-diario" class="tab-panel hidden" role="tabpanel" aria-labelledby="main-tab-diario">
         <section class="newspaper-masthead" aria-labelledby="diario-titulo">
           <div id="diario-kicker" class="masthead-kicker">Edição diária • Atualizado todo dia às 05h</div>
-          <h2 id="diario-titulo" class="masthead-title">Jornal do Dia</h2>
+          <div class="heading-with-tip">
+            <h2 id="diario-titulo" class="masthead-title">Jornal do Dia</h2>
+            <button type="button" class="tip-trigger" interestfor="tip-resumo-diario" popovertarget="tip-resumo-diario" popovertargetaction="show" aria-label="Como funciona o Resumo do Jornal do Dia">?</button>
+            <span id="tip-resumo-diario" class="tip-popover" popover="hint"><strong>Como usar o Resumo (5)</strong>Mostra 1 destaque de cada assunto para ler rápido no café. Toque em qualquer tema abaixo para ver as 3 notícias daquele assunto.</span>
+          </div>
           <p class="masthead-desc">
             Filtro diário do que aconteceu de mais importante em <strong>Agricultura, Política, Futebol, Geopolítica e Curiosidades</strong> — sem precisar procurar. Começa no <strong>Resumo (5)</strong> com 1 destaque por assunto.
           </p>
@@ -2474,6 +2712,169 @@
       }
 
       /* Gráfico vetorial SVG inline (5 dias inteiros no celular) */
+      let activeChartDayIdx = null;
+      let chartTooltipPinned = false;
+      let chartHideTimer = null;
+
+      function explainDayTrend(days, idx, live) {
+        const cur = days[idx];
+        const prev = idx > 0 ? days[idx - 1] : null;
+        const next = idx < days.length - 1 ? days[idx + 1] : null;
+
+        const isRainy = (d) => {
+          if (!d) return false;
+          if (live) return (d.rainMm || 0) >= 3 || (d.rainProb || 0) >= 50;
+          return /chuva|trovoada|pancada/i.test(d.cond || '') || (d.humMin != null && d.humMin >= 70);
+        };
+
+        let deltaLine = '';
+        let reason = '';
+        let practical = '';
+        let practicalTone = '';
+
+        if (!prev) {
+          const tempStr = cur.max != null ? `${cur.min}°–${cur.max}°C` : `mín. ${cur.min}°C`;
+          const waterStr = live
+            ? `${Math.round(cur.rainMm || 0)} mm`
+            : (cur.humMin != null ? `umidade mín. ${cur.humMin}%` : cur.cond);
+          deltaLine = `Ponto de partida: ${tempStr} • ${waterStr}`;
+          if (next && cur.max != null && next.max != null && next.max - cur.max <= -2) {
+            reason = 'Nos próximos dias a máxima cai com mais nuvens e chuva segurando o sol.';
+          } else if (next && cur.max != null && next.max - cur.max >= 2) {
+            reason = 'A tendência é esquentar mais nos próximos dias com sol mais aberto.';
+          } else if (isRainy(cur)) {
+            reason = 'Dia mais fechado e úmido, o que ameniza o pico de calor da tarde.';
+          } else {
+            reason = 'Tempo firme na partida; observe abaixo quando entra chuva ou virada.';
+          }
+        } else {
+          const dMax = (cur.max != null && prev.max != null) ? (cur.max - prev.max) : null;
+          const dMin = (cur.min != null && prev.min != null) ? (cur.min - prev.min) : null;
+          const prevRain = live ? (prev.rainMm || 0) : 0;
+          const curRain = live ? (cur.rainMm || 0) : 0;
+          const humRose = !live && cur.humMin != null && prev.humMin != null && cur.humMin > prev.humMin;
+
+          if (dMax !== null && dMax <= -2) {
+            deltaLine = `↘ Máxima caiu ${Math.abs(dMax)}°C (${prev.max}° → ${cur.max}°)`;
+            if (isRainy(cur) || curRain > prevRain || humRose) {
+              reason = 'Mais nuvens e chuva barram o sol forte, deixando o ar mais fresco e úmido.';
+            } else {
+              reason = 'Céu mais nublado ou entrada de ar fresco alivia o calor da tarde.';
+            }
+          } else if (dMax !== null && dMax >= 2) {
+            deltaLine = `↗ Máxima subiu ${dMax}°C (${prev.max}° → ${cur.max}°)`;
+            if (!isRainy(cur) || curRain < prevRain) {
+              reason = 'Menos nuvens e pouca chuva deixam o sol esquentar mais durante a tarde.';
+            } else {
+              reason = 'Ar mais abafado eleva a temperatura mesmo com chance de pancadas.';
+            }
+          } else if (dMax === null && dMin !== null && Math.abs(dMin) >= 2) {
+            if (dMin > 0) {
+              deltaLine = `↗ Mínima subiu ${dMin}°C (${prev.min}° → ${cur.min}°)`;
+              reason = 'Tempo encoberto segura o calor da noite, deixando a madrugada menos fria.';
+            } else {
+              deltaLine = `↘ Mínima caiu ${Math.abs(dMin)}°C (${prev.min}° → ${cur.min}°)`;
+              reason = 'Céu mais limpo ou passagem de chuva ajuda a refrescar a madrugada.';
+            }
+          } else if (dMin !== null && dMin >= 2) {
+            deltaLine = `↗ Mínima subiu ${dMin}°C (${prev.min}° → ${cur.min}°)`;
+            reason = 'Nuvens à noite seguram o calor perto do chão e a madrugada esfria menos.';
+          } else if (dMin !== null && dMin <= -2) {
+            deltaLine = `↘ Mínima caiu ${Math.abs(dMin)}°C (${prev.min}° → ${cur.min}°)`;
+            reason = 'Noite mais aberta ou chuva recente refresca o início da manhã.';
+          } else if (live && curRain >= 5 && prevRain < 5) {
+            deltaLine = `→ Calor parecido, mas chuva sobe (${Math.round(curRain)} mm)`;
+            reason = 'Nuvens mais carregadas chegam com o ar ainda quente — atenção a pancadas.';
+          } else if (humRose && cur.humMin - prev.humMin >= 10) {
+            deltaLine = `→ Umidade subiu (${prev.humMin}% → ${cur.humMin}%)`;
+            reason = 'Mais vapor no ar com pouca variação no termômetro deixa o dia abafado.';
+          } else {
+            const tempStr = cur.max != null ? `${cur.min}°–${cur.max}°C` : `mín. ${cur.min}°C`;
+            deltaLine = `→ Temperaturas estáveis (${tempStr})`;
+            reason = 'Tempo parecido com o dia anterior, sem virada brusca na região.';
+          }
+        }
+
+        if (live && (cur.rainMm || 0) >= 10) {
+          practical = 'Muita chuva: segurar rega e checar drenagem.';
+          practicalTone = 'alert';
+        } else if (!live && cur.humMin != null && cur.humMin >= 80) {
+          practical = 'Umidade muito alta: atenção a fungos nas folhas.';
+          practicalTone = 'alert';
+        } else if (live && (cur.rainMm || 0) < 2 && (cur.max || 0) >= 31) {
+          practical = 'Calor seco: prefira regar bem cedo ou à tardinha.';
+          practicalTone = 'warn';
+        } else if (isRainy(cur)) {
+          practical = 'Chance de chuva: evite adubar ou pulverizar na véspera.';
+          practicalTone = 'warn';
+        } else {
+          practical = 'Tempo firme: boa janela para tratos leves cedo.';
+          practicalTone = '';
+        }
+
+        return {
+          label: cur.label,
+          deltaLine,
+          reason,
+          practical,
+          practicalTone
+        };
+      }
+
+      function hideChartTooltip() {
+        const box = document.getElementById('chart-tooltip');
+        if (box) box.hidden = true;
+        activeChartDayIdx = null;
+        chartTooltipPinned = false;
+        document.querySelectorAll('#weather-svg .chart-hit.active').forEach((g) => g.classList.remove('active'));
+      }
+
+      function showChartTooltip(idx, pinned) {
+        const svg = document.getElementById('weather-svg');
+        const box = document.getElementById('chart-tooltip');
+        const stage = svg ? svg.closest('.chart-stage') : null;
+        if (!svg || !box || !stage) return;
+
+        const days = forecast.slice(0, 5);
+        if (!days[idx]) return;
+        const info = explainDayTrend(days, idx, isLiveMode);
+        activeChartDayIdx = idx;
+        if (pinned) chartTooltipPinned = true;
+
+        document.querySelectorAll('#weather-svg .chart-hit').forEach((g) => {
+          g.classList.toggle('active', Number(g.dataset.dayIndex) === idx);
+        });
+
+        box.innerHTML = `
+          <div class="chart-tooltip-head">
+            <span class="chart-tooltip-title">${escapeHtml(info.label)}</span>
+            <button type="button" class="chart-tooltip-close" aria-label="Fechar explicação">×</button>
+          </div>
+          <p class="chart-tooltip-delta">${escapeHtml(info.deltaLine)}</p>
+          <p class="chart-tooltip-reason">${escapeHtml(info.reason)}</p>
+          <p class="chart-tooltip-tip ${info.practicalTone}">${escapeHtml(info.practical)}</p>
+        `;
+        box.hidden = false;
+        const closeBtn = box.querySelector('.chart-tooltip-close');
+        if (closeBtn) closeBtn.addEventListener('click', () => hideChartTooltip());
+
+        // Posicionar de forma responsiva e clampeada dentro do palco do gráfico
+        const stageRect = stage.getBoundingClientRect();
+        const svgRect = svg.getBoundingClientRect();
+        const boxW = box.offsetWidth || 260;
+        const boxH = box.offsetHeight || 110;
+        const sliceW = svgRect.width / Math.max(days.length, 1);
+        const centerX = (svgRect.left - stageRect.left) + sliceW * (idx + 0.5);
+        let left = centerX - boxW / 2;
+        left = Math.max(4, Math.min(stageRect.width - boxW - 4, left));
+
+        // Coloca logo acima do ponto ou abaixo se não couber
+        const top = Math.max(4, (svgRect.top - stageRect.top) - boxH + 28);
+        const showBelow = stageRect.height > 200 && top < 10;
+        box.style.left = `${Math.round(left)}px`;
+        box.style.top = showBelow ? `${Math.round(stageRect.height - boxH - 6)}px` : `${Math.round(top)}px`;
+      }
+
       function renderChart() {
         const svg = document.getElementById('weather-svg');
         if (!svg) return;
@@ -2569,6 +2970,20 @@
         const rightLabel = isLiveMode ? 'mm' : '%';
         parts.push(`<text x="${W - padR + 6}" y="${padT + plotH + 45}" text-anchor="start" font-size="12" font-weight="700" fill="var(--chart-bar)">${rightLabel}</text>`);
 
+        // Zonas interativas por dia (toque, hover e teclado) explicando subidas/descidas
+        const sliceW = plotW / n;
+        days.forEach((d, i) => {
+          const sx = padL + sliceW * i;
+          const cx = xAt(i);
+          const info = explainDayTrend(days, i, isLiveMode);
+          parts.push(
+            `<g class="chart-hit" data-day-index="${i}" tabindex="0" role="button" aria-label="${escapeHtml(d.label + ': ' + info.deltaLine + '. ' + info.reason)}">` +
+              `<rect class="chart-band" x="${sx.toFixed(1)}" y="${padT - 20}" width="${sliceW.toFixed(1)}" height="${plotH + 74}" rx="8"/>` +
+              `<line class="chart-guide" x1="${cx.toFixed(1)}" y1="${padT - 8}" x2="${cx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="3 3"/>` +
+            `</g>`
+          );
+        });
+
         const legendBar = document.getElementById('legend-bar-label');
         if (legendBar) legendBar.textContent = isLiveMode ? 'Chuva prevista (mm)' : 'Umidade mín. (%)';
 
@@ -2580,6 +2995,40 @@
 
         svg.setAttribute('aria-label', `Previsão em Divinópolis: ${ariaSummary}`);
         svg.innerHTML = parts.join('');
+        hideChartTooltip();
+
+        svg.querySelectorAll('.chart-hit').forEach((g) => {
+          const idx = Number(g.dataset.dayIndex);
+          g.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'touch') return;
+            clearTimeout(chartHideTimer);
+            if (!chartTooltipPinned || activeChartDayIdx !== idx) {
+              showChartTooltip(idx, false);
+            }
+          });
+          g.addEventListener('pointerleave', (e) => {
+            if (e.pointerType === 'touch' || chartTooltipPinned) return;
+            clearTimeout(chartHideTimer);
+            chartHideTimer = setTimeout(() => hideChartTooltip(), 180);
+          });
+          g.addEventListener('focus', () => showChartTooltip(idx, false));
+          g.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (chartTooltipPinned && activeChartDayIdx === idx) {
+              hideChartTooltip();
+            } else {
+              showChartTooltip(idx, true);
+            }
+          });
+          g.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              showChartTooltip(idx, true);
+            } else if (e.key === 'Escape') {
+              hideChartTooltip();
+            }
+          });
+        });
       }
 
       function weatherCodeToPt(code) {
@@ -2859,6 +3308,141 @@
         }
       }
 
+      /* Toggletips acessíveis (popover="hint" + fallback auto + aria-expanded via toggle capture) */
+      function bindToggletips() {
+        const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+        const supportsAnchor = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('position-area: block-start');
+
+        // Fallback: se `popover="hint"` não for suportado, promover toggletip para `auto` em beforetoggle
+        if (supportsPopover) {
+          const probe = document.createElement('div');
+          probe.popover = 'hint';
+          if (probe.popover !== 'hint') {
+            document.addEventListener('beforetoggle', (e) => {
+              const target = e.target;
+              if (!target || !target.id) return;
+              const isHint = target.getAttribute('popover') === 'hint';
+              const hasTrigger = document.querySelector(`[popovertarget="${CSS.escape(target.id)}"]`);
+              if (e.newState === 'open' && isHint && hasTrigger) {
+                target.popover = 'auto';
+              }
+            }, true);
+          }
+        }
+
+        const triggers = Array.from(document.querySelectorAll('.tip-trigger[interestfor]'));
+        triggers.forEach((btn) => {
+          const tipId = btn.getAttribute('interestfor');
+          const tip = tipId ? document.getElementById(tipId) : null;
+          if (!tip) return;
+          if (!tip.hasAttribute('role')) tip.setAttribute('role', 'tooltip');
+          if (!btn.hasAttribute('aria-expanded')) {
+            const openNow = supportsPopover && tip.matches(':popover-open');
+            btn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
+          }
+
+          if (!supportsPopover) {
+            // Fallback simples para navegadores bem antigos sem Popover API
+            tip.hidden = true;
+            tip.style.position = 'fixed';
+            tip.style.zIndex = '50';
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const willShow = tip.hidden;
+              document.querySelectorAll('.tip-popover').forEach((p) => { p.hidden = true; });
+              triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+              if (willShow) {
+                tip.hidden = false;
+                const r = btn.getBoundingClientRect();
+                const left = Math.max(12, Math.min(window.innerWidth - tip.offsetWidth - 12, r.left - tip.offsetWidth / 2 + r.width / 2));
+                const top = r.top - tip.offsetHeight - 8 >= 12 ? r.top - tip.offsetHeight - 8 : r.bottom + 8;
+                tip.style.left = `${Math.round(left)}px`;
+                tip.style.top = `${Math.round(top)}px`;
+                btn.setAttribute('aria-expanded', 'true');
+              }
+            });
+          } else {
+            // Hover WCAG 1.4.13 em desktop (funciona mesmo onde interestfor ainda não existe)
+            let hideTimer = null;
+            const openHint = () => {
+              clearTimeout(hideTimer);
+              if (!tip.matches(':popover-open') && tip.showPopover) {
+                try { tip.showPopover(); } catch (e) {}
+              }
+            };
+            const closeHintSoon = () => {
+              clearTimeout(hideTimer);
+              hideTimer = setTimeout(() => {
+                if (tip.matches(':popover-open') && tip.hidePopover) {
+                  try { tip.hidePopover(); } catch (e) {}
+                }
+              }, 160);
+            };
+            btn.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') openHint(); });
+            btn.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') closeHintSoon(); });
+            tip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+            tip.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') closeHintSoon(); });
+
+            // Posicionamento fallback manual quando CSS Anchor Positioning não existir
+            if (!supportsAnchor) {
+              tip.addEventListener('toggle', (e) => {
+                if (e.newState !== 'open') return;
+                const r = btn.getBoundingClientRect();
+                tip.style.inset = 'auto';
+                tip.style.margin = '0';
+                const left = Math.max(12, Math.min(window.innerWidth - tip.offsetWidth - 12, r.left + r.width / 2 - tip.offsetWidth / 2));
+                const topAbove = r.top - tip.offsetHeight - 8;
+                const top = topAbove >= 12 ? topAbove : Math.min(window.innerHeight - tip.offsetHeight - 12, r.bottom + 8);
+                tip.style.left = `${Math.round(left)}px`;
+                tip.style.top = `${Math.round(top)}px`;
+              });
+            }
+          }
+        });
+
+        // Sincronizar aria-expanded via captura do evento toggle (não borbulha)
+        if (supportsPopover) {
+          document.addEventListener('toggle', (e) => {
+            const target = e.target;
+            if (!target || !target.id || !target.classList.contains('tip-popover')) return;
+            const isOpen = e.newState === 'open';
+            document.querySelectorAll(`.tip-trigger[interestfor="${CSS.escape(target.id)}"]`).forEach((btn) => {
+              btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+          }, true);
+        } else {
+          document.addEventListener('click', () => {
+            document.querySelectorAll('.tip-popover').forEach((p) => { p.hidden = true; });
+            triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+          });
+        }
+
+        // Fechar tooltip do gráfico ao clicar fora, sair com mouse ou apertar Escape
+        const chartTipBox = document.getElementById('chart-tooltip');
+        if (chartTipBox) {
+          chartTipBox.addEventListener('pointerenter', () => clearTimeout(chartHideTimer));
+          chartTipBox.addEventListener('pointerleave', (e) => {
+            if (e.pointerType === 'touch' || chartTooltipPinned) return;
+            clearTimeout(chartHideTimer);
+            chartHideTimer = setTimeout(() => hideChartTooltip(), 180);
+          });
+        }
+        document.addEventListener('click', (e) => {
+          const box = document.getElementById('chart-tooltip');
+          if (!box || box.hidden) return;
+          if (!e.target.closest('.chart-stage')) hideChartTooltip();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            hideChartTooltip();
+            if (!supportsPopover) {
+              document.querySelectorAll('.tip-popover').forEach((p) => { p.hidden = true; });
+              triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+            }
+          }
+        });
+      }
+
       /* Gavetas recolhíveis acessíveis */
       function bindDrawers() {
         document.querySelectorAll('.drawer-toggle').forEach((btn) => {
@@ -2925,6 +3509,7 @@
         }
 
         bindDrawers();
+        bindToggletips();
 
         function activateCrop(btn) {
           selectedCrop = btn.dataset.crop;
