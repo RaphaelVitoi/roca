@@ -10,7 +10,8 @@
   <meta name="description" content="Clima em Divinópolis (MG), alertas para milho, mamão e abacate, caderninho offline e jornal dos pequenos produtores.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
   <title>Painel da Roça — Divinópolis (MG)</title>
   <style>
     /* Tokens de cor em hex puro (compatível com Android/Chrome mais antigos).
@@ -452,6 +453,9 @@
       font-size: 0.8em;
       font-weight: 500;
       opacity: 0.94;
+    }
+    .tab-label-short {
+      display: none;
     }
 
     .tab-panel {
@@ -1215,8 +1219,56 @@
     }
 
     @media (max-width: 52rem) {
+      .app {
+        gap: 0.8rem;
+        padding-top: max(0.65rem, env(safe-area-inset-top, 0px));
+      }
+      .topbar {
+        gap: 0.5rem;
+        padding-bottom: 0.6rem;
+      }
+      .brand h1 {
+        font-size: 1.32em;
+        margin-bottom: 0.1rem;
+      }
+      .brand p {
+        font-size: 0.86em;
+      }
+      .top-actions {
+        gap: 0.35rem;
+      }
+      .top-actions .btn {
+        min-block-size: 2.75rem;
+        padding: 0.45rem 0.72rem;
+        font-size: 0.84em;
+      }
+      .status-pill {
+        padding: 0.32rem 0.65rem;
+        font-size: 0.78em;
+      }
       .main-nav {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.45rem;
+      }
+      .main-tab {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-block-size: 3.5rem;
+        padding: 0.48rem 0.3rem;
+        gap: 0.18rem;
+        font-size: 0.84em;
+      }
+      .main-tab-icon {
+        font-size: 1.3em;
+      }
+      .main-tab-sub,
+      .tab-label-full {
+        display: none;
+      }
+      .tab-label-short {
+        display: inline;
       }
     }
 
@@ -1278,24 +1330,27 @@
     </header>
 
     <nav class="main-nav" role="tablist" aria-label="Abas principais">
-      <button id="main-tab-roca" class="main-tab active" data-tab="roca" type="button" role="tab" aria-selected="true" aria-controls="tab-roca" tabindex="0">
+      <button id="main-tab-roca" class="main-tab active" data-tab="roca" type="button" role="tab" aria-selected="true" aria-controls="tab-roca" aria-label="Minha Roça Hoje" tabindex="0">
         <span class="main-tab-icon" aria-hidden="true">🌱</span>
         <span class="main-tab-body">
-          <span>Minha Roça Hoje</span>
+          <span class="tab-label-full">Minha Roça Hoje</span>
+          <span class="tab-label-short">Roça</span>
           <span class="main-tab-sub">Resumo, milho, mamão, abacate e 5 dias</span>
         </span>
       </button>
-      <button id="main-tab-jornal" class="main-tab" data-tab="jornal" type="button" role="tab" aria-selected="false" aria-controls="tab-jornal" tabindex="-1">
+      <button id="main-tab-jornal" class="main-tab" data-tab="jornal" type="button" role="tab" aria-selected="false" aria-controls="tab-jornal" aria-label="Jornal dos Pequenos Produtores" tabindex="-1">
         <span class="main-tab-icon" aria-hidden="true">📰</span>
         <span class="main-tab-body">
-          <span>Jornal dos Pequenos Produtores</span>
+          <span class="tab-label-full">Jornal dos Pequenos Produtores</span>
+          <span class="tab-label-short">Produtores</span>
           <span class="main-tab-sub">Histórias práticas em MG e no mundo</span>
         </span>
       </button>
-      <button id="main-tab-diario" class="main-tab" data-tab="diario" type="button" role="tab" aria-selected="false" aria-controls="tab-diario" tabindex="-1">
+      <button id="main-tab-diario" class="main-tab" data-tab="diario" type="button" role="tab" aria-selected="false" aria-controls="tab-diario" aria-label="Jornal do Dia" tabindex="-1">
         <span class="main-tab-icon" aria-hidden="true">🗞️</span>
         <span class="main-tab-body">
-          <span>Jornal do Dia</span>
+          <span class="tab-label-full">Jornal do Dia</span>
+          <span class="tab-label-short">Jornal</span>
           <span class="main-tab-sub">Agro, Política, Futebol, Mundo e Curiosidades</span>
         </span>
       </button>
@@ -1991,8 +2046,26 @@
         return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
       }
 
-      /* Leitura em voz alta (pt-BR) */
+      /* Leitura em voz alta (pt-BR) com pré-carregamento via voiceschanged */
       const speechSupported = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+      let cachedPtVoice = null;
+
+      function refreshPtVoice() {
+        if (!speechSupported || !window.speechSynthesis.getVoices) return;
+        const voices = window.speechSynthesis.getVoices() || [];
+        cachedPtVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('pt-br'))
+          || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('pt'))
+          || null;
+      }
+
+      if (speechSupported) {
+        refreshPtVoice();
+        if (typeof window.speechSynthesis.addEventListener === 'function') {
+          window.speechSynthesis.addEventListener('voiceschanged', refreshPtVoice);
+        } else if ('onvoiceschanged' in window.speechSynthesis) {
+          window.speechSynthesis.onvoiceschanged = refreshPtVoice;
+        }
+      }
 
       function resetSpeakButtons() {
         document.querySelectorAll('.speak-btn').forEach((btn) => {
@@ -2021,10 +2094,8 @@
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'pt-BR';
         utterance.rate = 0.94;
-        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-        const ptVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('pt-br'))
-          || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('pt'));
-        if (ptVoice) utterance.voice = ptVoice;
+        if (!cachedPtVoice) refreshPtVoice();
+        if (cachedPtVoice) utterance.voice = cachedPtVoice;
 
         utterance.onend = () => resetSpeakButtons();
         utterance.onerror = () => resetSpeakButtons();
@@ -2202,7 +2273,7 @@
                 <span>${escapeHtml(item.date || '')}</span>
               </div>
               <h3 class="news-title">${escapeHtml(item.title || '')}</h3>
-              <p class="news-summary">${escapeHtml(item.body || '')}</p>
+              ${item.body && item.body.trim() ? `<p class="news-summary">${escapeHtml(item.body)}</p>` : ''}
               ${detailsHtml}
               <div class="peer-idea-box">
                 <strong>O que dá pra aproveitar no sítio:</strong> ${escapeHtml(item.takeaway || '')}
@@ -2240,7 +2311,8 @@
               const story = stories.find((s) => s.id === btn.dataset.storyId);
               if (!story) return;
               const extra = Array.isArray(story.details) ? story.details.join(' ') : '';
-              const speechText = `${story.title}. ${story.body} ${extra} O que dá para aproveitar no sítio: ${story.takeaway}`;
+              const bodyPart = story.body && story.body.trim() ? ` ${story.body}` : '';
+              const speechText = `${story.title}.${bodyPart} ${extra} O que dá para aproveitar no sítio: ${story.takeaway}`;
               toggleSpeak(speechText, btn);
             });
           });
@@ -2334,7 +2406,7 @@
                 <span>${escapeHtml(item.date || daily.date_label || '')} • ${escapeHtml(item.source || '')}${scopeLabel}</span>
               </div>
               <h3 class="news-title">${escapeHtml(item.title || '')}</h3>
-              <p class="news-summary">${escapeHtml(item.summary || '')}</p>
+              ${item.summary && item.summary.trim() ? `<p class="news-summary">${escapeHtml(item.summary)}</p>` : ''}
               <div class="action-row">
                 ${speakHtml}
                 <a class="btn btn-whatsapp" href="${waHref}" target="_blank" rel="noopener noreferrer">
@@ -2353,7 +2425,8 @@
             btn.addEventListener('click', () => {
               const pair = cards.find((c) => c.item.id === btn.dataset.dailyId);
               if (!pair) return;
-              const speechText = `${pair.sec.label}. ${pair.item.title}. ${pair.item.summary}`;
+              const sumPart = pair.item.summary && pair.item.summary.trim() ? ` ${pair.item.summary}` : '';
+              const speechText = `${pair.sec.label}. ${pair.item.title}.${sumPart}`;
               toggleSpeak(speechText, btn);
             });
           });

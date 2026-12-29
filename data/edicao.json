@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29T11:57:01-03:00",
+  "updated_at": "2026-12-29T12:25:25-03:00",
   "edicao_label": "Semana de 29/12/2026",
   "enso": {
-    "badge": "Forte (+2,3°C)",
+    "badge": "Forte (+2,3°C) • Bol. Dez/2026",
     "summary_short": "79–81% até fev–mar/2027",
-    "subtitle": "Boletim do INMET (28/12/2026) e monitoramento do Oceano Pacífico (10/12/2026) traduzidos para a rotina do sítio.",
+    "subtitle": "Boletim de dez/2026 (INMET e monitoramento do Pacífico) — sujeito a revisão no outono (mar–abr/2027).",
     "steps": [
       {
         "period": "Agora • Dez/2026 a Jan/2027",
@@ -25,30 +25,21 @@
   },
   "mercado": [
     {
-      "badge": "🌦️ Clima MG",
-      "badgeClass": "badge-warn",
-      "meta": "29/12/2026 • BHAZ",
-      "title": "Janeiro deve ter chuva e temperaturas acima da média em Minas Gerais, prevê Inmet",
-      "summary": "Matéria publicada em português por BHAZ sobre o tema.",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUkc3X0xEci1Gei1uNlNqNVNQU3ExU0c2Mk43V25rUlJRaDllRUVZeXQyeDBiS0xMLVdldGZsdkY2YXRUbkF5R1ZEYUlQOW4tS055aDRIbmRrN2tNZXFHVnVXckc4OGFwREFfZ2xCYXQyZDJwRjFxMFJKQnFsNmdVbUtJeGlINDBsalF5YlI4V3BfX3RSbGFXal8tLWVzdFVHcjRHUWtwQms0TFA0eTRZS0ZzNkpvT3pJYVdjazhJVHk?oc=5",
-      "lang": "pt"
-    },
-    {
-      "badge": "🌦️ Clima MG",
-      "badgeClass": "badge-warn",
-      "meta": "29/12/2026 • Jovem Pan",
-      "title": "Inmet emite alerta vermelho de onda de calor para 16 estados; veja as cidades",
-      "summary": "Matéria publicada em português por Jovem Pan sobre o tema.",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdHQ1bmN0ZzhlT0Y0R1NQWmVFUFBKQWpRaWVReXMyZG04d1lONVA5ekZkdFVjOXh2cGVoUGI2SVBRbkdJUGRpSHhLQnVxVkFRV1NCaHlsNTZ1aXZwS2ZoNlRwWVQwY29yZkVzUEJXeTNvbkFWNy1CT3RpWEpxaFFZOTVZdFk?oc=5",
-      "lang": "pt"
-    },
-    {
       "badge": "🌽 Milho",
       "badgeClass": "badge-info",
-      "meta": "29/12/2026 • UOL Notícias",
-      "title": "Conab: semeadura da soja 2026/27 atinge 96% da área; de milho verão, 79,7%",
-      "summary": "Matéria publicada em português por UOL Notícias sobre o tema.",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNdjAzb2xGOEkxS3F1eERuSFFCdkxOZkdKZzBmblFBNjNNWDhBMzR4VGd4UnR0YzJwZDBDM29oU3dwNmhOaHFXMUpqVmxXNEVzRkMtWHp4eE5NWHN5NGtOU3h1cTlSUUpLVEJ5R1ZWNzJsS3J5Q0hZYVd6TnJsc3E5SzYxYWlxb1htLWpmSlhhWXktem9VVThZd2hQWHYzZ3pZcGtBTkNUTU10M0VYNVBKZnFyYlQ3aV90WFFsNU16S21aZmt1QS1xclNJcHZiQkw0bExvRXRxVUFPZw?oc=5",
+      "meta": "29/12/2026 • Compre Rural",
+      "title": "Bancos devem restringir crédito em 2027, mas produtor rural pode encontrar juros a partir de 3% ao ano",
+      "summary": "Com o avanço da inadimplência e instituições financeiras mais rigorosas na concessão de empréstimos, ConsulttAgro, que já intermediou mais de R$ 700 milhões em crédito rural, apresenta alternativas de financiamento com juros a...",
+      "url": "https://www.comprerural.com/bancos-devem-restringir-credito-em-2027-mas-produtor-rural-pode-encontrar-juros-a-partir-de-3-ao-ano/",
+      "lang": "pt"
+    },
+    {
+      "badge": "📈 Safra / Mercado",
+      "badgeClass": "badge-ok",
+      "meta": "29/12/2026 • Canal Rural",
+      "title": "Plantio de soja chega a 96% no Brasil, mas avanço ainda é desigual; veja estados que lideram",
+      "summary": "Oito estados já concluíram a semeadura, enquanto Pará e Maranhão seguem com os menores índices de plantio, segundo a Conab",
+      "url": "https://www.canalrural.com.br/agricultura/plantio-de-soja-chega-a-96-no-brasil-mas-avanco-ainda-e-desigual-veja-estados-que-lideram/",
       "lang": "pt"
     },
     {
@@ -72,43 +63,8 @@
   ],
   "jornal": [
     {
-      "id": "rss-cooperativa-da-agricultura-famil",
-      "tags": [
-        "brasil"
-      ],
-      "badge": "🤝 Brasil • Venda e União",
-      "badgeClass": "badge-ok",
-      "date": "29/12/2026 • Rede Peperi",
-      "title": "Cooperativa da Agricultura Familiar projeta carência de sementes e aumento de preços na safra",
-      "body": "Matéria publicada em português por Rede Peperi sobre o tema.",
-      "details": [
-        "Esta notícia foi selecionada automaticamente em 29/12/2026 a partir da fonte brasileira Rede Peperi, com foco em práticas úteis para pequenos produtores.",
-        "Para conferir dados completos, datas locais e fotos, toque no botão da fonte original logo abaixo."
-      ],
-      "takeaway": "Somar volume com vizinhos ou vender direto em feiras locais fortalece o ganho do pequeno produtor.",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUzJWRDhuR21QY2t0TU5FMkRJNVh4TGQyblBSZTBKVHp4ODJQVHhBa1NJcGFsZHJBRXlWTUtmRWxUUlM0WHNyWndMVTM0bmk3RmJSZy00dG9nd29GR00tRW1Sek1ybHRUTVQ3QlJaMThyTUlMUENPV0V6YXFVREk3aXVCdVRoMW1FZ21vSk1KV1o4akNBUmlCSnhSZDBuLVdLWVJSb1o4bHhYaVhhaFd2QnlNVVBfTkxNR05OdmZwWEtiU1B4Rm0ySmVzTVQ?oc=5",
-      "source_lang": "pt"
-    },
-    {
-      "id": "rss-cooperativa-da-serra-catarinense",
-      "tags": [
-        "brasil"
-      ],
-      "badge": "🤝 Brasil • Venda e União",
-      "badgeClass": "badge-ok",
-      "date": "29/12/2026 • MundoCoop",
-      "title": "Cooperativa da Serra catarinense incentiva produção de maçãs e agricultura familiar",
-      "body": "Matéria publicada em português por MundoCoop sobre o tema.",
-      "details": [
-        "Esta notícia foi selecionada automaticamente em 29/12/2026 a partir da fonte brasileira MundoCoop, com foco em práticas úteis para pequenos produtores.",
-        "Para conferir dados completos, datas locais e fotos, toque no botão da fonte original logo abaixo."
-      ],
-      "takeaway": "Somar volume com vizinhos ou vender direto em feiras locais fortalece o ganho do pequeno produtor.",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdElobzZ2R0tmaVlvQ2xEWWdacktpa0RodmRZbmg2QWU0OTIycFdoV3Z1UmMycTFSUXVrWk1pclVrNDF1RjFBNmlodUFJRUh4a01zT1ZPenVYU2pNSkxFTXNpRW11TFhMYXFyVzZ4V1RRR0M5ai1uTkVIV0I4VC1KeU90Tmw1THJaQi1rQV9MaUxSOTh2a21jOEZ6Ry1rNUtqVlBBRE8zbkl1RTE3emZIUlI1WVhOZVRudlFpZ0JB?oc=5",
-      "source_lang": "pt"
-    },
-    {
       "id": "mg-fruticultura",
+      "curated": true,
       "tags": [
         "brasil"
       ],
@@ -127,6 +83,7 @@
     },
     {
       "id": "embrapa-cisternas",
+      "curated": true,
       "tags": [
         "brasil",
         "agua"
@@ -145,7 +102,28 @@
       "source_lang": "pt"
     },
     {
+      "id": "mg-mudas",
+      "curated": true,
+      "tags": [
+        "brasil",
+        "agua"
+      ],
+      "badge": "🌳 Minas Gerais • Apoio ao Produtor",
+      "badgeClass": "badge-ok",
+      "date": "10/12/2026 • Agência Minas",
+      "title": "Minas Gerais entrega 300 mil mudas para proteção de nascentes e fortalecimento de sítios familiares",
+      "body": "A Secretaria de Agricultura de Minas Gerais e parceiros anunciaram a entrega de 300 mil mudas florestais voltadas a produtores rurais e agricultura familiar, além da ampliação de kits de feiras livres.",
+      "details": [
+        "O objetivo é recuperar áreas ao redor de nascentes e córregos — o que garante água mais firme na seca dos próximos anos — e facilitar a venda direta em feiras municipais.",
+        "Kits de feira e chamadas públicas para agricultura familiar costumam ser divulgados diretamente pelas prefeituras e escritórios locais da Emater-MG."
+      ],
+      "takeaway": "Vale dar uma passada no escritório local da Emater-MG em Divinópolis: boa parte das entregas de mudas, orientações técnicas e programas para agricultura familiar sai direto por lá.",
+      "url": "https://www.agenciaminas.mg.gov.br/noticia/secretaria-de-estado-de-agricultura-e-parceiros-vao-entregar-300-mil-mudas-florestais-a-produtores-rurais",
+      "source_lang": "pt"
+    },
+    {
       "id": "quenia-abacate",
+      "curated": true,
       "tags": [
         "mundo",
         "agua"
@@ -165,6 +143,7 @@
     },
     {
       "id": "fao-desidratacao",
+      "curated": true,
       "tags": [
         "mundo",
         "agua"
@@ -180,6 +159,26 @@
       ],
       "takeaway": "Quando mamão ou outras frutas amadurecerem tudo de uma vez, transformar o excedente em fruta seca, polpa congelada ou doce caseiro evita prejuízo.",
       "url": "https://www.fao.org/newsroom/detail/fao-innovation-award-2026-recognizes-moroccan-company-using-ai-to-improve-crop-health/en",
+      "source_lang": "en"
+    },
+    {
+      "id": "irrigacao-solar",
+      "curated": true,
+      "tags": [
+        "mundo",
+        "agua"
+      ],
+      "badge": "☀️ Água • Irrigação Solar",
+      "badgeClass": "badge-info",
+      "date": "2026 • Resumo traduzido (IWMI / IFPRI)",
+      "title": "Produtores adotam bomba solar compartilhada e gotejamento para cortar gasto de água pela metade",
+      "body": "Em experiências documentadas em 2026 com pequenos produtores de milho e hortaliças, sistemas solares ligados a gotejamento reduziram o consumo de água entre 35% e 55%.",
+      "details": [
+        "Em vez de cada chácara comprar uma bomba cara, alguns agricultores adquiriram bombas solares e passaram a fornecer água sob demanda para vizinhos por um valor mensal baixo.",
+        "Com água garantida sem depender de diesel ou conta de luz pesada, os sítios conseguiram colher justamente na entressafra seca, quando o preço na feira costuma subir bem mais."
+      ],
+      "takeaway": "Na hora de pensar em irrigação para a seca de 2027, gotejamento com energia solar (ou rateado entre vizinhos) paga a conta muito mais rápido do que bomba a diesel ou conta de luz alta.",
+      "url": "https://www.ifpri.org/blog/irrigation-as-a-service-expanding-water-access-for-smallholder-and-women-farmers/",
       "source_lang": "en"
     }
   ]

@@ -1,11 +1,14 @@
-const CACHE_NAME = 'roca-v5';
+const CACHE_NAME = 'roca-v6';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './data/edicao.json',
   './data/jornal_diario.json',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './icon-180.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -33,7 +36,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Cross-origin (ex.: Open-Meteo): gerenciado via localStorage no app.
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(

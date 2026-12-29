@@ -1,20 +1,32 @@
 {
   "name": "Painel da Roça — Divinópolis (MG)",
   "short_name": "Painel da Roça",
-  "description": "Clima, alertas práticos para milho, mamão e abacate, caderninho offline e jornal dos pequenos produtores em Divinópolis (MG).",
+  "description": "Clima, alertas práticos para milho, mamão e abacate, caderninho offline, jornal dos pequenos produtores e jornal diário.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "theme_color": "#1b5e20",
-  "background_color": "#f5f7f5",
+  "background_color": "#f4f7f4",
   "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
-"""Atualizador semanal do data/edicao.json para o Painel da Roça (stdlib pura)."""
+"""Atualizador semanal do data/edicao.json para o Painel da Roça (stdlib pura).
+
+Regras editoriais:
+- Usa feeds diretos com lide real (Globo Rural, Canal Rural, Compre Rural, Agência Brasil).
+- NUNCA gera texto-padrão em `body` ou `details` (itens vindos de RSS ficam com `details: []`).
+- Protege histórias curadas (`"curated": true`) para evitar erosão do acervo de MG/Embrapa.
+- Mantém foco temático no perfil do sítio (MG, milho, mamão, abacate, fruticultura, cisterna, irrigação).
+"""
 
 from __future__ import annotations
 
 import argparse
+import gzip
 import html
 import json
 import re
 import sys
-import urllib.parse
+import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -19,68 +27,74 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 EDITION_PATH = ROOT_DIR / "data" / "edicao.json"
 BRT = timezone(timedelta(hours=-3))
 
-USER_AGENT = "PainelDaRoca/2.0 (+https://raphaelvitoi.github.io/roca/)"
-MAX_MERCADO = 5
+USER_AGENT = "Mozilla/5.0 (compatible; PainelDaRoca/4.0; +https://raphaelvitoi.github.io/roca/)"
+MAX_MERCADO = 4
 MAX_JORNAL = 6
+MAX_DYNAMIC_JORNAL = 2
 
-FEEDS = {
-    "mercado": (
-        '("milho" OR "mamão" OR "abacate" OR "CEASA") '
-        '("Minas Gerais" OR "Conab" OR "preço") when:14d'
-    ),
-    "jornal": (
-        '("agricultura familiar" OR "pequeno produtor") '
-        '("Minas Gerais" OR "Emater" OR "Embrapa" OR "cisterna" OR "fruticultura" OR "cooperativa") when:30d'
-    ),
-    "clima": (
-        '("El Niño" OR "La Niña" OR "INMET") "Minas Gerais" when:21d'
-    ),
-}
+DIRECT_FEEDS = [
+    ("Globo Rural", "https://globorural.globo.com/rss/globorural/"),
+    ("Canal Rural", "https://www.canalrural.com.br/feed/"),
+    ("Compre Rural", "https://www.comprerural.com/feed/"),
+    ("Agência Brasil", "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml"),
+]
 
-NOISE_WORDS = (
-    "podcast",
-    "vídeo ao vivo",
-    "ao vivo:",
-    "loteria",
-    "horóscopo",
-    "novela",
-    "futebol",
-    "bbb",
+PROFILE_MERCADO_KEYWORDS = (
+    "milho", "mamao", "abacate", "fruta", "fruticultura", "conab", "ceasa",
+    "minas gerais", "safra", "chuva", "seca", "el nino", "la nina", "inmet", "irrigacao",
+)
+
+PROFILE_JORNAL_KEYWORDS = (
+    "agricultura familiar", "pequeno produtor", "pequenos produtores", "emater", "embrapa",
+    "cisterna", "gotejamento", "irrigacao", "mamao", "abacate", "fruticultura",
+    "milho verde", "minas gerais", "pronaf", "agroecologia", "hortifruti", "nascente",
+)
+
+OFF_PROFILE_WORDS = (
+    "santa catarina", "maca", "macas", "uva", "vinicola", "vinho", "soja",
+    "boi gordo", "suino", "frango", "recuperacao judicial", "endividamento",
+    "camarao", "salmao", "tilapia", "algodao", "celulose", "trigo",
 )
 
 
-def build_rss_url(query: str) -> str:
-    params = urllib.parse.urlencode(
-        {"q": query, "hl": "pt-BR", "gl": "BR", "ceid": "BR:pt-419"}
-    )
-    return f"https://news.google.com/rss/search?{params}"
+def strip_accents(text: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", text or "")
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
 
 
-def clean_text(raw: str) -> str:
+def clean_html_text(raw: str) -> str:
     if not raw:
         return ""
     unescaped = html.unescape(raw)
-    no_tags = re.sub(r"<[^>]+>", " ", unescaped)
-    normalized = re.sub(r"\s+", " ", no_tags).strip()
-    return normalized
+    no_blocks = re.sub(r"<(script|style|figure)[^>]*>.*?</\1>", " ", unescaped, flags=re.IGNORECASE | re.DOTALL)
+    no_tags = re.sub(r"<[^>]+>", " ", no_blocks)
+    return re.sub(r"\s+", " ", no_tags).strip()
+
+
+def trim_lead(text: str, max_len: int = 230) -> str:
+    clean = (text or "").strip()
+    if len(clean) <= max_len:
+        return clean
+    chunk = clean[:max_len]
+    last_dot = max(chunk.rfind(". "), chunk.rfind("! "), chunk.rfind("? "))
+    if last_dot >= int(max_len * 0.55):
+        return chunk[: last_dot + 1].strip()
+    last_space = chunk.rfind(" ")
+    if last_space > 40:
+        return chunk[:last_space].rstrip(" ,;:-–—") + "..."
+    return chunk.rstrip() + "..."
 
 
 def normalize_key(text: str) -> str:
-    low = clean_text(text).lower()
-    low = re.sub(r"[^a-z0-9áéíóúâêôãõç ]+", "", low)
-    return re.sub(r"\s+", " ", low).strip()[:90]
+    low = strip_accents(clean_html_text(text)).lower()
+    low = re.sub(r"[^a-z0-9 ]+", "", low)
+    return re.sub(r"\s+", " ", low).strip()[:95]
 
 
-def split_title_and_source(raw_title: str, raw_source: str) -> tuple[str, str]:
-    title = clean_text(raw_title)
-    source = clean_text(raw_source)
-    if " - " in title:
-        head, tail = title.rsplit(" - ", 1)
-        if len(head) >= 18 and 2 <= len(tail) <= 45:
-            title = head.strip()
-            if not source:
-                source = tail.strip()
-    return title, source or "Portal em português"
+def make_slug(text: str) -> str:
+    slug = normalize_key(text).replace(" ", "-")
+    slug = re.sub(r"[^a-z0-9-]+", "", slug)[:32].strip("-")
+    return slug or f"nota-{int(datetime.now(BRT).timestamp())}"
 
 
 def format_pubdate(raw_date: str) -> tuple[str, float]:
@@ -96,179 +110,161 @@ def format_pubdate(raw_date: str) -> tuple[str, float]:
         return datetime.now(BRT).strftime("%d/%m/%Y"), 0.0
 
 
-def fetch_rss_items(query: str, timeout: int = 12) -> list[dict]:
-    url = build_rss_url(query)
+def fetch_direct_items(source_name: str, url: str, timeout: int = 10) -> list[dict]:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = resp.read()
+            if resp.headers.get("Content-Encoding", "").lower() == "gzip" or data[:2] == b"\x1f\x8b":
+                data = gzip.decompress(data)
     except Exception as exc:
-        print(f"[aviso] Falha ao consultar RSS ({query[:40]}...): {exc}", file=sys.stderr)
+        print(f"[aviso] Falha RSS {source_name}: {exc}", file=sys.stderr)
         return []
 
     try:
         root = ET.fromstring(data)
     except ET.ParseError as exc:
-        print(f"[aviso] XML inválido no RSS: {exc}", file=sys.stderr)
+        print(f"[aviso] XML inválido em {source_name}: {exc}", file=sys.stderr)
         return []
 
     items = []
-    for node in root.findall(".//item"):
-        raw_title = node.findtext("title") or ""
-        raw_link = (node.findtext("link") or "").strip()
+    for node in root.findall(".//item")[:50]:
+        title = clean_html_text(node.findtext("title") or "")
+        link = (node.findtext("link") or "").strip()
         raw_desc = node.findtext("description") or ""
         raw_pub = node.findtext("pubDate") or ""
-        source_node = node.find("source")
-        raw_source = source_node.text if source_node is not None and source_node.text else ""
-
-        title, source = split_title_and_source(raw_title, raw_source)
-        desc = clean_text(raw_desc)
-        # O Google News costuma repetir o título + fonte na description; limpa duplicação simples.
-        if desc.startswith(title):
-            desc = desc[len(title):].lstrip(" -–—:·")
-        if source and desc.endswith(source):
-            desc = desc[: -len(source)].rstrip(" -–—:·")
-        if len(desc) < 25:
-            desc = f"Matéria publicada em português por {source} sobre o tema."
-
-        if len(title) < 22 or not raw_link.startswith(("https://", "http://")):
+        if len(title) < 22 or not link.startswith(("https://", "http://")):
             continue
-        title_low = title.lower()
-        if any(noise in title_low for noise in NOISE_WORDS):
-            continue
+
+        lead = clean_html_text(raw_desc)
+        lead = re.sub(r"\s*O post\b.*$", "", lead, flags=re.IGNORECASE).strip()
+        lead = re.sub(r"^(Foto|Crédito|Vídeo|Imagem)\s*:[^.]*\.\s*", "", lead, flags=re.IGNORECASE).strip()
+        if lead.lower().startswith(title.lower()):
+            lead = lead[len(title):].lstrip(" -–—:·.")
+        if len(lead) < 40:
+            continue  # Sem lide real -> não entra no semanal
 
         date_str, ts = format_pubdate(raw_pub)
         items.append(
             {
                 "title": title,
-                "source": source,
-                "desc": desc[:320].rstrip(),
-                "url": raw_link,
+                "source": source_name,
+                "lead": trim_lead(lead),
+                "url": link,
                 "date": date_str,
                 "ts": ts,
             }
         )
-
     items.sort(key=lambda x: x["ts"], reverse=True)
     return items
 
 
-def classify_mercado_badge(title: str) -> tuple[str, str]:
-    low = title.lower()
-    if any(k in low for k in ("el niño", "el nino", "la niña", "la nina", "inmet", "chuva", "seca", "clima")):
+def classify_mercado_badge(text_norm: str) -> tuple[str, str]:
+    if any(k in text_norm for k in ("el nino", "la nina", "inmet", "chuva", "seca")):
         return "🌦️ Clima MG", "badge-warn"
-    if "milho" in low:
+    if "milho" in text_norm:
         return "🌽 Milho", "badge-info"
-    if any(k in low for k in ("mamão", "mamao", "abacate", "fruta", "ceasa")):
+    if any(k in text_norm for k in ("mamao", "abacate", "fruta", "fruticultura", "ceasa")):
         return "🍈 Frutas / CEASA", "badge-ok"
-    return "📈 Mercado MG", "badge-ok"
+    return "📈 Safra / Mercado", "badge-ok"
 
 
-def classify_jornal_meta(title: str, desc: str) -> tuple[str, str, list[str], str]:
-    text = f"{title} {desc}".lower()
+def classify_jornal_meta(text_norm: str) -> tuple[str, str, list[str], str]:
     tags = ["brasil"]
-    if any(k in text for k in ("cisterna", "água", "agua", "irrigação", "irrigacao", "gotejamento", "seca", "nascente")):
+    if any(k in text_norm for k in ("cisterna", "agua", "irrigacao", "gotejamento", "nascente")):
         tags.append("agua")
         return (
             "💧 Brasil • Água e Solo",
             "badge-info",
             tags,
-            "Guardar água da chuva e proteger o solo com palhada segura a produção quando aperta o calor ou a seca.",
+            "Guardar água da chuva e cobrir o solo com palhada protege a raiz tanto no calor quanto no aguaceiro.",
         )
-    if any(k in text for k in ("mamão", "mamao", "abacate", "fruticultura", "fruta")):
+    if any(k in text_norm for k in ("mamao", "abacate", "fruticultura", "fruta")):
         return (
             "🍈 Brasil • Frutas",
             "badge-ok",
             tags,
-            "Em sítios menores, cuidar do ponto de colheita e da seleção da fruta ajuda a conseguir preço melhor na feira e no atacado.",
+            "Cuidar do ponto de colheita e da seleção da fruta ajuda a conseguir preço melhor na feira e no atacado.",
         )
-    if "milho" in text:
+    if "milho" in text_norm:
         return (
             "🌽 Brasil • Milho",
             "badge-info",
             tags,
-            "Aproveitar janelas de tempo certo para adubação e colheita evita perdas e melhora o rendimento do milho na propriedade.",
-        )
-    if any(k in text for k in ("cooperativa", "feira", "associação", "associacao", "venda direta")):
-        return (
-            "🤝 Brasil • Venda e União",
-            "badge-ok",
-            tags,
-            "Somar volume com vizinhos ou vender direto em feiras locais fortalece o ganho do pequeno produtor.",
-        )
-    if any(k in text for k in ("emater", "mudas", "pronaf", "crédito", "credito", "embrapa")):
-        return (
-            "🌱 Minas / Brasil • Apoio",
-            "badge-ok",
-            tags,
-            "Vale conferir no escritório da Emater-MG em Divinópolis se programas parecidos, mudas ou orientações técnicas estão disponíveis.",
+            "Aproveitar janelas de tempo certo para adubação e colheita evita perdas e melhora o rendimento do milho.",
         )
     return (
-        "🌱 Brasil • Agricultura Familiar",
+        "🌱 Minas / Brasil • Apoio",
         "badge-ok",
         tags,
-        "Soluções simples testadas por outros pequenos produtores costumam render bem quando adaptadas à rotina do sítio.",
+        "Vale conferir no escritório da Emater-MG em Divinópolis se programas parecidos, mudas ou orientações técnicas estão disponíveis.",
     )
 
 
-def merge_mercado(existing: list[dict], fresh: list[dict]) -> tuple[list[dict], int]:
-    seen_titles = {normalize_key(item.get("title", "")) for item in existing}
-    seen_urls = {item.get("url", "") for item in existing}
-    added = []
-    for item in fresh:
+def merge_mercado(existing: list[dict], all_items: list[dict]) -> tuple[list[dict], int]:
+    seen_titles = {normalize_key(i.get("title", "")) for i in existing}
+    seen_urls = {i.get("url", "") for i in existing}
+    fresh = []
+    for item in all_items:
+        norm = strip_accents(item["title"] + " " + item["lead"]).lower()
+        if not any(k in norm for k in PROFILE_MERCADO_KEYWORDS):
+            continue
+        if any(w in norm for w in ("recuperacao judicial", "endividamento", "boi gordo", "bovinos", "gado", "nelore", "pecuarista", "chifres", "cana-de-acucar", "acucar", "cacau")):
+            continue
         tk = normalize_key(item["title"])
         if tk in seen_titles or item["url"] in seen_urls:
             continue
-        badge, badge_cls = classify_mercado_badge(item["title"])
-        added.append(
+        badge, cls = classify_mercado_badge(norm)
+        fresh.append(
             {
                 "badge": badge,
-                "badgeClass": badge_cls,
+                "badgeClass": cls,
                 "meta": f"{item['date']} • {item['source']}",
                 "title": item["title"],
-                "summary": item["desc"],
+                "summary": item["lead"],
                 "url": item["url"],
                 "lang": "pt",
             }
         )
         seen_titles.add(tk)
         seen_urls.add(item["url"])
-        if len(added) >= 3:
+        if len(fresh) >= 2:
             break
 
-    if not added:
+    if not fresh:
         return existing[:MAX_MERCADO], 0
-    return (added + existing)[:MAX_MERCADO], len(added)
+    return (fresh + existing)[:MAX_MERCADO], len(fresh)
 
 
-def make_slug(text: str) -> str:
-    slug = normalize_key(text).replace(" ", "-")
-    slug = re.sub(r"[^a-z0-9-]+", "", slug)[:32].strip("-")
-    return slug or f"historia-{int(datetime.now(BRT).timestamp())}"
+def merge_jornal(existing: list[dict], all_items: list[dict]) -> tuple[list[dict], int]:
+    curated = [s for s in existing if s.get("curated") is True]
+    prev_dynamic = [s for s in existing if s.get("curated") is not True]
 
+    seen_titles = {normalize_key(i.get("title", "")) for i in curated + prev_dynamic}
+    seen_urls = {i.get("url", "") for i in curated + prev_dynamic}
 
-def merge_jornal(existing: list[dict], fresh: list[dict]) -> tuple[list[dict], int]:
-    seen_titles = {normalize_key(item.get("title", "")) for item in existing}
-    seen_urls = {item.get("url", "") for item in existing}
-    added = []
-    for item in fresh:
+    fresh = []
+    for item in all_items:
+        norm = strip_accents(item["title"] + " " + item["lead"]).lower()
+        if not any(k in norm for k in PROFILE_JORNAL_KEYWORDS):
+            continue
+        if any(w in norm for w in OFF_PROFILE_WORDS):
+            continue
         tk = normalize_key(item["title"])
         if tk in seen_titles or item["url"] in seen_urls:
             continue
-        badge, badge_cls, tags, takeaway = classify_jornal_meta(item["title"], item["desc"])
-        added.append(
+        badge, cls, tags, takeaway = classify_jornal_meta(norm)
+        fresh.append(
             {
                 "id": f"rss-{make_slug(item['title'])}",
+                "curated": False,
                 "tags": tags,
                 "badge": badge,
-                "badgeClass": badge_cls,
+                "badgeClass": cls,
                 "date": f"{item['date']} • {item['source']}",
                 "title": item["title"],
-                "body": item["desc"],
-                "details": [
-                    f"Esta notícia foi selecionada automaticamente em {item['date']} a partir da fonte brasileira {item['source']}, com foco em práticas úteis para pequenos produtores.",
-                    "Para conferir dados completos, datas locais e fotos, toque no botão da fonte original logo abaixo.",
-                ],
+                "body": item["lead"],
+                "details": [],  # Sem texto automático inventado — botão "Ler mais aqui" só aparece se houver details reais
                 "takeaway": takeaway,
                 "url": item["url"],
                 "source_lang": "pt",
@@ -276,35 +272,38 @@ def merge_jornal(existing: list[dict], fresh: list[dict]) -> tuple[list[dict], i
         )
         seen_titles.add(tk)
         seen_urls.add(item["url"])
-        if len(added) >= 2:
+        if len(fresh) >= MAX_DYNAMIC_JORNAL:
             break
 
-    if not added:
-        return existing[:MAX_JORNAL], 0
+    dynamic_pool = (fresh + prev_dynamic)[:MAX_DYNAMIC_JORNAL]
+    curated_slots = MAX_JORNAL - len(dynamic_pool)
+    # Garante presença equilibrada de histórias curadas de MG/Brasil + Mundo
+    curated_br = [s for s in curated if "brasil" in (s.get("tags") or [])]
+    curated_world = [s for s in curated if "mundo" in (s.get("tags") or [])]
+    keep_br = curated_br[: max(2, curated_slots - 2)]
+    keep_world = curated_world[: max(0, curated_slots - len(keep_br))]
+    chosen_curated = keep_br + keep_world
+    if len(chosen_curated) < curated_slots:
+        chosen_ids = {s["id"] for s in chosen_curated}
+        for s in curated:
+            if len(chosen_curated) >= curated_slots:
+                break
+            if s["id"] not in chosen_ids:
+                chosen_curated.append(s)
 
-    # Preserva pelo menos 2 histórias "mundo" curadas no final se existirem, garantindo variedade.
-    curated_world = [s for s in existing if "mundo" in (s.get("tags") or [])]
-    others = [s for s in existing if "mundo" not in (s.get("tags") or [])]
-    keep_world = curated_world[:2]
-    slots_for_others = max(0, MAX_JORNAL - len(added) - len(keep_world))
-    merged = (added + others[:slots_for_others] + keep_world)[:MAX_JORNAL]
-    return merged, len(added)
+    return (dynamic_pool + chosen_curated)[:MAX_JORNAL], len(fresh)
 
 
 def validate_edition(data: dict) -> None:
     for key in ("updated_at", "edicao_label", "enso", "mercado", "jornal"):
         if key not in data:
-            raise ValueError(f"Campo obrigatório ausente em edicao.json: {key}")
-    if not isinstance(data["mercado"], list) or not data["mercado"]:
-        raise ValueError("mercado deve ser uma lista não vazia")
-    if not isinstance(data["jornal"], list) or not data["jornal"]:
-        raise ValueError("jornal deve ser uma lista não vazia")
-    if not isinstance(data["enso"].get("steps"), list) or len(data["enso"]["steps"]) < 1:
-        raise ValueError("enso.steps deve ser uma lista não vazia")
+            raise ValueError(f"Campo obrigatório ausente: {key}")
+    if not data["mercado"] or not data["jornal"]:
+        raise ValueError("mercado e jornal não podem estar vazios")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Atualiza data/edicao.json via RSS pt-BR.")
+    parser = argparse.ArgumentParser(description="Atualiza data/edicao.json com feeds diretos e proteção do acervo curado.")
     parser.add_argument("--dry-run", action="store_true", help="Não grava no disco.")
     args = parser.parse_args()
 
@@ -315,13 +314,13 @@ def main() -> int:
     edition = json.loads(EDITION_PATH.read_text(encoding="utf-8"))
     validate_edition(edition)
 
-    mercado_fresh = fetch_rss_items(FEEDS["mercado"]) + fetch_rss_items(FEEDS["clima"])
-    jornal_fresh = fetch_rss_items(FEEDS["jornal"])
+    all_items: list[dict] = []
+    for name, url in DIRECT_FEEDS:
+        all_items.extend(fetch_direct_items(name, url))
+    all_items.sort(key=lambda x: x["ts"], reverse=True)
 
-    mercado_fresh.sort(key=lambda x: x["ts"], reverse=True)
-
-    new_mercado, added_mercado = merge_mercado(edition["mercado"], mercado_fresh)
-    new_jornal, added_jornal = merge_jornal(edition["jornal"], jornal_fresh)
+    new_mercado, added_mercado = merge_mercado(edition["mercado"], all_items)
+    new_jornal, added_jornal = merge_jornal(edition["jornal"], all_items)
 
     now_brt = datetime.now(BRT)
     changed = (added_mercado > 0) or (added_jornal > 0)
@@ -333,11 +332,9 @@ def main() -> int:
         edition["edicao_label"] = f"Semana de {now_brt.strftime('%d/%m/%Y')}"
 
     validate_edition(edition)
-
     print(
-        f"[resumo] RSS obtidos: mercado/clima={len(mercado_fresh)}, jornal={len(jornal_fresh)} | "
-        f"adicionados: mercado={added_mercado}, jornal={added_jornal} | "
-        f"alterado={changed} | dry_run={args.dry_run}"
+        f"[resumo] Feeds diretos={len(all_items)} | adicionados: mercado={added_mercado}, jornal={added_jornal} "
+        f"| curados_preservados={sum(1 for s in new_jornal if s.get('curated'))} | alterado={changed} | dry_run={args.dry_run}"
     )
 
     if args.dry_run:
@@ -348,10 +345,9 @@ def main() -> int:
             json.dumps(edition, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-        print(f"[ok] Atualizado {EDITION_PATH} ({edition['edicao_label']})")
+        print(f"[ok] Atualizado {EDITION_PATH}")
     else:
-        print("[ok] Nenhuma notícia nova válida; edição atual preservada intacta.")
-
+        print("[ok] Nenhuma novidade dentro do perfil do sítio; acervo curado preservado.")
     return 0
 
 
