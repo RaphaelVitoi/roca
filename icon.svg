@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Painel da Roça">
+  <rect width="512" height="512" rx="112" fill="#1b5e20"/>
+  <!-- Sol discreto ao fundo -->
+  <circle cx="372" cy="148" r="54" fill="#fbc02d" opacity="0.95"/>
+  <!-- Folhas laterais da espiga -->
+  <path d="M256 420 C160 400 106 312 118 202 C180 228 228 292 256 382 Z" fill="#81c784"/>
+  <path d="M256 420 C352 400 406 312 394 202 C332 228 284 292 256 382 Z" fill="#a5d6a7"/>
+  <!-- Espiga de milho estilizada -->
+  <ellipse cx="256" cy="242" rx="58" ry="120" fill="#f9a825"/>
+  <!-- Grãos geométricos sutis -->
+  <g fill="#fff8e1" opacity="0.55">
+    <circle cx="236" cy="176" r="10"/>
+    <circle cx="276" cy="176" r="10"/>
+    <circle cx="226" cy="214" r="11"/>
+    <circle cx="256" cy="214" r="11"/>
+    <circle cx="286" cy="214" r="11"/>
+    <circle cx="226" cy="254" r="11"/>
+    <circle cx="256" cy="254" r="11"/>
+    <circle cx="286" cy="254" r="11"/>
+    <circle cx="236" cy="294" r="10"/>
+    <circle cx="276" cy="294" r="10"/>
+  </g>
+  <!-- Palha frontal -->
+  <path d="M256 430 C210 388 184 328 186 254 C216 290 240 338 256 392 C272 338 296 290 326 254 C328 328 302 388 256 430 Z" fill="#ffffff"/>
+</svg>
