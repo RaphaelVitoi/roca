@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T12:26:55-03:00",
+  "updated_at": "2026-12-29T12:43:20-03:00",
   "edicao_label": "Semana de 29/12/2026",
   "enso": {
     "badge": "Forte (+2,3°C) • Bol. Dez/2026",
@@ -25,12 +25,21 @@
   },
   "mercado": [
     {
-      "badge": "🌽 Milho",
-      "badgeClass": "badge-info",
+      "badge": "📈 Safra / Mercado",
+      "badgeClass": "badge-ok",
+      "meta": "29/12/2026 • Compre Rural",
+      "title": "AgResource reduz safra de soja do Brasil para 176,7 mi t com cortes no Matopiba",
+      "summary": "No mês passado, a consultoria AgResource já havia reduzido sua projeção para a safra brasileira, citando uma menor produtividade média esperada para o Mato Grosso.",
+      "url": "https://www.comprerural.com/agresource-reduz-safra-de-soja-do-brasil-para-1767-mi-t-com-cortes-no-matopiba/",
+      "lang": "pt"
+    },
+    {
+      "badge": "📈 Safra / Mercado",
+      "badgeClass": "badge-ok",
       "meta": "29/12/2026 • Canal Rural",
-      "title": "Ucrânia destina US$ 4,874 milhões para financiar produção agrícola",
-      "summary": "Programa de crédito com apoio estatal atendeu 267 empreendimentos e prevê empréstimos sem juros de até US$ 22,174 mil por produtor.",
-      "url": "https://www.canalrural.com.br/agricultura/ucrania-destina-us-4874-milhoes-para-financiar-producao-agricola/",
+      "title": "Plantio de soja chega a 96% no Brasil, mas avanço ainda é desigual; veja estados que lideram",
+      "summary": "Oito estados já concluíram a semeadura, enquanto Pará e Maranhão seguem com os menores índices de plantio, segundo a Conab",
+      "url": "https://www.canalrural.com.br/agricultura/plantio-de-soja-chega-a-96-no-brasil-mas-avanco-ainda-e-desigual-veja-estados-que-lideram/",
       "lang": "pt"
     },
     {
@@ -49,15 +58,6 @@
       "title": "Bancos devem restringir crédito em 2027, mas produtor rural pode encontrar juros a partir de 3% ao ano",
       "summary": "Com o avanço da inadimplência e instituições financeiras mais rigorosas na concessão de empréstimos, ConsulttAgro, que já intermediou mais de R$ 700 milhões em crédito rural, apresenta alternativas de financiamento com juros a...",
       "url": "https://www.comprerural.com/bancos-devem-restringir-credito-em-2027-mas-produtor-rural-pode-encontrar-juros-a-partir-de-3-ao-ano/",
-      "lang": "pt"
-    },
-    {
-      "badge": "📈 Safra / Mercado",
-      "badgeClass": "badge-ok",
-      "meta": "29/12/2026 • Canal Rural",
-      "title": "Plantio de soja chega a 96% no Brasil, mas avanço ainda é desigual; veja estados que lideram",
-      "summary": "Oito estados já concluíram a semeadura, enquanto Pará e Maranhão seguem com os menores índices de plantio, segundo a Conab",
-      "url": "https://www.canalrural.com.br/agricultura/plantio-de-soja-chega-a-96-no-brasil-mas-avanco-ainda-e-desigual-veja-estados-que-lideram/",
       "lang": "pt"
     }
   ],

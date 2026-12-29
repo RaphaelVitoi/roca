@@ -3311,7 +3311,7 @@
 
       /* Toggletips acessíveis (popover="hint" + fallback auto + aria-expanded via toggle capture) */
       function bindToggletips() {
-        const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+        const supportsPopover = 'popover' in HTMLElement.prototype;
 
         function positionTip(btn, tip) {
           const r = btn.getBoundingClientRect();

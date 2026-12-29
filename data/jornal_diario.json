@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T12:27:03-03:00",
+  "updated_at": "2026-12-29T12:43:15-03:00",
   "date_label": "29/12/2026",
-  "time_label": "12:27",
+  "time_label": "12:43",
   "sections": [
     {
       "id": "agricultura",
@@ -11,13 +11,13 @@
       "badgeClass": "badge-ok",
       "items": [
         {
-          "id": "agricultura-producao-recorde-de-acucar-no-br",
-          "title": "Produção recorde de açúcar no Brasil pode reduzir déficit mundial em 2027",
-          "summary": "As primeiras projeções para a safra 2027/28 de cana-de-açúcar no Centro-Sul brasileiro apontam para uma recuperação expressiva da produção de açúcar, impulsionada pela ampliação da área colhida, pela melhora na qualidade da...",
+          "id": "agricultura-faesp-articula-acoes-de-combate",
+          "title": "Faesp articula ações de combate a incêndios e melhoria das estradas rurais",
+          "summary": "Ampliar a proteção das propriedades rurais contra incêndios e melhorar as condições de acesso ao campo são os objetivos de duas iniciativas anunciadas pela Federação da Agricultura e Pecuária do Estado de São Paulo (Faesp).",
           "source": "Globo Rural",
           "date": "29/12/2026",
           "scope": "Brasil",
-          "url": "https://globorural.globo.com/agricultura/cana/noticia/2026/12/producao-recorde-de-acucar-no-brasil-pode-reduzir-deficit-mundial-em-2027.ghtml"
+          "url": "https://globorural.globo.com/conteudo-de-marca/a-forca-do-campo/noticia/2026/12/faesp-articula-acoes-de-combate-a-incendios-e-melhoria-das-estradas-rurais.ghtml"
         },
         {
           "id": "agricultura-agro-perde-202-mil-trabalhadores",
@@ -29,13 +29,13 @@
           "url": "https://www.canalrural.com.br/economia/agro-perde-202-mil-trabalhadores-em-tres-meses-aponta-ibge/"
         },
         {
-          "id": "agricultura-ferramenta-gratuita-ajuda-produt",
-          "title": "Ferramenta gratuita ajuda produtor rural a planejar escala 5x2",
-          "summary": "Reorganizar equipes, garantir a continuidade das atividades no campo e dimensionar os custos com mão de obra estão entre os desafios dos produtores rurais diante das novas regras trabalhistas.",
-          "source": "Globo Rural",
+          "id": "agricultura-nao-sao-apenas-os-grandes-endivi",
+          "title": "Não são apenas os grandes: endividamento avança entre pequenos produtores rurais",
+          "summary": "Com 1.416 empresas do agronegócio em recuperação judicial e cerca de R$ 54,8 bilhões em operações inadimplentes no crédito rural direcionado à pessoa física, crise financeira no campo avança e ameaça a capacidade produtiva do país",
+          "source": "Compre Rural",
           "date": "29/12/2026",
           "scope": "Brasil",
-          "url": "https://globorural.globo.com/conteudo-de-marca/a-forca-do-campo/noticia/2026/12/ferramenta-gratuita-ajuda-produtor-rural-a-planejar-escala-5x2.ghtml"
+          "url": "https://www.comprerural.com/nao-sao-apenas-os-grandes-endividamento-avanca-entre-pequenos-produtores-rurais/"
         }
       ]
     },
@@ -65,13 +65,13 @@
           "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-propoe-avaliacao-de-r-547-bilhoes-em-beneficios-tributarios"
         },
         {
-          "id": "politica-conselho-de-seguranca-da-onu-se",
-          "title": "Conselho de Segurança da ONU se reúne para discutir ataque a Cuba",
-          "summary": "O Conselho de Segurança da Organização das Nações Unidas se reunirá nesta terça-feira (29), às 12h (horário de Brasília), após o ataque militar dos Estados Unidos a Cuba .",
-          "source": "Agência Brasil",
+          "id": "politica-senado-autoriza-uso-de-cota-parl",
+          "title": "Senado autoriza uso de cota parlamentar para contratação de serviços de inteligência artificial",
+          "summary": "O presidente do Senado, Davi Alcolumbre (União-AP), autorizou os senadores a usar dinheiro público destinado ao pagamento de despesas do mandato para contratar serviços de inteligência artificial (IA) e de computação em nuvem.",
+          "source": "G1 Política",
           "date": "29/12/2026",
-          "scope": "Exterior",
-          "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/conselho-de-seguranca-da-onu-se-reune-para-discutir-ataque-cuba"
+          "scope": "Brasil",
+          "url": "https://g1.globo.com/politica/noticia/2026/12/29/senado-autoriza-uso-de-cota-parlamentar-para-contratacao-de-servicos-de-inteligencia-artificial.ghtml"
         }
       ]
     },
@@ -83,22 +83,22 @@
       "badgeClass": "badge-ok",
       "items": [
         {
+          "id": "futebol-kesia-sena-renova-com-o-sao-paul",
+          "title": "Késia Sena renova com o São Paulo até 2029 e projeta novas conquistas",
+          "summary": "O São Paulo confirmou a renovação de contrato da atacante Késia Sena até 31 de dezembro de 2029, mantendo em evidência um dos nomes de Rondônia no futebol feminino nacional.",
+          "source": "ge",
+          "date": "29/12/2026",
+          "scope": "",
+          "url": "https://ge.globo.com/ro/noticia/2026/12/29/kesia-sena-renova-com-o-sao-paulo-ate-2029-e-projeta-novas-conquistas.ghtml"
+        },
+        {
           "id": "futebol-vina-retorna-ao-flamengo-mas-tem",
           "title": "Viña retorna ao Flamengo, mas tem permanência incerta e será reavaliado por Joaquín Papa",
-          "summary": "Viña não chega a acordo com o Cruzeiro e deve voltar ao Flamengo O Cruzeiro oficializou, nesta terça-feira, que Matías Viña não seguirá no clube e retornará ao Flamengo.",
+          "summary": "Viña não chega a acordo com o Cruzeiro e deve voltar ao Flamengo",
           "source": "ge",
           "date": "29/12/2026",
           "scope": "",
           "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/29/vina-retorna-ao-flamengo-mas-passara-por-reavaliacao-com-joaquin-papa-para-definir-futuro.ghtml"
-        },
-        {
-          "id": "futebol-lucas-freitas-do-vasco-desperta",
-          "title": "Lucas Freitas, do Vasco, desperta interesse do Ludogorets, da Bulgária",
-          "summary": "Vasco 3 x 1 Cruzeiro | Melhores momentos | 25ª rodada | Brasileirão 2026 O Ludogorets, da Búlgaria, tem interesse na contratação de Lucas Freitas, zagueiro do Vasco.",
-          "source": "ge",
-          "date": "29/12/2026",
-          "scope": "",
-          "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/29/lucas-freitas-do-vasco-desperta-interesse-do-ludogorets-da-bulgaria.ghtml"
         },
         {
           "id": "futebol-retrospectiva-palmeiras-sobressa",
@@ -119,18 +119,18 @@
       "badgeClass": "badge-warn",
       "items": [
         {
-          "id": "geopolitica-em-carta-conjunta-brasil-canada",
-          "title": "Em carta conjunta, Brasil, Canadá e México defendem soberania cubana",
-          "summary": "Em declaração conjunta, os governos do Brasil, do Canadá e do México expressaram “profunda preocupação” com a situação em Cuba após ataques dos Estados Unidos a instalações militares e a um estaleiro naval em Havana na madrugada...",
+          "id": "geopolitica-conselho-de-seguranca-da-onu-se",
+          "title": "Conselho de Segurança da ONU se reúne para discutir ataque a Cuba",
+          "summary": "O Conselho de Segurança da Organização das Nações Unidas se reunirá nesta terça-feira (29), às 12h (horário de Brasília), após o ataque militar dos Estados Unidos a Cuba .",
           "source": "Agência Brasil",
           "date": "29/12/2026",
           "scope": "Mundo",
-          "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/em-carta-conjunta-brasil-canada-e-mexico-defendem-soberania-cubana"
+          "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/conselho-de-seguranca-da-onu-se-reune-para-discutir-ataque-cuba"
         },
         {
           "id": "geopolitica-trump-anuncia-troca-de-14-mil-pr",
           "title": "Trump anuncia troca de 1,4 mil prisioneiros entre Rússia e Ucrânia nos dias 30 e 31 de dezembro",
-          "summary": "Casa nos arredores de Kiev fica parcialmente destruída após ser atingida por um míssil durante um ataque da Rússia à Ucrânia, em 23 de dezembro de 2026.",
+          "summary": "O presidente dos EUA, Donald Trump, anunciou nesta terça-feira (29) uma troca de 1,4 mil prisioneiros de guerra entre Rússia e Ucrânia, que ocorrerá em Belarus nos dias 30 e 31 de dezembro.",
           "source": "G1 Mundo",
           "date": "29/12/2026",
           "scope": "Mundo",
@@ -138,7 +138,7 @@
         },
         {
           "id": "geopolitica-eua-violaram-direito-internacion",
-          "title": "EUA violaram direito internacional ao atacar Cuba? E quais podem ser as consequências para Trump?",
+          "title": "EUA violaram direito internacional em Cuba? Quais as consequências para Trump?",
           "summary": "Professores de direito internacional dizem que ação militar não se enquadra nas exceções que permitem o uso da força; Congresso dos EUA também questiona operação.",
           "source": "BBC News Brasil",
           "date": "29/12/2026",
@@ -155,31 +155,31 @@
       "badgeClass": "badge-info",
       "items": [
         {
-          "id": "curiosidades-centenaria-arvore-de-florianopol",
-          "title": "Centenária árvore de Florianópolis citada no hino do município não é originária do Brasil, diz pesquisa",
-          "summary": "Árvore da Praça XV passa por processo de sequenciamento genético para descobrir origem Tiago Ghizoni/NSC A centenária figueira da Praça XV de Novembro, um dos cartões-postais de Florianópolis, localizada no Centro da cidade e...",
-          "source": "G1 Natureza",
-          "date": "20/05/2024",
+          "id": "curiosidades-ia-propoe-270-descobertas-em-bio",
+          "title": "IA propõe 270 descobertas em biologia ainda por comprovar",
+          "summary": "Catálogo da Anthropic reúne ideias promissoras, mas ineditismo e relevância são incertos, avaliam pesquisadores brasileiros",
+          "source": "Pesquisa FAPESP",
+          "date": "28/12/2026",
           "scope": "",
-          "url": "https://g1.globo.com/sc/santa-catarina/noticia/2024/05/20/centenaria-figueira-florianopolis-exotica-pesquisa.ghtml"
+          "url": "https://revistapesquisa.fapesp.br/ia-propoe-270-descobertas-em-biologia-ainda-por-comprovar/"
         },
         {
-          "id": "curiosidades-ciencia-aberta-centro-que-abriga",
-          "title": "'Ciência Aberta': centro que abriga o Sirius recebe público para apresentar curiosidades e atrações da ciência",
-          "summary": "Sirius, laboratório de luz síncrotron de 4ª geração, instalado no CNPEM, em Campinas (SP) Nelson Kon O Centro Nacional de Pesquisa em Energia e Materiais (CNPEM), que abriga o superlaboratório Sirius, em Campinas (SP), promove...",
-          "source": "G1 Ciência e Saúde",
-          "date": "09/08/2024",
+          "id": "curiosidades-onda-de-calor-deve-se-prolongar",
+          "title": "Onda de calor deve se prolongar até 7 de janeiro; veja áreas afetadas",
+          "summary": "Onda de calor deve durar até sexta-feira A onda de calor que atinge boa parte do Brasil desde a semana do Natal deve persistir até pelo menos 7 de janeiro, segundo uma atualização da previsão divulgada pela Climatempo nesta...",
+          "source": "G1 Meio Ambiente",
+          "date": "29/12/2026",
           "scope": "",
-          "url": "https://g1.globo.com/sp/campinas-regiao/noticia/2024/08/09/ciencia-aberta-centro-que-abriga-o-sirius-recebe-publico-para-apresentar-curiosidades-e-atracoes-da-ciencia.ghtml"
+          "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/29/onda-de-calor-janeiro-areas-afetadas.ghtml"
         },
         {
-          "id": "curiosidades-anvisa-determina-recolhimento-de",
-          "title": "Anvisa determina recolhimento de lote de água Indaiá",
-          "summary": "A Agência Nacional de Vigilância Sanitária (Anvisa) determinou o recolhimento do lote 260718 da água mineral natural sem gás da marca Indaiá. A resolução foi publicada nesta terça-feira (29) no Diário Oficial da União .",
+          "id": "curiosidades-ministerio-reforca-combate-em-ar",
+          "title": "Ministério reforça combate em áreas que levam fumaça a Santarém",
+          "summary": "A partir desta terça-feira (29), seis aviões Air Tractor, usados no lançamento de água, passam a atuar no combate aos incêndios na Reserva Extrativista (Resex) Verde para Sempre, em Porto de Moz (PA), uma das principais origens...",
           "source": "Agência Brasil",
           "date": "29/12/2026",
           "scope": "",
-          "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/anvisa-determina-recolhimento-de-lote-de-agua-indaia"
+          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/ministerio-reforca-combate-em-areas-que-levam-fumaca-santarem"
         }
       ]
     }

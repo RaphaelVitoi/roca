@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Atualizador diário do data/jornal_diario.json para o Painel da Roça (stdlib pura).
 
-Usa RSS diretos de veículos brasileiros com lide real em pt-BR, deduplicação com
-siglas normalizadas (ONU, EUA, STF, MG, PF, CBF...) e filtro de tom para leitura leve.
+Regras editoriais:
+- Apenas RSS diretos ATIVOS com lide real em pt-BR (sem feeds congelados).
+- Corte rígido de idade máxima (5 dias nas editorias diárias, 14 dias em Curiosidades).
+- Limpeza robusta de legendas de foto/vídeo da Globo (<figure>, <figcaption>, <img>, linhas com |, créditos).
+- Separação limpa: Política = pauta nacional (Brasil); Geopolítica = exterior (Mundo).
+- Deduplicação global com siglas e gentílicos (Cuba/cubana, EUA/americano, Rússia/russo...).
+- Filtro de tom para evitar manchetes criminais pesadas na abertura da manhã.
 """
 
 from __future__ import annotations
@@ -14,7 +19,6 @@ import json
 import re
 import sys
 import unicodedata
-import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -25,21 +29,19 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DAILY_PATH = ROOT_DIR / "data" / "jornal_diario.json"
 BRT = timezone(timedelta(hours=-3))
 
-USER_AGENT = "Mozilla/5.0 (compatible; PainelDaRoca/4.0; +https://raphaelvitoi.github.io/roca/)"
+USER_AGENT = "Mozilla/5.0 (compatible; PainelDaRoca/4.1; +https://raphaelvitoi.github.io/roca/)"
 ITEMS_PER_SECTION = 3
 MAX_LEAD_LEN = 230
 
-# Ruído editorial e clickbait
 NOISE_WORDS = (
     "bbb", "big brother", "novela", "fofoca", "horoscopo", "loteria", "mega-sena",
     "quina", "aposta", " bet ", " bets ", "palpite", "onde assistir", "escalacao provavel",
     "ao vivo:", "video ao vivo", "influenciador", "tiktok", "famosos", "celebridade",
     "podcast", "quiz", "processo seletivo", "concurso publico", "edital",
     "abre vagas", "vagas abertas", "inscricoes abertas", "promocao", "cupom",
-    "bolao", "resumo do capitulo", "quem sai",
+    "bolao", "resumo do capitulo", "quem sai", "pelas capas de pesquisa fapesp",
 )
 
-# Filtro de tom: evita manchetes criminais/violentas pesadas na abertura da manhã
 HEAVY_TONE_WORDS = (
     "ameaca de morte", "ameacas de morte", "ameaca contra", "ameacas contra",
     "acionou a pf", "aciona pf", "acionou pf", "assassinat", "homicid",
@@ -62,7 +64,23 @@ STOPWORDS = {
 
 SHORT_ACRONYMS = {"mg", "pf", "sp", "rj", "ue", "bc", "pt", "pl", "df", "rs", "ba", "pr", "sc", "go", "mt", "ms"}
 
-# Feeds diretos que entregam lide real em <description>
+CONFLICT_KEYS = {"cuba", "ucrania", "russia", "eua", "israel", "gaza", "ira", "venezuela", "taiwan"}
+
+# Normalização de gentílicos/raízes comuns para evitar repetição do mesmo evento
+DEMONYM_ROOTS = (
+    ("cuban", "cuba"),
+    ("ucranian", "ucrania"),
+    ("american", "eua"),
+    ("chines", "china"),
+    ("russ", "russia"),
+    ("argentin", "argentina"),
+    ("israelens", "israel"),
+    ("iranian", "ira"),
+    ("venezuelan", "venezuela"),
+    ("palestin", "palestina"),
+)
+
+# Feeds diretos ATIVOS com lide real (G1 Natureza e G1 Ciência e Saúde removidos por congelamento em 2024)
 SECTIONS_CONFIG = [
     {
         "id": "agricultura",
@@ -70,6 +88,7 @@ SECTIONS_CONFIG = [
         "emoji": "🌾",
         "badge": "🌾 Agricultura",
         "badgeClass": "badge-ok",
+        "max_age_days": 5,
         "sources": [
             {"name": "Globo Rural", "url": "https://globorural.globo.com/rss/globorural/", "scope": "Brasil", "target": 1},
             {"name": "Canal Rural", "url": "https://www.canalrural.com.br/feed/", "scope": "Brasil", "target": 1},
@@ -82,12 +101,12 @@ SECTIONS_CONFIG = [
         "emoji": "🏛️",
         "badge": "🏛️ Política",
         "badgeClass": "badge-info",
+        "max_age_days": 5,
         "sources": [
+            # Apenas pauta nacional em Política (exterior fica em Geopolítica para zero sobreposição)
             {"name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml", "scope": "Brasil", "target": 1},
             {"name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml", "scope": "Brasil", "target": 1},
-            {"name": "G1 Política", "url": "https://g1.globo.com/rss/g1/politica/", "scope": "Brasil", "target": 0},
-            {"name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml", "scope": "Exterior", "target": 1},
-            {"name": "BBC News Brasil", "url": "https://feeds.bbci.co.uk/portuguese/rss.xml", "scope": "Exterior", "target": 0},
+            {"name": "G1 Política", "url": "https://g1.globo.com/rss/g1/politica/", "scope": "Brasil", "target": 1},
         ],
     },
     {
@@ -96,6 +115,7 @@ SECTIONS_CONFIG = [
         "emoji": "⚽",
         "badge": "⚽ Futebol",
         "badgeClass": "badge-ok",
+        "max_age_days": 5,
         "sources": [
             {"name": "ge", "url": "https://ge.globo.com/rss/ge/futebol/", "scope": "", "target": 2},
             {"name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/esportes/feed.xml", "scope": "", "target": 1},
@@ -107,6 +127,7 @@ SECTIONS_CONFIG = [
         "emoji": "🌍",
         "badge": "🌍 Geopolítica",
         "badgeClass": "badge-warn",
+        "max_age_days": 5,
         "sources": [
             {"name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml", "scope": "Mundo", "target": 1},
             {"name": "G1 Mundo", "url": "https://g1.globo.com/rss/g1/mundo/", "scope": "Mundo", "target": 1},
@@ -119,13 +140,38 @@ SECTIONS_CONFIG = [
         "emoji": "💡",
         "badge": "💡 Curiosidades",
         "badgeClass": "badge-info",
+        "max_age_days": 14,
         "sources": [
-            {"name": "G1 Natureza", "url": "https://g1.globo.com/rss/g1/natureza/", "scope": "", "target": 1},
-            {"name": "G1 Ciência e Saúde", "url": "https://g1.globo.com/rss/g1/ciencia-e-saude/", "scope": "", "target": 1},
-            {"name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/pesquisa-e-inovacao/feed.xml", "scope": "", "target": 1},
+            {"name": "Pesquisa FAPESP", "url": "https://revistapesquisa.fapesp.br/feed/", "scope": "", "target": 1},
+            {"name": "G1 Meio Ambiente", "url": "https://g1.globo.com/rss/g1/meio-ambiente/", "scope": "", "target": 1},
+            {"name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/meio-ambiente/feed.xml", "scope": "", "target": 1},
+            {"name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/pesquisa-e-inovacao/feed.xml", "scope": "", "target": 0},
+            {"name": "BBC News Brasil", "url": "https://feeds.bbci.co.uk/portuguese/rss.xml", "scope": "", "target": 0},
         ],
     },
 ]
+
+FOREIGN_TERMS = ("cuba", "cuban", "onu", "ucrania", "russia", "eua", "trump", "venezuela", "ira", "israel", "gaza")
+SCIENCE_CURIOSITY_TERMS = (
+    "ciencia", "cientist", "descobert", "especie", "animal", "animais", "natureza",
+    "pesquisa", "floresta", "clima", "agua", "oceano", "estrela", "planeta", "espaco",
+    "astronomia", "arqueolog", "historia", "planta", "arvore", "saude", "bicho", "ave",
+    "inseto", "energia", "meio ambiente", "amazonia", "pantanal", "cerrado", "anvisa",
+)
+
+CREDIT_RE = re.compile(
+    r"(/([A-Z]{2,}|AFP|Reuters|AP|BBC|NSC|COB|EBC|Agência\s+Brasil|Divulgação)|Direitos\s+Reservados)",
+    flags=re.IGNORECASE,
+)
+CAPTION_DATE_END_RE = re.compile(
+    r",\s*em\s+\d{1,2}\s+de\s+(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+\d{4}\.?$",
+    flags=re.IGNORECASE,
+)
+PHOTO_START_RE = re.compile(
+    r"^(Foto|Crédito|Credito|Vídeo|Video|Imagem|Confira|Assista|Veja|Aos\s+\d+\s+min)\b",
+    flags=re.IGNORECASE,
+)
+MONTH_NAMES = r"(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
 
 
 def strip_accents(text: str) -> str:
@@ -137,8 +183,7 @@ def clean_html_text(raw: str) -> str:
     if not raw:
         return ""
     unescaped = html.unescape(raw)
-    # Remove scripts, styles e figuras inteiras antes de limpar tags restantes
-    no_blocks = re.sub(r"<(script|style|figure)[^>]*>.*?</\1>", " ", unescaped, flags=re.IGNORECASE | re.DOTALL)
+    no_blocks = re.sub(r"<(script|style|figure|figcaption)[^>]*>.*?</\1>", " ", unescaped, flags=re.IGNORECASE | re.DOTALL)
     no_tags = re.sub(r"<[^>]+>", " ", no_blocks)
     return re.sub(r"\s+", " ", no_tags).strip()
 
@@ -150,7 +195,6 @@ def trim_lead(text: str, max_len: int = MAX_LEAD_LEN) -> str:
     if len(clean) <= max_len:
         return clean
     chunk = clean[:max_len]
-    # Prefere cortar no fim de frase se estiver depois de 55% do limite
     last_dot = max(chunk.rfind(". "), chunk.rfind("! "), chunk.rfind("? "))
     if last_dot >= int(max_len * 0.55):
         return chunk[: last_dot + 1].strip()
@@ -166,11 +210,19 @@ def normalize_key(text: str) -> str:
     return re.sub(r"\s+", " ", low).strip()[:95]
 
 
+def normalize_token(tok: str) -> str:
+    for prefix, canonical in DEMONYM_ROOTS:
+        if tok.startswith(prefix):
+            return canonical
+    return tok
+
+
 def token_set(text: str) -> set[str]:
     norm = strip_accents(clean_html_text(text)).lower()
     raw_tokens = re.findall(r"[a-z0-9]{2,}", norm)
     out = set()
     for tok in raw_tokens:
+        tok = normalize_token(tok)
         if len(tok) >= 3 and tok not in STOPWORDS:
             out.add(tok)
         elif len(tok) == 2 and tok in SHORT_ACRONYMS:
@@ -193,6 +245,9 @@ def is_similar_to_any(text: str, existing_sets: list[set[str]]) -> bool:
             return True
         if n_inter >= 2 and (n_inter / min(len(cand), len(ref))) >= 0.55:
             return True
+        # Evita duas matérias seguidas sobre o mesmo conflito/crise bilateral (ex.: EUA + Cuba)
+        if len(inter & CONFLICT_KEYS) >= 2:
+            return True
     return False
 
 
@@ -202,9 +257,9 @@ def make_slug(text: str) -> str:
     return slug or f"nota-{int(datetime.now(BRT).timestamp())}"
 
 
-def format_pubdate(raw_date: str) -> tuple[str, float]:
+def parse_pubdate(raw_date: str) -> tuple[str, float]:
     if not raw_date:
-        return datetime.now(BRT).strftime("%d/%m/%Y"), 0.0
+        return "", 0.0
     try:
         dt = parsedate_to_datetime(raw_date)
         if dt.tzinfo is None:
@@ -212,7 +267,7 @@ def format_pubdate(raw_date: str) -> tuple[str, float]:
         dt_brt = dt.astimezone(BRT)
         return dt_brt.strftime("%d/%m/%Y"), dt.timestamp()
     except Exception:
-        return datetime.now(BRT).strftime("%d/%m/%Y"), 0.0
+        return "", 0.0
 
 
 def is_blocked(title: str, desc: str) -> bool:
@@ -224,28 +279,67 @@ def is_blocked(title: str, desc: str) -> bool:
     return False
 
 
+def is_caption_line(line: str, source_name: str) -> bool:
+    s = line.strip()
+    if len(s) < 20:
+        return True
+    if "|" in s:
+        return True
+    if PHOTO_START_RE.search(s):
+        return True
+    if CREDIT_RE.search(s) and len(s) < 180:
+        return True
+    if CAPTION_DATE_END_RE.search(s):
+        return True
+    # Padrão típico de legenda de foto da Globo ("Fulano posa em ..., em 23 de dezembro de 2026")
+    if source_name.startswith(("G1", "ge", "Globo")) and re.search(rf"em\s+\d{{1,2}}\s+de\s+{MONTH_NAMES}\s+de\s+\d{{4}}", s, flags=re.IGNORECASE):
+        if len(s) < 175:
+            return True
+    return False
+
+
 def extract_clean_lead(title: str, raw_desc: str, source_name: str) -> str:
-    desc = clean_html_text(raw_desc)
-    if not desc:
+    if not raw_desc:
         return ""
-    # Remove rodapé padrão de RSS WordPress ("O post ... apareceu primeiro em ...")
-    desc = re.sub(r"\s*O post\b.*$", "", desc, flags=re.IGNORECASE).strip()
-    # Remove legendas/lixo comuns no início de RSS da Globo (ex.: "Foto: ...")
-    desc = re.sub(r"^(Foto|Crédito|Vídeo|Imagem)\s*:[^.]*\.\s*", "", desc, flags=re.IGNORECASE).strip()
-    # Se começar repetindo o título exatamente, remove
-    if desc.lower().startswith(title.lower()):
-        desc = desc[len(title):].lstrip(" -–—:·.")
-    # Descarta lides de minuto-a-minuto de jogo ("Aos 43 min do 2º tempo...")
-    if re.match(r"^Aos\s+\d+\s+min", desc, flags=re.IGNORECASE):
+    unescaped = html.unescape(raw_desc)
+    # Remove blocos de mídia inteiros antes de converter quebras em \n
+    no_media = re.sub(r"<(script|style|figure|figcaption)[^>]*>.*?</\1>", "\n", unescaped, flags=re.IGNORECASE | re.DOTALL)
+    no_imgs = re.sub(r"<img\b[^>]*>", "\n", no_media, flags=re.IGNORECASE)
+    # Converte separadores HTML de parágrafo/linha em \n para isolar legendas da Globo
+    with_breaks = re.sub(r"<\s*(br|/p|/div)\s*/?\s*>", "\n", no_imgs, flags=re.IGNORECASE)
+    stripped = re.sub(r"<[^>]+>", " ", with_breaks)
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in stripped.splitlines()]
+    lines = [ln for ln in lines if ln]
+
+    cleaned_lines = []
+    title_norm = normalize_key(title)[:45]
+    for ln in lines:
+        # Remove rodapé padrão do WordPress
+        ln = re.sub(r"\s*O post\b.*$", "", ln, flags=re.IGNORECASE).strip()
+        if not ln:
+            continue
+        if ln.lower().startswith(title.lower()):
+            ln = ln[len(title):].lstrip(" -–—:·.")
+        if not ln:
+            continue
+        if is_caption_line(ln, source_name):
+            continue
+        if source_name and ln.endswith(source_name):
+            ln = ln[: -len(source_name)].rstrip(" -–—:·")
+        if normalize_key(ln)[:45] == title_norm and len(ln) < len(title) + 25:
+            continue
+        # Remove crédito solto no início de linha após corte de foto (ex.: "Fulano/Agência ")
+        ln = re.sub(r"^[A-ZÀ-Ý][a-zà-ÿ]+(\s+[A-ZÀ-Ý][a-zà-ÿ]+)?/[A-Z]{2,}\s+", "", ln).strip()
+        if len(ln) >= 35:
+            cleaned_lines.append(ln)
+
+    if not cleaned_lines:
         return ""
-    # Descarta se for idêntico ao título ou muito curto
-    if len(desc) < 35:
-        return ""
-    if normalize_key(desc)[:45] == normalize_key(title)[:45] and len(desc) < len(title) + 25:
-        return ""
-    if source_name and desc.endswith(source_name):
-        desc = desc[: -len(source_name)].rstrip(" -–—:·")
-    return trim_lead(desc)
+
+    lead = cleaned_lines[0]
+    if len(lead) < 60 and len(cleaned_lines) > 1:
+        lead = f"{lead} {cleaned_lines[1]}"
+    return trim_lead(lead)
 
 
 def fetch_direct_feed(source_name: str, url: str, timeout: int = 10) -> list[dict]:
@@ -274,11 +368,13 @@ def fetch_direct_feed(source_name: str, url: str, timeout: int = 10) -> list[dic
 
         if len(title) < 22 or not link.startswith(("https://", "http://")):
             continue
+        date_str, ts = parse_pubdate(raw_pub)
+        if ts <= 0:
+            continue
         lead = extract_clean_lead(title, raw_desc, source_name)
         if is_blocked(title, lead):
             continue
-        # Ignora itens com menos de 1 dia? Não — ordena por data e prefere itens com lide real
-        date_str, ts = format_pubdate(raw_pub)
+
         items.append(
             {
                 "title": title,
@@ -291,31 +387,42 @@ def fetch_direct_feed(source_name: str, url: str, timeout: int = 10) -> list[dic
             }
         )
 
-    # Prioriza itens com lide real e mais recentes
     items.sort(key=lambda x: (x["has_lead"], x["ts"]), reverse=True)
     return items
 
 
-def load_previous() -> dict[str, list[dict]]:
-    if not DAILY_PATH.exists():
-        return {}
-    try:
-        raw = json.loads(DAILY_PATH.read_text(encoding="utf-8"))
-        return {
-            sec["id"]: sec["items"]
-            for sec in raw.get("sections", [])
-            if sec.get("id") and isinstance(sec.get("items"), list)
-        }
-    except Exception:
-        return {}
+def fits_section(section_id: str, source_name: str, title: str, summary: str) -> bool:
+    norm = strip_accents(f"{title} {summary}").lower()
+    if section_id == "politica":
+        # Política fica restrita à pauta nacional (zero sobreposição com Geopolítica)
+        if any(f in norm for f in FOREIGN_TERMS):
+            return False
+    elif section_id == "futebol" and source_name == "Agência Brasil":
+        if not any(k in norm for k in ("futebol", "brasileirao", "selecao", "libertadores", "copa", "gol", "tecnico", "jogador", "clube", "cbf")):
+            return False
+    elif section_id == "geopolitica" and source_name == "BBC News Brasil":
+        if not any(k in norm for k in ("onu", "eua", "trump", "china", "russia", "ucrania", "cuba", "europa", "guerra", "governo", "presidente", "eleicoes", "acordo", "direito internacional")):
+            return False
+    elif section_id == "curiosidades" and source_name == "BBC News Brasil":
+        if not any(k in norm for k in SCIENCE_CURIOSITY_TERMS):
+            return False
+    return True
+
+
+def is_fresh(ts: float, now_ts: float, max_age_days: int) -> bool:
+    if ts <= 0:
+        return False
+    return (now_ts - ts) <= (max_age_days * 86400)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Atualiza data/jornal_diario.json com RSS diretos.")
+    parser = argparse.ArgumentParser(description="Atualiza data/jornal_diario.json com RSS diretos ativos.")
     parser.add_argument("--dry-run", action="store_true", help="Não grava no disco.")
     args = parser.parse_args()
 
-    prev_map = load_previous()
+    now_brt = datetime.now(BRT)
+    now_ts = now_brt.timestamp()
+
     feed_cache: dict[str, list[dict]] = {}
     global_seen_titles: set[str] = set()
     global_seen_urls: set[str] = set()
@@ -328,6 +435,7 @@ def main() -> int:
     for cfg in SECTIONS_CONFIG:
         picked: list[dict] = []
         pool_fallback: list[tuple[str, dict]] = []
+        max_age = cfg["max_age_days"]
 
         for src in cfg["sources"]:
             if src["url"] not in feed_cache:
@@ -337,26 +445,20 @@ def main() -> int:
             taken_here = 0
 
             for item in fetched:
+                if not is_fresh(item["ts"], now_ts, max_age):
+                    continue
+                if not fits_section(cfg["id"], item["source"], item["title"], item["summary"]):
+                    continue
                 tk = normalize_key(item["title"])
                 if tk in global_seen_titles or item["url"] in global_seen_urls:
                     continue
                 sig_text = f"{item['title']} {item['summary']}"
                 if is_similar_to_any(sig_text, global_token_sets):
                     continue
-                # Em Futebol, filtra esportes olímpicos fora de futebol no feed geral da Agência Brasil
-                if cfg["id"] == "futebol" and item["source"] == "Agência Brasil":
-                    norm_fut = strip_accents(sig_text).lower()
-                    if not any(k in norm_fut for k in ("futebol", "brasileirao", "selecao", "libertadores", "copa", "gol", "tecnico", "jogador", "clube", "cbf")):
-                        continue
-                # Em Política Exterior / Geopolítica, exige contexto internacional ou político
-                if cfg["id"] == "geopolitica" and item["source"] == "BBC News Brasil":
-                    norm_geo = strip_accents(sig_text).lower()
-                    if not any(k in norm_geo for k in ("onu", "eua", "trump", "china", "russia", "ucrania", "cuba", "europa", "guerra", "governo", "presidente", "eleicoes", "acordo", "direito internacional")):
-                        continue
                 candidate = {
                     "id": f"{cfg['id']}-{make_slug(item['title'])}",
                     "title": item["title"],
-                    "summary": item["summary"],  # "" se não houver lide real — zero texto-padrão
+                    "summary": item["summary"],  # "" se não houver lide limpo — zero texto-padrão
                     "source": item["source"],
                     "date": item["date"],
                     "scope": src["scope"],
@@ -374,7 +476,6 @@ def main() -> int:
                 else:
                     pool_fallback.append((tk, candidate))
 
-        # Completa a editoria com os melhores candidatos restantes (preferindo quem tem lide)
         pool_fallback.sort(key=lambda pair: 1 if pair[1]["summary"] else 0, reverse=True)
         for tk, candidate in pool_fallback:
             if len(picked) >= ITEMS_PER_SECTION:
@@ -392,27 +493,6 @@ def main() -> int:
             if candidate["summary"]:
                 total_with_lead += 1
 
-        # Fallback seguro com itens anteriores que tenham lide e não sejam bloqueados
-        for prev_item in prev_map.get(cfg["id"], []):
-            if len(picked) >= ITEMS_PER_SECTION:
-                break
-            tk = normalize_key(prev_item.get("title", ""))
-            url = prev_item.get("url", "")
-            if tk in global_seen_titles or url in global_seen_urls:
-                continue
-            if is_similar_to_any(prev_item.get("title", ""), global_token_sets):
-                continue
-            if is_blocked(prev_item.get("title", ""), prev_item.get("summary", "")):
-                continue
-            # Limpa texto-padrão legado se existir
-            clean_prev = dict(prev_item)
-            if clean_prev.get("summary", "").startswith("Destaque de "):
-                clean_prev["summary"] = ""
-            picked.append(clean_prev)
-            global_seen_titles.add(tk)
-            global_seen_urls.add(url)
-            global_token_sets.append(token_set(clean_prev.get("title", "")))
-
         sections_out.append(
             {
                 "id": cfg["id"],
@@ -424,7 +504,6 @@ def main() -> int:
             }
         )
 
-    now_brt = datetime.now(BRT)
     payload = {
         "updated_at": now_brt.isoformat(timespec="seconds"),
         "date_label": now_brt.strftime("%d/%m/%Y"),

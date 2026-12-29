@@ -136,7 +136,7 @@ def fetch_direct_items(source_name: str, url: str, timeout: int = 10) -> list[di
         if len(title) < 22 or not link.startswith(("https://", "http://")):
             continue
 
-        lead = clean_html_text(raw_desc)
+        lead = clean_html_text(re.sub(r"<(img|figure|figcaption)[^>]*>.*?</\1>|<img\b[^>]*>", "\n", html.unescape(raw_desc), flags=re.IGNORECASE | re.DOTALL))
         lead = re.sub(r"\s*O post\b.*$", "", lead, flags=re.IGNORECASE).strip()
         lead = re.sub(r"^(Foto|Crédito|Vídeo|Imagem)\s*:[^.]*\.\s*", "", lead, flags=re.IGNORECASE).strip()
         if lead.lower().startswith(title.lower()):
@@ -201,9 +201,18 @@ def classify_jornal_meta(text_norm: str) -> tuple[str, str, list[str], str]:
     )
 
 
+def token_set_simple(text: str) -> set[str]:
+    norm = strip_accents(clean_html_text(text)).lower()
+    stop = {"com", "por", "dos", "das", "uma", "nao", "que", "nos", "nas", "para", "mais", "diz", "brasil", "safra", "ano", "anos", "sobre", "apos", "entre"}
+    return {t for t in re.findall(r"[a-z0-9]{3,}", norm) if t not in stop}
+
+
 def merge_mercado(existing: list[dict], all_items: list[dict]) -> tuple[list[dict], int]:
     seen_titles = {normalize_key(i.get("title", "")) for i in existing}
     seen_urls = {i.get("url", "") for i in existing}
+    seen_tokens = [token_set_simple(i.get("title", "")) for i in existing]
+    foreign_words = ("ucrania", "argentina", "paraguai", "eua", "estados unidos", "china", "europa", "franca", "alemanha", "russia", "india", "australia", "us$")
+    br_words = ("brasil", "brasileir", "minas", "divinopolis", "conab", "ceasa", "ibge", "embrapa", "emater", "bndes", "plano safra", "pronaf", "r$")
     fresh = []
     for item in all_items:
         norm = strip_accents(item["title"] + " " + item["lead"]).lower()
@@ -211,8 +220,13 @@ def merge_mercado(existing: list[dict], all_items: list[dict]) -> tuple[list[dic
             continue
         if any(w in norm for w in ("recuperacao judicial", "endividamento", "boi gordo", "bovinos", "gado", "nelore", "pecuarista", "chifres", "cana-de-acucar", "acucar", "cacau")):
             continue
+        if any(fw in norm for fw in foreign_words) and not any(bw in norm for bw in br_words):
+            continue
         tk = normalize_key(item["title"])
         if tk in seen_titles or item["url"] in seen_urls:
+            continue
+        tset = token_set_simple(item["title"])
+        if any(len(tset & ref) >= 3 for ref in seen_tokens if ref):
             continue
         badge, cls = classify_mercado_badge(norm)
         fresh.append(
@@ -228,6 +242,7 @@ def merge_mercado(existing: list[dict], all_items: list[dict]) -> tuple[list[dic
         )
         seen_titles.add(tk)
         seen_urls.add(item["url"])
+        seen_tokens.append(tset)
         if len(fresh) >= 2:
             break
 
