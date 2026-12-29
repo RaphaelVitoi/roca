@@ -226,7 +226,6 @@
       max-inline-size: 100%;
     }
 
-    /* Foco bem visível para teclado e leitores assistivos */
     :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
       outline: 3px solid var(--focus-ring);
       outline-offset: 3px;
@@ -266,7 +265,7 @@
                max(1rem, env(safe-area-inset-left, 0px));
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
 
     /* Banner de instalação no celular */
@@ -344,7 +343,7 @@
       font-weight: 700;
     }
 
-    /* Botões padrão com alvo de toque grande (>= 48px) */
+    /* Botões padrão (>= 48px) */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -363,7 +362,6 @@
       line-height: 1.2;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
     .btn:hover {
       background: var(--color-secondary-hover);
@@ -397,11 +395,17 @@
       border-color: var(--color-alert-border);
       color: var(--color-alert-fg);
     }
+    .btn-source-en {
+      background: var(--color-surface-subtle);
+      border-color: var(--color-border-soft);
+      color: var(--color-text-secondary);
+      font-size: 0.84em;
+    }
     .btn[hidden] {
       display: none;
     }
 
-    /* Abas principais (2 abas grandes) */
+    /* Abas principais (2 abas grandes, contraste instantâneo sem lag de transição) */
     .main-nav {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -453,7 +457,7 @@
     .tab-panel {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.1rem;
     }
     .tab-panel.hidden {
       display: none;
@@ -465,10 +469,10 @@
       border: 2px solid var(--color-warn-border);
       border-left-width: 0.45rem;
       border-radius: var(--radius-card);
-      padding: 1.15rem 1.2rem;
+      padding: 1.1rem 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
     .quick-banner.tone-ok {
       border-color: var(--color-ok-border);
@@ -495,33 +499,33 @@
     .action-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.55rem;
       align-items: center;
     }
 
-    /* Grade de indicadores (KPIs) */
+    /* Grade limpa de 4 KPIs (2x2 mobile, 4x1 desktop) */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
     }
     .kpi-item {
       background: var(--color-surface);
       border: 2px solid var(--color-border-soft);
       border-radius: var(--radius-card);
-      padding: 0.95rem 1rem;
+      padding: 0.9rem 0.95rem;
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
       min-inline-size: 0;
     }
     .kpi-label {
-      font-size: 0.85em;
+      font-size: 0.84em;
       color: var(--color-text-muted);
       font-weight: 700;
     }
     .kpi-value {
-      font-size: 1.25em;
+      font-size: 1.2em;
       font-weight: 800;
       color: var(--color-primary);
       font-family: var(--font-mono);
@@ -530,34 +534,34 @@
     .kpi-value.warn { color: var(--color-warn-fg); }
     .kpi-value.alert { color: var(--color-alert-fg); }
     .kpi-sub {
-      font-size: 0.86em;
+      font-size: 0.84em;
       color: var(--color-text-secondary);
       font-weight: 500;
     }
 
-    /* Cartões de seção */
+    /* Cartões */
     .card {
       background: var(--color-surface);
       border: 2px solid var(--color-border-soft);
       border-radius: var(--radius-card);
-      padding: 1.2rem;
+      padding: 1.15rem;
     }
     .section-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
+      gap: 0.7rem;
+      margin-bottom: 0.85rem;
     }
     .section-head-text {
       flex: 1 1 16rem;
       min-inline-size: 0;
     }
     .section-title {
-      font-size: 1.22em;
+      font-size: 1.2em;
       font-weight: 800;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
       color: var(--color-text-primary);
     }
     .section-sub {
@@ -566,12 +570,74 @@
       margin: 0;
     }
 
+    /* Gavetas recolhíveis acessíveis (evitam sobrecarga na Aba 1) */
+    .drawers-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .drawer-card {
+      background: var(--color-surface);
+      border: 2px solid var(--color-border-soft);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .drawer-heading {
+      margin: 0;
+      font-size: 1em;
+    }
+    .drawer-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-block-size: 4rem;
+      padding: 0.95rem 1.15rem;
+      border: 0;
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      font-family: var(--font-family);
+      font-size: 1.04em;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+    }
+    .drawer-toggle:hover {
+      background: var(--color-surface-hover);
+    }
+    .drawer-toggle-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      min-inline-size: 0;
+    }
+    .drawer-chevron {
+      font-size: 0.9em;
+      font-weight: 800;
+      color: var(--color-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .drawer-body {
+      padding: 0 1.15rem 1.15rem 1.15rem;
+      border-top: 1px solid var(--color-border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding-top: 1rem;
+    }
+    .drawer-body[hidden] {
+      display: none;
+    }
+
     /* Seleção de cultura */
     .crop-tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.65rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
     .crop-btn {
       display: flex;
@@ -579,8 +645,8 @@
       align-items: center;
       justify-content: center;
       gap: 0.25rem;
-      min-block-size: 5.5rem;
-      padding: 0.85rem 0.65rem;
+      min-block-size: 5.2rem;
+      padding: 0.8rem 0.6rem;
       border-radius: var(--radius-control);
       border: 2px solid var(--color-border);
       background: var(--color-surface-subtle);
@@ -588,7 +654,6 @@
       cursor: pointer;
       font-family: var(--font-family);
       text-align: center;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
     .crop-btn:hover {
       background: var(--color-surface-hover);
@@ -601,16 +666,16 @@
       box-shadow: inset 0 0 0 1px var(--color-primary);
     }
     .crop-emoji {
-      font-size: 1.85em;
+      font-size: 1.8em;
       line-height: 1;
     }
     .crop-name {
-      font-size: 1.05em;
+      font-size: 1.04em;
       font-weight: 800;
     }
     .crop-tag {
       font-size: 0.78em;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--color-text-secondary);
     }
     .crop-btn.active .crop-tag {
@@ -622,12 +687,12 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.9rem;
+      gap: 0.55rem;
+      padding: 0.85rem;
       background: var(--color-surface-subtle);
       border: 2px solid var(--color-border-soft);
       border-radius: var(--radius-control);
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
     }
     .soil-label {
       font-size: 0.95em;
@@ -637,9 +702,9 @@
     }
     .soil-note {
       width: 100%;
-      font-size: 0.85em;
+      font-size: 0.84em;
       color: var(--color-text-secondary);
-      margin: -0.2rem 0 0.1rem 0;
+      margin: -0.15rem 0 0.1rem 0;
     }
     .soil-chip {
       display: inline-flex;
@@ -671,16 +736,16 @@
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-      gap: 0.85rem;
+      gap: 0.8rem;
     }
     .pillar-card {
       background: var(--color-surface-subtle);
       border: 2px solid var(--color-border-soft);
       border-radius: var(--radius-control);
-      padding: 1rem;
+      padding: 0.95rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
       min-inline-size: 0;
     }
     .pillar-head {
@@ -703,7 +768,7 @@
       padding: 0.25rem 0.68rem;
       border-radius: var(--radius-pill);
       border: 1px solid currentColor;
-      font-size: 0.8em;
+      font-size: 0.78em;
       font-weight: 800;
       line-height: 1.2;
     }
@@ -725,16 +790,26 @@
     }
 
     .watchout-box {
-      margin-top: 0.95rem;
-      padding: 0.95rem 1.05rem;
+      margin-top: 0.9rem;
+      padding: 0.9rem 1rem;
       border-radius: var(--radius-control);
       background: var(--color-alert-bg);
       border: 2px solid var(--color-alert-border);
       color: var(--color-alert-fg);
-      font-size: 0.95em;
+      font-size: 0.94em;
+    }
+    .watchout-box.tone-warn {
+      background: var(--color-warn-bg);
+      border-color: var(--color-warn-border);
+      color: var(--color-warn-fg);
+    }
+    .watchout-box.tone-ok {
+      background: var(--color-ok-bg);
+      border-color: var(--color-ok-border);
+      color: var(--color-ok-fg);
     }
 
-    /* Gráfico SVG inline acessível */
+    /* Gráfico SVG inline */
     .chart-figure {
       margin: 0;
       padding: 0;
@@ -743,7 +818,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.9rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
       font-size: 0.86em;
       font-weight: 700;
       color: var(--color-text-secondary);
@@ -770,7 +845,7 @@
       border-radius: var(--radius-control);
       border: 1px solid var(--color-border-subtle);
       background: var(--color-surface-subtle);
-      padding: 0.5rem;
+      padding: 0.45rem;
     }
     #weather-svg {
       display: block;
@@ -779,26 +854,26 @@
       height: auto;
     }
     .chart-figcaption {
-      margin-top: 0.5rem;
-      font-size: 0.85em;
+      margin-top: 0.45rem;
+      font-size: 0.84em;
       color: var(--color-text-muted);
     }
 
     .forecast-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.8rem), 1fr));
-      gap: 0.65rem;
-      margin-top: 0.95rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr));
+      gap: 0.6rem;
+      margin-top: 0.9rem;
     }
     .day-card {
       background: var(--color-surface-subtle);
       border: 2px solid var(--color-border-soft);
       border-radius: var(--radius-control);
-      padding: 0.75rem 0.6rem;
+      padding: 0.7rem 0.55rem;
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.2rem;
       min-inline-size: 0;
     }
     .day-card.today {
@@ -806,17 +881,17 @@
       background: var(--color-primary-container);
     }
     .day-name {
-      font-size: 0.86em;
+      font-size: 0.84em;
       font-weight: 800;
       color: var(--color-text-primary);
     }
     .day-icon {
-      font-size: 1.55em;
+      font-size: 1.5em;
       line-height: 1.15;
     }
     .day-temp {
       font-family: var(--font-mono);
-      font-size: 0.92em;
+      font-size: 0.9em;
       font-weight: 800;
       color: var(--color-text-primary);
     }
@@ -830,17 +905,17 @@
     .enso-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-      gap: 0.85rem;
+      gap: 0.8rem;
     }
     .enso-step {
       background: var(--color-surface-subtle);
       border: 2px solid var(--color-border-soft);
       border-radius: var(--radius-control);
-      padding: 1rem;
+      padding: 0.95rem;
       min-inline-size: 0;
     }
     .enso-period {
-      font-size: 0.8em;
+      font-size: 0.78em;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -848,9 +923,9 @@
       margin-bottom: 0.3rem;
     }
     .enso-headline {
-      font-size: 1.02em;
+      font-size: 1em;
       font-weight: 800;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
       color: var(--color-text-primary);
     }
     .enso-text {
@@ -863,7 +938,7 @@
     .news-list {
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
     .news-item {
       display: block;
@@ -872,8 +947,7 @@
       background: var(--color-surface-subtle);
       border: 2px solid var(--color-border-soft);
       border-radius: var(--radius-control);
-      padding: 1rem 1.05rem;
-      transition: background-color 0.12s ease, border-color 0.12s ease;
+      padding: 0.95rem 1rem;
     }
     .news-item:hover {
       background: var(--color-surface-hover);
@@ -884,15 +958,15 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.45rem;
-      font-size: 0.84em;
+      margin-bottom: 0.4rem;
+      font-size: 0.83em;
       font-weight: 600;
       color: var(--color-text-muted);
     }
     .news-title {
-      font-size: 1.05em;
+      font-size: 1.04em;
       font-weight: 800;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
       color: var(--color-text-primary);
     }
     .news-summary {
@@ -902,8 +976,8 @@
     }
     .news-cta {
       display: inline-block;
-      margin-top: 0.5rem;
-      font-size: 0.88em;
+      margin-top: 0.45rem;
+      font-size: 0.86em;
       font-weight: 800;
       color: var(--color-accent);
     }
@@ -912,14 +986,12 @@
     .quick-log-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-bottom: 1rem;
+      gap: 0.5rem;
     }
     .note-form {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      margin-bottom: 1rem;
+      gap: 0.5rem;
     }
     .note-label {
       font-size: 0.92em;
@@ -929,10 +1001,10 @@
     .note-input-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
     .note-input {
-      flex: 1 1 15rem;
+      flex: 1 1 14rem;
       min-inline-size: 0;
       min-block-size: var(--target-size);
       padding: 0.65rem 0.9rem;
@@ -943,20 +1015,37 @@
       font-family: var(--font-family);
       font-size: 1em;
     }
+    .notes-backup-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-control);
+      background: var(--color-ok-bg);
+      border: 1px solid var(--color-ok-border);
+      font-size: 0.88em;
+      color: var(--color-ok-fg);
+      font-weight: 600;
+    }
+    .notes-backup-row[hidden] {
+      display: none;
+    }
     .notes-list {
       list-style: none;
       padding: 0;
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
     .note-item {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 0.6rem;
       padding: 0.75rem 0.9rem;
       border-radius: var(--radius-control);
       border: 1px solid var(--color-border-soft);
@@ -990,7 +1079,10 @@
       border: 2px solid var(--color-border-soft);
       border-top: 0.35rem solid var(--color-primary);
       border-radius: var(--radius-card);
-      padding: 1.2rem;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
     }
     .masthead-kicker {
       font-size: 0.82em;
@@ -998,36 +1090,51 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--color-primary);
-      margin-bottom: 0.3rem;
     }
     .masthead-title {
-      font-size: 1.4em;
+      font-size: 1.38em;
       font-weight: 800;
-      margin-bottom: 0.45rem;
     }
     .masthead-desc {
-      font-size: 0.96em;
+      font-size: 0.95em;
       color: var(--color-text-secondary);
-      margin: 0 0 0.95rem 0;
+      margin: 0;
     }
     .peer-filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
     .peer-grid {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.95rem;
     }
     .peer-card {
       background: var(--color-surface);
       border: 2px solid var(--color-border-soft);
       border-radius: var(--radius-card);
-      padding: 1.15rem;
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.7rem;
+    }
+    .peer-details {
+      background: var(--color-surface-subtle);
+      border-left: 0.3rem solid var(--color-accent);
+      border-radius: 0.65rem;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.94em;
+      color: var(--color-text-primary);
+    }
+    .peer-details[hidden] {
+      display: none;
+    }
+    .peer-details p {
+      margin: 0;
     }
     .peer-idea-box {
       background: var(--color-primary-container);
@@ -1035,11 +1142,24 @@
       border: 1px solid var(--color-primary);
       border-left: 0.35rem solid var(--color-primary);
       border-radius: var(--radius-control);
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 0.95rem;
       font-size: 0.94em;
     }
     .peer-idea-box strong {
       color: var(--color-primary);
+    }
+
+    /* Dica curta de instalação no celular (Android / iPhone) */
+    .install-help {
+      background: var(--color-info-bg);
+      border: 2px solid var(--color-info-border);
+      color: var(--color-info-fg);
+      border-radius: var(--radius-control);
+      padding: 0.8rem 0.95rem;
+      font-size: 0.92em;
+    }
+    .install-help[hidden] {
+      display: none;
     }
 
     /* Rodapé */
@@ -1070,9 +1190,8 @@
       text-decoration: underline;
     }
 
-    /* Modo Alto Contraste do Windows (Forced Colors) */
     @media (forced-colors: active) {
-      .card, .kpi-item, .main-tab, .crop-btn, .soil-chip, .btn,
+      .card, .drawer-card, .kpi-item, .main-tab, .crop-btn, .soil-chip, .btn,
       .pillar-card, .day-card, .enso-step, .news-item, .peer-card,
       .quick-banner, .watchout-box, .peer-idea-box, .badge, .install-banner, .footer-note {
         border: 2px solid CanvasText;
@@ -1090,6 +1209,9 @@
     @media (max-width: 44rem) {
       .main-nav {
         grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .crop-tabs {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1117,7 +1239,7 @@
   <div id="topo" class="app">
     <aside id="install-banner" class="install-banner" aria-label="Instalar aplicativo no celular" hidden>
       <div class="install-banner-text">
-        <span aria-hidden="true">📲</span> Coloque o <strong>Painel da Roça</strong> na tela inicial do celular para abrir mais rápido, mesmo com sinal fraco.
+        <span aria-hidden="true">📲</span> Coloque o <strong>Painel da Roça</strong> na tela inicial do celular para abrir com 1 toque, mesmo com sinal fraco.
       </div>
       <div class="install-banner-actions">
         <button id="btn-install" class="btn btn-primary" type="button">Instalar agora</button>
@@ -1149,25 +1271,25 @@
         <span class="main-tab-icon" aria-hidden="true">🌱</span>
         <span class="main-tab-body">
           <span>Minha Roça Hoje</span>
-          <span class="main-tab-sub">Clima, El Niño, milho, mamão e abacate</span>
+          <span class="main-tab-sub">Resumo, milho, mamão, abacate e 5 dias</span>
         </span>
       </button>
       <button id="main-tab-jornal" class="main-tab" data-tab="jornal" type="button" role="tab" aria-selected="false" aria-controls="tab-jornal" tabindex="-1">
         <span class="main-tab-icon" aria-hidden="true">📰</span>
         <span class="main-tab-body">
           <span>Jornal dos Pequenos Produtores</span>
-          <span class="main-tab-sub">O que pares estão criando em MG e no mundo</span>
+          <span class="main-tab-sub">Histórias práticas em MG e no mundo</span>
         </span>
       </button>
     </nav>
 
     <main id="conteudo-principal" tabindex="-1">
-      <!-- ABA 1: MINHA ROÇA HOJE -->
+      <!-- ABA 1: MINHA ROÇA HOJE (enxuta: 3 blocos principais + 3 gavetas recolhíveis) -->
       <div id="tab-roca" class="tab-panel" role="tabpanel" aria-labelledby="main-tab-roca">
         <section id="summary-banner" class="quick-banner" aria-labelledby="summary-title">
           <h2 id="summary-title" class="quick-banner-title">Resumo rápido de hoje (29/12/2026)</h2>
           <p id="daily-headline">
-            Semana bem úmida e com pancadas de chuva em Divinópolis até quinta (31/12), com máxima caindo de 26°C hoje para 21°C e umidade chegando a 90%–100%. Prioridade na roça: <strong>segurar a irrigação, limpar o escoamento de água (principalmente no mamão e no abacate) e ficar de olho em fungos</strong>.
+            Carregando a previsão atualizada de Divinópolis (MG). Enquanto isso, confira abaixo os cuidados para milho, mamão e abacate ajustados ao jeito que está a terra aí hoje.
           </p>
           <div class="action-row">
             <button id="btn-speak-summary" class="btn btn-primary speak-btn" type="button" data-speak-target="summary">
@@ -1183,27 +1305,22 @@
           <div class="kpi-item">
             <span class="kpi-label">Hoje em Divinópolis</span>
             <span id="kpi-temp" class="kpi-value">20°–26°C</span>
-            <span id="kpi-cond" class="kpi-sub">Pancadas e trovoadas</span>
+            <span id="kpi-cond" class="kpi-sub">Referência INMET</span>
           </div>
           <div class="kpi-item">
-            <span id="kpi-rain-label" class="kpi-label">Umidade do Ar</span>
+            <span id="kpi-rain-label" class="kpi-label">Chuva (próx. 3 dias)</span>
             <span id="kpi-hum" class="kpi-value warn">70%–100%</span>
-            <span id="kpi-hum-sub" class="kpi-sub">Risco alto de fungos</span>
+            <span id="kpi-hum-sub" class="kpi-sub">Umidade do ar</span>
           </div>
           <div class="kpi-item">
             <span class="kpi-label">Regra da Rega</span>
-            <span id="kpi-rule" class="kpi-value">Sem Rega</span>
-            <span id="kpi-rule-sub" class="kpi-sub">Priorize drenagem</span>
+            <span id="kpi-rule" class="kpi-value">Conferir solo</span>
+            <span id="kpi-rule-sub" class="kpi-sub">Veja a cultura abaixo</span>
           </div>
           <div class="kpi-item">
             <span class="kpi-label">Pulverizar / Adubar</span>
-            <span id="kpi-spray" class="kpi-value alert">Evitar</span>
-            <span id="kpi-spray-sub" class="kpi-sub">Risco de chuva lavar</span>
-          </div>
-          <div class="kpi-item">
-            <span class="kpi-label">El Niño (Pacífico)</span>
-            <span class="kpi-value warn">Forte +2,3°C</span>
-            <span class="kpi-sub">79–81% até fev–mar/2027</span>
+            <span id="kpi-spray" class="kpi-value alert">Observar</span>
+            <span id="kpi-spray-sub" class="kpi-sub">Checando chuva e vento</span>
           </div>
         </section>
 
@@ -1211,7 +1328,7 @@
           <div class="section-head">
             <div class="section-head-text">
               <h2 id="sec-cultura" class="section-title">1. Escolha a cultura para ver o que fazer</h2>
-              <p class="section-sub">Toque em uma cultura e marque como está a terra aí hoje para ajustar a orientação.</p>
+              <p class="section-sub">Os conselhos mudam automaticamente conforme a terra está encharcada, úmida ou secando.</p>
             </div>
             <button id="btn-speak-crop" class="btn btn-subtle speak-btn" type="button" data-speak-target="crop">
               <span aria-hidden="true">🔊</span> Ouvir cultura
@@ -1222,17 +1339,17 @@
             <button id="crop-tab-milho" class="crop-btn active" data-crop="milho" type="button" role="tab" aria-selected="true" aria-controls="crop-detail-panel" tabindex="0">
               <span class="crop-emoji" aria-hidden="true">🌽</span>
               <span class="crop-name">Milho</span>
-              <span class="crop-tag">Atenção à chuva</span>
+              <span class="crop-tag" id="crop-tag-milho">Cuidados do dia</span>
             </button>
             <button id="crop-tab-mamao" class="crop-btn" data-crop="mamao" type="button" role="tab" aria-selected="false" aria-controls="crop-detail-panel" tabindex="-1">
               <span class="crop-emoji" aria-hidden="true">🍈</span>
               <span class="crop-name">Mamão</span>
-              <span class="crop-tag">Alerta drenagem</span>
+              <span class="crop-tag" id="crop-tag-mamao">Cuidados do dia</span>
             </button>
             <button id="crop-tab-abacate" class="crop-btn" data-crop="abacate" type="button" role="tab" aria-selected="false" aria-controls="crop-detail-panel" tabindex="-1">
               <span class="crop-emoji" aria-hidden="true">🥑</span>
               <span class="crop-name">Abacate</span>
-              <span class="crop-tag">Drenagem e ponto</span>
+              <span class="crop-tag" id="crop-tag-abacate">Cuidados do dia</span>
             </button>
           </div>
 
@@ -1259,8 +1376,8 @@
         <section class="card" aria-labelledby="sec-clima">
           <div class="section-head">
             <div class="section-head-text">
-              <h2 id="sec-clima" class="section-title">2. Clima da Semana em Divinópolis (MG)</h2>
-              <p id="chart-caption" class="section-sub">Temperatura (°C) e umidade do ar (%) previstas pelo INMET / Prefeitura de Divinópolis (28/12 a 31/12/2026) e tendência para 02/01/2027.</p>
+              <h2 id="sec-clima" class="section-title">2. Clima dos Próximos 5 Dias em Divinópolis</h2>
+              <p id="chart-caption" class="section-sub">Temperatura (°C) e chuva prevista (mm) ou umidade do ar (%).</p>
             </div>
           </div>
 
@@ -1268,142 +1385,119 @@
             <div class="chart-legend" aria-hidden="true">
               <span class="legend-item"><span class="legend-swatch" style="background: var(--chart-max);"></span> Máxima (°C)</span>
               <span class="legend-item"><span class="legend-swatch" style="background: var(--chart-min);"></span> Mínima (°C)</span>
-              <span class="legend-item"><span class="legend-swatch bar" style="background: var(--chart-bar-fill); border: 1px solid var(--chart-bar);"></span> <span id="legend-bar-label">Umidade mín. (%)</span></span>
+              <span class="legend-item"><span class="legend-swatch bar" style="background: var(--chart-bar-fill); border: 1px solid var(--chart-bar);"></span> <span id="legend-bar-label">Chuva prevista (mm)</span></span>
             </div>
             <div class="chart-scroll" role="region" aria-label="Gráfico de temperatura e chuva ou umidade dos próximos dias" tabindex="0">
-              <svg id="weather-svg" viewBox="0 0 640 280" role="img" aria-label="Gráfico de temperatura máxima, mínima e umidade ou chuva para Divinópolis"></svg>
+              <svg id="weather-svg" viewBox="0 0 540 270" role="img" aria-label="Gráfico de temperatura máxima, mínima e chuva para Divinópolis"></svg>
             </div>
-            <figcaption id="chart-figcaption" class="chart-figcaption">
-              Os números aparecem direto nos pontos para facilitar a leitura sem precisar tocar no gráfico.
+            <figcaption class="chart-figcaption">
+              Os números ficam escritos direto nos pontos para facilitar a leitura no sol.
             </figcaption>
           </figure>
 
           <div id="forecast-cards" class="forecast-cards"></div>
         </section>
 
-        <section class="card" aria-labelledby="sec-elnino">
-          <div class="section-head">
-            <div class="section-head-text">
-              <h2 id="sec-elnino" class="section-title">3. O que o El Niño Forte muda no Centro-Oeste de MG</h2>
-              <p class="section-sub">Boletim do INMET (28/12/2026) e monitoramento do Oceano Pacífico (10/12/2026) traduzidos para a rotina do sítio.</p>
-            </div>
-          </div>
-          <div class="enso-grid">
-            <article class="enso-step">
-              <div class="enso-period">Agora • Dez/2026 a Jan/2027</div>
-              <h3 class="enso-headline">Calor alternado com pancadas fortes</h3>
-              <p class="enso-text">O El Niño forte (+2,3°C nas águas do Pacífico) traz verão mais quente e chuvas volumosas em Minas, muitas vezes concentradas em pancadas fortes. O solo fica bem abastecido, mas com risco de enxurrada e explosão de fungos.</p>
-            </article>
-            <article class="enso-step">
-              <div class="enso-period">Fevereiro de 2027</div>
-              <h3 class="enso-headline">Aproveitar janelas secas entre chuvas</h3>
-              <p class="enso-text">Grande parte do Centro-Oeste e Sul de MG ainda mantém boa água no solo, mas o INMET alerta: planejar tratos, colheita e plantio de 2ª safra aproveitando cada janela de 2–3 dias secos, sem depender só da média do mês.</p>
-            </article>
-            <article class="enso-step">
-              <div class="enso-period">Março a Junho de 2027</div>
-              <h3 class="enso-headline">El Niño perde força no outono</h3>
-              <p class="enso-text">A chance de El Niño forte segue acima de 81% até março, com retorno à normalidade favorecido entre abril e junho de 2027. Boa janela para escalonar milho mais tarde e preparar a irrigação para o período seco.</p>
-            </article>
-          </div>
-        </section>
+        <!-- Gavetas recolhíveis: mantêm a Aba 1 curta e sem sobrecarga -->
+        <div class="drawers-stack">
+          <section class="drawer-card" aria-labelledby="drawer-heading-caderno">
+            <h2 id="drawer-heading-caderno" class="drawer-heading">
+              <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-body-caderno">
+                <span class="drawer-toggle-main">
+                  <span><span aria-hidden="true">📓</span> Caderninho Rápido da Roça</span>
+                  <span id="notes-count-badge" class="badge badge-info">0 anotações</span>
+                </span>
+                <span class="drawer-chevron" aria-hidden="true">Abrir ▾</span>
+              </button>
+            </h2>
+            <div id="drawer-body-caderno" class="drawer-body" hidden>
+              <p class="section-sub">Toque em um botão para anotar o que fez hoje. Fica salvo no seu celular mesmo sem internet.</p>
 
-        <section class="card" aria-labelledby="sec-noticias">
-          <div class="section-head">
-            <div class="section-head-text">
-              <h2 id="sec-noticias" class="section-title">4. Clima e Mercado da Semana (Dezembro/2026)</h2>
-              <p class="section-sub">Resumo curto sobre Minas Gerais, milho, mamão e abacate. Para histórias de outros pequenos produtores, toque na aba <strong>Jornal dos Pequenos Produtores</strong> lá em cima.</p>
-            </div>
-          </div>
-          <div class="news-list">
-            <a class="news-item" href="https://www.sistemampa.com.br/planeta-diario/verao-em-minas-chuva-calor-2027/" target="_blank" rel="noopener noreferrer">
-              <div class="news-meta">
-                <span class="badge badge-warn"><span aria-hidden="true">🌦️</span> Clima MG</span>
-                <span>28/12/2026 • Sistema MPA (Divinópolis)</span>
+              <div class="quick-log-grid" role="group" aria-label="Registros rápidos de 1 toque">
+                <button class="btn quick-note-btn" type="button" data-quick-note="Reguei a lavoura">
+                  <span aria-hidden="true">💧</span> Reguei
+                </button>
+                <button class="btn quick-note-btn" type="button" data-quick-note="Adubei / fiz cobertura">
+                  <span aria-hidden="true">🌿</span> Adubei
+                </button>
+                <button class="btn quick-note-btn" type="button" data-quick-note="Fiz colheita">
+                  <span aria-hidden="true">🌽</span> Colhi
+                </button>
+                <button class="btn quick-note-btn" type="button" data-quick-note="Choveu forte no sítio">
+                  <span aria-hidden="true">🌧️</span> Choveu forte
+                </button>
+                <button class="btn quick-note-btn" type="button" data-quick-note="Limpei valetas / rocei o mato">
+                  <span aria-hidden="true">✂️</span> Limpei / Rocei
+                </button>
               </div>
-              <h3 class="news-title">Verão em Minas: calor agora e mais chuva até fevereiro de 2027</h3>
-              <p class="news-summary">Painel El Niño com participação do INMET indica 79% de chance de intensidade muito forte até fevereiro. Destaque para bom armazenamento de água em grande parte de MG e importância de aproveitar janelas secas para colheita e plantio de milho.</p>
-              <span class="news-cta">Ler matéria completa →</span>
-            </a>
 
-            <a class="news-item" href="https://www.comprerural.com/maior-oferta-pressiona-cotacoes-do-milho-mesmo-com-avanco-da-demanda-interna/" target="_blank" rel="noopener noreferrer">
-              <div class="news-meta">
-                <span class="badge badge-info"><span aria-hidden="true">🌽</span> Milho</span>
-                <span>28/12/2026 • Compre Rural</span>
+              <form id="note-form" class="note-form">
+                <label for="nota-roca" class="note-label">Ou escreva uma anotação curta (ex.: “Colhi 12 abacates bonitos”)</label>
+                <div class="note-input-row">
+                  <input id="nota-roca" class="note-input" type="text" maxlength="160" placeholder="Digite aqui..." autocomplete="off">
+                  <button class="btn btn-primary" type="submit">Salvar anotação</button>
+                </div>
+              </form>
+
+              <div id="notes-backup-row" class="notes-backup-row" hidden>
+                <span>Quer guardar uma cópia segura caso troque de celular?</span>
+                <a id="btn-wa-notes" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                  <span aria-hidden="true">📲</span> Salvar cópia no WhatsApp
+                </a>
               </div>
-              <h3 class="news-title">Maior oferta pressiona cotações do milho no fechamento do ano</h3>
-              <p class="news-summary">Mesmo com demanda interna firme, a oferta grande segura os preços do milho. Para o produtor menor, o ganho está em evitar perdas na lavoura (pragas e adubo lavado por chuva forte) e valorizar o milho verde e a venda local.</p>
-              <span class="news-cta">Ler matéria completa →</span>
-            </a>
 
-            <a class="news-item" href="https://www.agenciaminas.mg.gov.br/noticia/minas-gerais-deve-ter-recorde-de-producao-de-graos-na-safra-20262027" target="_blank" rel="noopener noreferrer">
-              <div class="news-meta">
-                <span class="badge badge-ok"><span aria-hidden="true">✅</span> Safra MG</span>
-                <span>02–15/12/2026 • Agência Minas / Conab</span>
-              </div>
-              <h3 class="news-title">Minas Gerais projeta safra recorde de 19,6 milhões de toneladas em 2026/27</h3>
-              <p class="news-summary">A Conab estima alta de 2,8% na produção mineira de grãos (e 365,3 milhões de toneladas no Brasil no levantamento de 15/12), com avanço da área de milho e atenção redobrada aos extremos climáticos ao longo do verão.</p>
-              <span class="news-cta">Ler matéria completa →</span>
-            </a>
-
-            <a class="news-item" href="https://www.jornalolabaro.com.br/boletim-da-conab-aponta-estabilidade-nas-frutas-e-alternancia-entre-altas-e-quedas-nas-hortalicas-em-novembro/" target="_blank" rel="noopener noreferrer">
-              <div class="news-meta">
-                <span class="badge badge-ok"><span aria-hidden="true">🍈</span> Frutas • Mamão e Abacate</span>
-                <span>18/12/2026 • Boletim Conab</span>
-              </div>
-              <h3 class="news-title">Frutas mantêm estabilidade no atacado com boa procura no fim de ano</h3>
-              <p class="news-summary">Levantamento da Conab aponta mercado estável para frutas nos entrepostos e fluxo ativo no mamão. Em semanas chuvosas, fruta colhida no ponto certo e sem manchas fúngicas garante preço e gira muito mais rápido.</p>
-              <span class="news-cta">Ler matéria completa →</span>
-            </a>
-          </div>
-        </section>
-
-        <section class="card" aria-labelledby="sec-caderninho">
-          <div class="section-head">
-            <div class="section-head-text">
-              <h2 id="sec-caderninho" class="section-title">5. Caderninho Rápido da Roça</h2>
-              <p class="section-sub">Toque em um botão para anotar o que fez hoje. Fica salvo só no seu celular e funciona sem internet.</p>
+              <ul id="notes-list" class="notes-list" aria-label="Últimas anotações do sítio"></ul>
+              <p id="notes-empty" class="notes-empty">Nenhuma anotação ainda. Toque em um dos botões acima para começar.</p>
             </div>
-          </div>
+          </section>
 
-          <div class="quick-log-grid" role="group" aria-label="Registros rápidos de 1 toque">
-            <button class="btn quick-note-btn" type="button" data-quick-note="Reguei a lavoura">
-              <span aria-hidden="true">💧</span> Reguei
-            </button>
-            <button class="btn quick-note-btn" type="button" data-quick-note="Adubei / fiz cobertura">
-              <span aria-hidden="true">🌿</span> Adubei
-            </button>
-            <button class="btn quick-note-btn" type="button" data-quick-note="Fiz colheita">
-              <span aria-hidden="true">🌽</span> Colhi
-            </button>
-            <button class="btn quick-note-btn" type="button" data-quick-note="Choveu forte no sítio">
-              <span aria-hidden="true">🌧️</span> Choveu forte
-            </button>
-            <button class="btn quick-note-btn" type="button" data-quick-note="Limpei valetas / rocei o mato">
-              <span aria-hidden="true">✂️</span> Limpei / Rocei
-            </button>
-          </div>
-
-          <form id="note-form" class="note-form">
-            <label for="nota-roca" class="note-label">Ou escreva uma anotação curta (ex.: “Colhi 12 abacates bonitos”)</label>
-            <div class="note-input-row">
-              <input id="nota-roca" class="note-input" type="text" maxlength="160" placeholder="Digite aqui..." autocomplete="off">
-              <button class="btn btn-primary" type="submit">Salvar anotação</button>
+          <section class="drawer-card" aria-labelledby="drawer-heading-elnino">
+            <h2 id="drawer-heading-elnino" class="drawer-heading">
+              <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-body-elnino">
+                <span class="drawer-toggle-main">
+                  <span><span aria-hidden="true">🌎</span> El Niño e Clima dos Próximos Meses</span>
+                  <span id="enso-badge" class="badge badge-warn">Forte (+2,3°C)</span>
+                </span>
+                <span class="drawer-chevron" aria-hidden="true">Abrir ▾</span>
+              </button>
+            </h2>
+            <div id="drawer-body-elnino" class="drawer-body" hidden>
+              <p id="enso-subtitle" class="section-sub"></p>
+              <div id="enso-grid" class="enso-grid"></div>
             </div>
-          </form>
+          </section>
 
-          <ul id="notes-list" class="notes-list" aria-label="Últimas anotações do sítio"></ul>
-          <p id="notes-empty" class="notes-empty">Nenhuma anotação ainda. Toque em um dos botões acima para começar.</p>
-        </section>
+          <section class="drawer-card" aria-labelledby="drawer-heading-mercado">
+            <h2 id="drawer-heading-mercado" class="drawer-heading">
+              <button type="button" class="drawer-toggle" aria-expanded="false" aria-controls="drawer-body-mercado">
+                <span class="drawer-toggle-main">
+                  <span><span aria-hidden="true">📈</span> Clima e Mercado da Semana</span>
+                  <span id="mercado-badge" class="badge badge-ok">4 notícias</span>
+                </span>
+                <span class="drawer-chevron" aria-hidden="true">Abrir ▾</span>
+              </button>
+            </h2>
+            <div id="drawer-body-mercado" class="drawer-body" hidden>
+              <p class="section-sub">Resumo atualizado automaticamente toda segunda-feira em português.</p>
+              <div id="mercado-list" class="news-list"></div>
+            </div>
+          </section>
+        </div>
       </div>
 
       <!-- ABA 2: JORNAL DOS PEQUENOS PRODUTORES -->
       <div id="tab-jornal" class="tab-panel hidden" role="tabpanel" aria-labelledby="main-tab-jornal">
         <section class="newspaper-masthead" aria-labelledby="jornal-titulo">
-          <div class="masthead-kicker">Edição de 29 de dezembro de 2026 • De produtor para produtor</div>
+          <div id="jornal-kicker" class="masthead-kicker">Edição: Semana de 29/12/2026 • De produtor para produtor</div>
           <h2 id="jornal-titulo" class="masthead-title">Jornal dos Pequenos Produtores</h2>
           <p class="masthead-desc">
-            Histórias reais de soluções práticas, cooperativas e invenções simples criadas por pequenos agricultores em Minas Gerais, no Brasil e pelo mundo — escolhidas para quem lida com milho, frutas, água e chuva.
+            Histórias reais e práticas criadas por pequenos agricultores em Minas Gerais, no Brasil e pelo mundo. Toque em <strong>“Ler mais aqui”</strong> para ler tudo na própria tela, sem anúncios.
           </p>
+          <div class="action-row">
+            <a id="btn-wa-jornal" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">📲</span> Enviar edição no WhatsApp
+            </a>
+          </div>
           <div class="peer-filters" role="group" aria-label="Filtrar histórias">
             <button class="soil-chip active" data-peer-filter="todos" type="button" aria-pressed="true">Todas (6)</button>
             <button class="soil-chip" data-peer-filter="brasil" type="button" aria-pressed="false">Minas e Brasil</button>
@@ -1418,9 +1512,12 @@
 
     <footer class="footer-note">
       <p><strong>Apoio em Minas Gerais e emergência:</strong> em caso de chuva muito forte, enxurrada ou risco de queda de árvore/encosta, ligue para a <strong>Defesa Civil: 199</strong>. Para assistência técnica, mudas e programas da agricultura familiar em Divinópolis, procure a <a class="footer-link" href="https://www.emater.mg.gov.br/" target="_blank" rel="noopener noreferrer">Emater-MG</a>.</p>
-      <p>Fontes: INMET, Open-Meteo, Prefeitura de Divinópolis, Sistema MPA, Conab, Embrapa, Agência Minas e FAO. Toque em <strong>“Atualizar tempo”</strong> sempre que quiser conferir os próximos dias.</p>
+      <p>Fontes: INMET, Open-Meteo, Conab, Embrapa, Agência Minas, Sistema MPA e FAO. As notícias e histórias são renovadas automaticamente toda segunda-feira.</p>
+      <div id="install-help" class="install-help" hidden></div>
       <div class="footer-links">
-        <span>Versão leve e offline • Salva suas preferências no celular</span>
+        <button id="btn-install-footer" class="btn btn-subtle" type="button">
+          <span aria-hidden="true">📲</span> Colocar na tela inicial
+        </button>
         <a class="btn btn-subtle" href="#topo"><span aria-hidden="true">↑</span> Voltar ao topo</a>
       </div>
     </footer>
@@ -1434,191 +1531,318 @@
         largeText: 'roca_large_text_v1',
         theme: 'roca_theme_v1',
         weather: 'roca_weather_cache_v1',
+        edition: 'roca_edicao_cache_v1',
         soilManual: 'roca_soil_manual_v1',
         notes: 'roca_notes_v1',
         crop: 'roca_crop_v1',
         installDismissed: 'roca_install_dismissed_v1'
       };
 
+      /* Conteúdo das 3 culturas 100% coerente com cada condição de terra (encharcado | umido | seco) */
       const CROP_DATA = {
         milho: {
           name: 'Milho',
+          tags: {
+            encharcado: 'Evitar adubar na chuva',
+            umido: 'Bom para pendoar',
+            seco: 'Atenção à sede/calor'
+          },
           plantacao: {
-            badge: '⚠️ Atenção à chuva',
-            badgeClass: 'badge-warn',
-            action: 'Aproveite a umidade, mas não mexa em terra encharcada.',
-            desc: 'Para novos plantios (milho verde escalonado ou 2ª safra cedo), espere 1 dia de estiada para não compactar o solo. Se for jogar adubo de cobertura (ureia), evite véspera de temporal forte para a chuva não lavar o nutriente.'
+            encharcado: {
+              badge: '⚠️ Atenção à chuva',
+              badgeClass: 'badge-warn',
+              action: 'Não mexa em terra encharcada e segure adubo de cobertura.',
+              desc: 'Para novos plantios (milho verde escalonado ou 2ª safra cedo), espere 1 dia de estiada para não compactar o solo. Se for jogar ureia, evite véspera de temporal forte para a chuva não lavar o nutriente.'
+            },
+            umido: {
+              badge: '✅ Momento bom',
+              badgeClass: 'badge-ok',
+              action: 'Solo ideal para tratos leves e cobertura se estiver na fase.',
+              desc: 'Com a terra úmida sem poças, a planta aproveita bem os nutrientes. Se for aplicar adubo de cobertura, prefira horas frescas (início da manhã ou fim da tarde) para render mais.'
+            },
+            seco: {
+              badge: '⚠️ Proteger do calor',
+              badgeClass: 'badge-warn',
+              action: 'Evite adubar em pó no sol quente e mantenha palhada no pé.',
+              desc: 'Em dias secos e quentes, jogar ureia sobre a terra seca e sem chuva faz o adubo evaporar e pode queimar folhas. Mantenha palha ou capim roçado entre as linhas para segurar frescor na raiz.'
+            }
           },
           hidratacao: {
             encharcado: {
               badge: '✅ Não irrigar',
               badgeClass: 'badge-ok',
               action: 'Desligue a irrigação nesta semana.',
-              desc: 'As pancadas previstas suprem o milho com folga. Confira só se há poças paradas nas baixadas, que amarelam a planta nova.'
+              desc: 'A chuva prevista supre o milho com folga. Confira só se há poças paradas nas baixadas, que amarelam a planta nova e sufocam a raiz.'
             },
             umido: {
               badge: '✅ Solo bom',
               badgeClass: 'badge-ok',
               action: 'Mantenha sem rega e acompanhe o pendoamento.',
-              desc: 'Com solo úmido na medida, o milho desenvolve bem. Só volte a irrigar se abrir um veranico de calor acima de 30°C por mais de 4–5 dias, principalmente quando estiver soltando pendão e enchendo grão.'
+              desc: 'Com solo úmido na medida, o milho desenvolve bem. Só volte a irrigar se abrir sequência de calor acima de 30°C por mais de 3–4 dias seguidos.'
             },
             seco: {
               badge: '⚠️ Regar cedo',
               badgeClass: 'badge-warn',
-              action: 'Retome a irrigação no início da manhã ou fim da tarde.',
-              desc: 'Com o calor do El Niño, se faltar água no pendoamento ou enchimento da espiga, o grão falha na ponta. Uma rega boa nessa fase salva a colheita.'
+              action: 'Regue bem cedo ou no fim da tarde, principalmente na florada.',
+              desc: 'No calor forte e sem chuva, faltar água no pendoamento ou enchimento da espiga deixa a ponta da espiga falhada. Uma rega caprichada nesse momento salva a colheita.'
             }
           },
           colheita: {
-            badge: 'ℹ️ Ponto certo',
-            badgeClass: 'badge-info',
-            action: 'Milho verde: colha cedo. Milho seco: espere janela de sol.',
-            desc: 'No milho verde, aperte um grão com a unha: se sair caldo leitoso e o cabelo da espiga estiver escuro, está no ponto — colha de manhã cedo para manter doce. No milho seco, evite colher molhado para não dar grão ardido ou mofado.'
+            encharcado: {
+              badge: 'ℹ️ Esperar enxugar',
+              badgeClass: 'badge-info',
+              action: 'Milho verde: colha cedo. Milho seco: espere janela de sol.',
+              desc: 'No milho verde, aperte um grão com a unha: se sair caldo leitoso e o cabelo estiver escuro, está no ponto. No milho seco, evite colher molhado para não mofar ou dar grão ardido.'
+            },
+            umido: {
+              badge: '✅ Ponto certo',
+              badgeClass: 'badge-ok',
+              action: 'Colha o milho verde de manhã para manter mais doce.',
+              desc: 'Teste apertando um grão com a unha: caldo leitoso indica o ponto ideal de milho verde. Para grão seco, colha só depois que o sol secar o orvalho da palha.'
+            },
+            seco: {
+              badge: '✅ Bom para colher',
+              badgeClass: 'badge-ok',
+              action: 'Tempo seco ótimo para milho seco; verde sempre bem cedo.',
+              desc: 'Sol firme facilita secar e armazenar o milho seco sem mofo. No milho verde, colha logo ao clarear do dia e leve para a sombra para a espiga não murchar no calor.'
+            }
           },
-          watchout: '<strong>Olho vivo na umidade alta:</strong> revise o cartucho das plantas atrás de <strong>lagarta-do-cartucho</strong> e observe se há <strong>cigarrinha-do-milho</strong> (pequena, amarelada, pula ao tocar a folha). Com muito abafamento, também aparecem manchas nas folhas.'
+          watchout: {
+            encharcado: {
+              tone: '',
+              html: '<strong>Olho vivo com solo encharcado e abafamento:</strong> revise o cartucho atrás de <strong>lagarta-do-cartucho</strong>, observe manchas nas folhas e veja se há <strong>cigarrinha-do-milho</strong> (pequena, amarelada, pula ao tocar a folha).'
+            },
+            umido: {
+              tone: 'tone-warn',
+              html: '<strong>Olho vivo na lavoura:</strong> dê uma volta rápida olhando o cartucho das plantas atrás de <strong>lagarta-do-cartucho</strong> e de <strong>cigarrinha-do-milho</strong>, principalmente nas bordas do terreno.'
+            },
+            seco: {
+              tone: 'tone-warn',
+              html: '<strong>Olho vivo no tempo seco e quente:</strong> calor seco acelera <strong>lagarta-do-cartucho</strong>, <strong>cigarrinha-do-milho</strong> e <strong>ácaros</strong> (folhas com pontinhos amarelos ou aspecto empoeirado). Olhe a parte de baixo das folhas.'
+            }
+          }
         },
         mamao: {
           name: 'Mamão',
+          tags: {
+            encharcado: 'Alerta de drenagem',
+            umido: 'Equilíbrio de água',
+            seco: 'Rega curta e frequente'
+          },
           plantacao: {
-            badge: '🚨 Alerta drenagem',
-            badgeClass: 'badge-alert',
-            action: 'Mamoeiro odeia raiz encharcada — abra escoamento já.',
-            desc: 'Água parada por 24 a 48 horas no pé do mamão sufoca as raízes e abre porta para podridão-do-pé. Limpe valetas entre linhas e mantenha o mato roçado para o vento circular. Mudas novas: sempre em cova elevada (camalhão).'
+            encharcado: {
+              badge: '🚨 Alerta drenagem',
+              badgeClass: 'badge-alert',
+              action: 'Mamoeiro odeia raiz encharcada — abra escoamento já.',
+              desc: 'Água parada por 24 a 48 horas no pé do mamão sufoca as raízes e abre porta para podridão-do-pé. Limpe valetas entre linhas e mantenha o mato roçado para o vento circular.'
+            },
+            umido: {
+              badge: '✅ Bem ventilado',
+              badgeClass: 'badge-ok',
+              action: 'Mantenha o mato baixo e as valetas prontas para a próxima chuva.',
+              desc: 'Solo úmido sem poça é ótimo para o mamoeiro. Aproveite para retirar folhas secas encostadas no tronco e deixar o pé ventilado — mudas novas sempre em cova elevada (camalhão).'
+            },
+            seco: {
+              badge: '⚠️ Proteger do sol',
+              badgeClass: 'badge-warn',
+              action: 'Cubra o solo ao redor da copa com palha (sem encostar no tronco).',
+              desc: 'Com sol forte e calor acima de 30°C, a cobertura morta segura a umidade da rega por muito mais tempo e protege as raízes rasas do mamoeiro. Deixe um palmo livre colado no caule.'
+            }
           },
           hidratacao: {
             encharcado: {
               badge: '🚨 Cortar água',
               badgeClass: 'badge-alert',
               action: 'Irrigação zero — foco total em tirar água do pé.',
-              desc: 'Com solo muito molhado e umidade alta, qualquer rega extra aumenta o risco de perder o pé por fungo de raiz. Só volte a molhar quando os primeiros 5 cm de terra começarem a secar.'
+              desc: 'Com solo muito molhado, qualquer rega extra aumenta o risco de perder o pé por fungo de raiz. Só volte a molhar quando os primeiros 5 cm de terra começarem a secar.'
             },
             umido: {
               badge: '✅ Sem rega hoje',
               badgeClass: 'badge-ok',
-              action: 'Aguarde a terra secar um pouco na superfície.',
-              desc: 'O mamoeiro gosta de umidade constante, mas nunca de barro encharcado. Faça o teste da mão: se apertar um punhado de terra e ela grudar molhada, ainda não precisa irrigar.'
+              action: 'Aguarde a superfície da terra começar a secar.',
+              desc: 'Faça o teste da mão: se apertar um punhado de terra e ela grudar molhada, ainda não precisa irrigar. O mamoeiro gosta de terra fresca, nunca de barro.'
             },
             seco: {
               badge: '⚠️ Regas curtas',
               badgeClass: 'badge-warn',
-              action: 'Volte com regas curtas e mais frequentes.',
-              desc: 'Se o El Niño abrir dias quentes e secos (>30°C), o mamoeiro sente rápido: derruba flor e dá fruta miúda. Prefira molhar pouco todo dia (ou dia sim, dia não) do que encharcar de uma vez.'
+              action: 'Faça regas curtas e mais frequentes, de manhã ou à tardinha.',
+              desc: 'No calor seco, o mamoeiro sente rápido: derruba flor e dá fruta miúda ou torta. Prefira molhar pouco todo dia (ou dia sim, dia não) do que encharcar tudo de uma vez.'
             }
           },
           colheita: {
-            badge: '⚠️ Colher de vez',
-            badgeClass: 'badge-warn',
-            action: 'Colha logo nas primeiras riscas amarelas na casca.',
-            desc: 'Em semana chuvosa, deixar o mamão amadurecer demais no pé faz a casca rachar, atrair mosca-das-frutas e melar rápido. Colha cedo, com cuidado para o leite não queimar a casca dos outros frutos.'
+            encharcado: {
+              badge: '⚠️ Colher de vez',
+              badgeClass: 'badge-warn',
+              action: 'Colha logo nas primeiras riscas amarelas na casca.',
+              desc: 'Com chuva forte, deixar o mamão amadurecer demais no pé faz a casca rachar, atrair mosca-das-frutas e melar rápido. Cuidado para o leite não queimar outros frutos.'
+            },
+            umido: {
+              badge: '✅ Colher cedo',
+              badgeClass: 'badge-ok',
+              action: 'Colha nas primeiras riscas amarelas e limpe o leite da casca.',
+              desc: 'Colher de manhã cedo garante fruto mais firme para transporte e venda. Acomode em caixas forradas para evitar batidas e manchas.'
+            },
+            seco: {
+              badge: '✅ Colher na fresca',
+              badgeClass: 'badge-ok',
+              action: 'Colha logo ao amanhecer e tire do sol direto imediatamente.',
+              desc: 'Com sol forte, mamão colhido quente ou deixado no calor amolece rápido e pode queimar a casca. Colha nas primeiras riscas amarelas e leve direto para local sombreado e ventilado.'
+            }
           },
-          watchout: '<strong>Olho vivo na umidade alta:</strong> calor úmido com chuva forte dispara <strong>pinta-preta</strong>, <strong>antracnose</strong> (manchas afundadas no fruto) e <strong>podridão-do-pé</strong>. Retire folhas velhas amareladas e frutos podres do chão para cortar o foco.'
+          watchout: {
+            encharcado: {
+              tone: '',
+              html: '<strong>Olho vivo com chuva e umidade alta:</strong> dispara <strong>pinta-preta</strong>, <strong>antracnose</strong> (manchas afundadas no fruto) e <strong>podridão-do-pé</strong>. Retire folhas velhas amareladas e frutos caídos podres para cortar o foco.'
+            },
+            umido: {
+              tone: 'tone-warn',
+              html: '<strong>Olho vivo no mamoeiro:</strong> revise folhas velhas atrás de manchas de <strong>pinta-preta</strong> e fique atento a <strong>ácaros</strong> se o tempo virar para mais seco.'
+            },
+            seco: {
+              tone: 'tone-warn',
+              html: '<strong>Olho vivo no calor seco:</strong> sol quente e pouca chuva favorecem <strong>ácaro-rajado</strong> e <strong>ácaro-branco</strong> (folhas novas enroladas, amareladas ou com teias finas) e <strong>queda de flores</strong> se faltar água.'
+            }
+          }
         },
         abacate: {
           name: 'Abacate',
+          tags: {
+            encharcado: 'Proteger a raiz',
+            umido: 'Enchimento do fruto',
+            seco: 'Molhar borda da copa'
+          },
           plantacao: {
-            badge: '⚠️ Proteger raiz',
-            badgeClass: 'badge-warn',
-            action: 'Mantenha o pé limpo, drenado e sem poda pesada agora.',
-            desc: 'Assim como o mamão, o abacateiro é sensível a solo encharcado (risco de podridão de raiz). Faça coroamento leve tirando mato colado no tronco para o caule secar depois da chuva. Evite podas fortes enquanto os frutos estão enchendo.'
+            encharcado: {
+              badge: '⚠️ Proteger raiz',
+              badgeClass: 'badge-warn',
+              action: 'Mantenha o pé limpo, drenado e sem poda pesada agora.',
+              desc: 'O abacateiro é sensível a solo encharcado (risco de podridão de raiz). Tire o mato colado no tronco para o caule secar depois da chuva e evite podas fortes com os frutos enchendo.'
+            },
+            umido: {
+              badge: '✅ Pomar firme',
+              badgeClass: 'badge-ok',
+              action: 'Coroamento leve e cobertura seca sob a copa.',
+              desc: 'Mantenha uma camada de palha ou folhas secas sob a sombra da copa (deixando 20 cm livres do tronco). Isso segura nutrientes e protege as raízes superficiais.'
+            },
+            seco: {
+              badge: '⚠️ Cuidar no calor',
+              badgeClass: 'badge-warn',
+              action: 'Não faça poda agora e proteja a terra sob a copa com palha.',
+              desc: 'Podar no calor forte expõe tronco e frutos novos à queimadura de sol. Mantenha capim seco ou folhas debaixo da copa (20 cm livres do tronco) para reduzir a evaporação.'
+            }
           },
           hidratacao: {
             encharcado: {
               badge: '✅ Sem irrigação',
               badgeClass: 'badge-ok',
               action: 'A chuva da semana já supre o pomar — confira o escoamento.',
-              desc: 'Evite água empoçada perto do tronco. Uma leve cobertura morta (palha ou capim seco) sob a copa, deixando 20 cm livres ao redor do caule, protege a raiz contra erosão da chuva forte.'
+              desc: 'Evite água empoçada perto do tronco. Solo saturado por vários dias seguidos enfraquece o abacateiro e derruba frutos novos.'
             },
             umido: {
               badge: '✅ Equilibrado',
               badgeClass: 'badge-ok',
-              action: 'Solo está ideal para o enchimento dos frutos.',
-              desc: 'Não precisa irrigar enquanto as pancadas de verão continuarem regulares. Essa água de dezembro e janeiro ajuda o fruto a ganhar tamanho e óleo.'
+              action: 'Solo está ótimo para o enchimento dos frutos.',
+              desc: 'Não precisa irrigar enquanto a terra estiver fresca sob a palhada. Essa umidade ajuda o fruto a ganhar tamanho e óleo.'
             },
             seco: {
               badge: '⚠️ Molhar a copa',
               badgeClass: 'badge-warn',
-              action: 'Irrigue na projeção da copa, nunca direto no tronco.',
-              desc: 'Se abrir veranico forte em janeiro, irrigar na borda da sombra da copa evita queda precoce de frutos pequenos. Molhar o tronco favorece fungos na casca.'
+              action: 'Irrigue na borda da sombra da copa, nunca direto no tronco.',
+              desc: 'As raízes que bebem água ficam na projeção da copa, não coladas no caule. Regar em dias secos evita queda prematura de frutos pequenos e frutos murchos.'
             }
           },
           colheita: {
-            badge: 'ℹ️ Colher firme',
-            badgeClass: 'badge-info',
-            action: 'Colha com tesoura deixando 1 cm de cabinho.',
-            desc: 'Abacate não amadurece direito no pé: observe se o fruto já encheu bem e a casca perdeu um pouco do brilho. Teste 2 frutos em casa — se amolecerem em alguns dias sem murchar, o pé está pronto. Nunca puxe arrancando o cabinho, senão entra fungo por ali.'
+            encharcado: {
+              badge: 'ℹ️ Colher firme',
+              badgeClass: 'badge-info',
+              action: 'Colha em hora enxuta com tesoura deixando 1 cm de cabinho.',
+              desc: 'Evite colher abacate molhado para não facilitar fungo na cicatriz. Teste 2 frutos em casa: se amolecerem sem murchar, o pé está pronto. Nunca arranque puxando o cabinho.'
+            },
+            umido: {
+              badge: '✅ Colher com tesoura',
+              badgeClass: 'badge-ok',
+              action: 'Deixe 1 cm de cabinho e evite bater os frutos na caixa.',
+              desc: 'Observe se o fruto encheu bem e a casca perdeu parte do brilho. Colher firme de manhã preserva melhor a polpa e valoriza a venda.'
+            },
+            seco: {
+              badge: '✅ Colher na sombra',
+              badgeClass: 'badge-ok',
+              action: 'Colha bem cedo com 1 cm de cabinho e guarde longe do sol.',
+              desc: 'Abacate recém-colhido no sol forte perde qualidade e mancha fácil. Colha ao amanhecer usando tesoura e mantenha em caixas ventiladas na sombra.'
+            }
           },
-          watchout: '<strong>Olho vivo na umidade alta:</strong> fique atento à <strong>antracnose</strong> (manchas escuras que aparecem quando o abacate amadurece) e à <strong>broca-do-fruto</strong> (furo com pó branco na casca). Fruto caído no chão com furo deve ser recolhido e descartado longe do pomar.'
+          watchout: {
+            encharcado: {
+              tone: '',
+              html: '<strong>Olho vivo com chuva e abafamento:</strong> atenção à <strong>antracnose</strong> (manchas escuras que aparecem quando o fruto amadurece) e à <strong>broca-do-fruto</strong> (furo com pó branco). Recolha frutos caídos e descarte longe.'
+            },
+            umido: {
+              tone: 'tone-warn',
+              html: '<strong>Olho vivo no pomar:</strong> procure furos com pó branco (<strong>broca-do-fruto</strong>) e recolha frutos caídos no chão para não espalhar praga.'
+            },
+            seco: {
+              tone: 'tone-warn',
+              html: '<strong>Olho vivo no tempo seco e quente:</strong> fique atento à <strong>broca-do-fruto</strong>, a <strong>ácaros</strong> nas folhas e a <strong>frutos queimados de sol</strong> ou caindo por falta d’água nas pontas dos galhos.'
+            }
+          }
         }
       };
 
-      const PEER_STORIES = [
-        {
-          id: 'quenia-abacate',
-          tags: ['mundo', 'agua'],
-          badge: '🥑 Abacate • Quênia',
-          badgeClass: 'badge-ok',
-          date: '28/12/2026 • China Daily',
-          title: 'Pequenos produtores de abacate se juntam em cooperativa e montam empacotadora própria',
-          body: 'Na região de Gatanga (Quênia), pequenos produtores de abacate deixaram de depender apenas de compradores intermediários: organizaram uma cooperativa e investiram em uma casa de embalagem própria para selecionar, padronizar e vender o fruto direto para mercados de melhor preço.',
-          takeaway: 'Mesmo em propriedade menor, caprichar no padrão da fruta (colhida firme com cabinho) e somar volume com vizinhos da região aumenta muito o poder de venda.',
-          url: 'https://www.chinadaily.com.cn/a/202612/29/WS6b330ba2e4b03ebf851a4e8a.html'
+      /* Edição fallback caso o fetch local ./data/edicao.json falhe (ex.: aberto offline pela 1ª vez) */
+      const FALLBACK_EDITION = {
+        updated_at: '2026-12-29T11:50:00-03:00',
+        edicao_label: 'Semana de 29/12/2026',
+        enso: {
+          badge: 'Forte (+2,3°C)',
+          summary_short: '79–81% até fev–mar/2027',
+          subtitle: 'Boletim do INMET (28/12/2026) traduzido para a rotina do sítio.',
+          steps: [
+            {
+              period: 'Agora • Dez/2026 a Jan/2027',
+              headline: 'Calor alternado com pancadas fortes',
+              text: 'O El Niño forte (+2,3°C no Pacífico) traz dias de sol e calor forte alternados com pancadas volumosas em Minas.'
+            },
+            {
+              period: 'Fevereiro de 2027',
+              headline: 'Aproveitar janelas secas entre chuvas',
+              text: 'Planejar tratos, colheita e plantio de 2ª safra aproveitando cada janela de 2–3 dias secos.'
+            },
+            {
+              period: 'Março a Junho de 2027',
+              headline: 'El Niño perde força no outono',
+              text: 'Retorno gradual à normalidade favorecido entre abril e junho de 2027. Hora de planejar irrigação para a seca.'
+            }
+          ]
         },
-        {
-          id: 'fao-desidratacao',
-          tags: ['mundo', 'agua'],
-          badge: '🍈 Frutas • Prêmio FAO',
-          badgeClass: 'badge-warn',
-          date: '02/12/2026 • Organização da ONU para Agricultura (FAO)',
-          title: 'Serviço compartilhado de desidratação salva colheita de frutas de pequenos agricultores',
-          body: 'Premiada pela FAO neste mês de dezembro, uma iniciativa no Quênia criou um modelo de desidratação sob demanda para pequenos produtores rurais: em vez de perder frutas que amadurecem rápido demais, o agricultor seca o excedente e vende por muito mais tempo. Na mesma premiação, uma iniciativa brasileira do Ceará também foi destaque por fortalecer a rede local de alimentos.',
-          takeaway: 'Em semanas chuvosas em que mamão ou outras frutas amadurecem tudo de uma vez, transformar o excedente em fruta seca, polpa congelada ou doce caseiro evita prejuízo.',
-          url: 'https://www.fao.org/newsroom/detail/fao-innovation-award-2026-recognizes-moroccan-company-using-ai-to-improve-crop-health/en'
-        },
-        {
-          id: 'mg-fruticultura',
-          tags: ['brasil'],
-          badge: '🌱 Minas Gerais • Fruticultura',
-          badgeClass: 'badge-ok',
-          date: '25/12/2026 e 28/10/2026 • Correio da Cidade / Notícias Agrícolas',
-          title: 'Fruticultura mineira cresce 29% em dez anos e projetos de campo alcançam mais de 3 mil produtores',
-          body: 'Levantamentos recentes mostram que a fruticultura em Minas Gerais avançou 29% na última década, empurrada também pelas feiras e compras da agricultura familiar. Em 2026, projetos de agroecologia e capacitação no estado chegaram a mais de 3 mil pessoas, enquanto municípios vizinhos na região central mineira (como Betim) reforçaram a entrega de mudas frutíferas para diversificar pequenos sítios.',
-          takeaway: 'Combinar milho com frutas como mamão e abacate está exatamente no caminho que mais gera renda estável para pequenos produtores em Minas.',
-          url: 'https://www.jornalcorreiodacidade.com.br/noticias/52558-projetos-de-agroecologia-capacita-produtores-rurais-e-gera-renda-em-minas'
-        },
-        {
-          id: 'embrapa-cisternas',
-          tags: ['brasil', 'agua'],
-          badge: '💧 Brasil • Água, Solo e Máquinas',
-          badgeClass: 'badge-info',
-          date: '04/12/2026 • Embrapa Clima Temperado',
-          title: 'Pequenos agricultores mostram máquinas adaptadas, cisternas de chuva e casas de sementes com a Embrapa',
-          body: 'No encontro Agroecologia 2026, pequenos produtores, Emater e Embrapa realizaram a 3ª Exposição de Máquinas para a Agricultura Familiar, firmaram acordo até 2029 para fortalecer guardiões e feiras de sementes crioulas e demonstraram cisternas de placas para guardar água da chuva junto com manejo de palhada para proteger o solo contra compactação.',
-          takeaway: 'Boa tecnologia no sítio não precisa ser cara: guardar água da chuva em cisterna e manter palhada cobrindo a terra protege a raiz tanto no aguaceiro quanto na seca.',
-          url: 'https://www.embrapa.br/busca-de-noticias/-/noticia/150979838/agroecologia-2026-celebra-pioneiros-e-firma-acordo-para-a-conservacao-de-sementes'
-        },
-        {
-          id: 'irrigacao-solar',
-          tags: ['mundo', 'agua'],
-          badge: '☀️ Água • Irrigação Solar',
-          badgeClass: 'badge-info',
-          date: '2026 • Instituto Internacional de Gestão da Água e IFPRI',
-          title: 'Produtores adotam bomba solar compartilhada e gotejamento para cortar gasto de água pela metade',
-          body: 'Em experiências documentadas em 2026 com pequenos produtores de milho e hortaliças, agricultores compraram bombas solares e passaram a fornecer água sob demanda para chácaras vizinhas, enquanto sistemas solares ligados a gotejamento reduziram o consumo de água entre 35% e 55% e permitiram colher justamente na entressafra seca, quando o preço sobe.',
-          takeaway: 'Na hora de pensar em irrigação para a seca de 2027, gotejamento com energia solar (ou rateado entre vizinhos) paga a conta muito mais rápido do que bomba a diesel ou conta de luz alta.',
-          url: 'https://www.ifpri.org/blog/irrigation-as-a-service-expanding-water-access-for-smallholder-and-women-farmers/'
-        },
-        {
-          id: 'mg-mudas',
-          tags: ['brasil', 'agua'],
-          badge: '🌳 Minas Gerais • Apoio ao Produtor',
-          badgeClass: 'badge-ok',
-          date: '10/12/2026 • Agência Minas',
-          title: 'Minas Gerais entrega 300 mil mudas para proteção de nascentes e fortalecimento de sítios familiares',
-          body: 'A Secretaria de Agricultura de Minas Gerais e parceiros anunciaram neste mês a entrega de 300 mil mudas florestais voltadas a produtores rurais e agricultura familiar, além da ampliação de kits de feiras livres para facilitar a venda direta de quem produz em pequena escala no estado.',
-          takeaway: 'Vale dar uma passada no escritório local da Emater-MG em Divinópolis: boa parte das entregas de mudas, orientações técnicas e programas para agricultura familiar sai direto por lá.',
-          url: 'https://www.agenciaminas.mg.gov.br/noticia/secretaria-de-estado-de-agricultura-e-parceiros-vao-entregar-300-mil-mudas-florestais-a-produtores-rurais'
-        }
-      ];
+        mercado: [
+          {
+            badge: '🌦️ Clima MG',
+            badgeClass: 'badge-warn',
+            meta: '28/12/2026 • Sistema MPA (Divinópolis)',
+            title: 'Verão em Minas: calor agora e mais chuva até fevereiro de 2027',
+            summary: 'Painel El Niño com participação do INMET indica 79% de chance de intensidade muito forte até fevereiro.',
+            url: 'https://www.sistemampa.com.br/planeta-diario/verao-em-minas-chuva-calor-2027/',
+            lang: 'pt'
+          }
+        ],
+        jornal: [
+          {
+            id: 'mg-fruticultura',
+            tags: ['brasil'],
+            badge: '🌱 Minas Gerais • Fruticultura',
+            badgeClass: 'badge-ok',
+            date: '25/12/2026 • Correio da Cidade',
+            title: 'Fruticultura mineira cresce 29% em dez anos e projetos de campo alcançam mais de 3 mil produtores',
+            body: 'A fruticultura em Minas Gerais avançou 29% na última década, empurrada pelas feiras e compras da agricultura familiar.',
+            details: [
+              'Combinar grãos como milho com frutas de giro constante (mamão e abacate) ajuda a equilibrar o caixa durante todo o ano.'
+            ],
+            takeaway: 'Diversificar entre milho e frutas está no caminho que mais gera renda estável para pequenos produtores em Minas.',
+            url: 'https://www.jornalcorreiodacidade.com.br/noticias/52558-projetos-de-agroecologia-capacita-produtores-rurais-e-gera-renda-em-minas',
+            source_lang: 'pt'
+          }
+        ]
+      };
 
       const BASE_FORECAST = [
         { label: 'Ontem (28/12)', short: '28/12', min: 20, max: 30, humMin: 50, humMax: 100, rainMm: null, rainProb: null, windMax: null, cond: 'Chuva isolada', icon: '🌦️', today: false },
@@ -1630,8 +1854,9 @@
 
       let forecast = BASE_FORECAST.slice();
       let isLiveMode = false;
+      let currentEdition = FALLBACK_EDITION;
       let selectedCrop = 'milho';
-      let selectedSoil = 'encharcado';
+      let selectedSoil = 'umido';
       let selectedPeerFilter = 'todos';
       let deferredInstallPrompt = null;
       let activeSpeakBtn = null;
@@ -1648,9 +1873,7 @@
       function writeStorage(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {
-          /* Sem espaço ou modo privado */
-        }
+        } catch (e) {}
       }
 
       function announce(text) {
@@ -1671,27 +1894,17 @@
 
       function todayIsoKey() {
         const now = new Date();
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const d = String(now.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       }
 
       function formatBrDate(dt) {
-        const dd = String(dt.getDate()).padStart(2, '0');
-        const mm = String(dt.getMonth() + 1).padStart(2, '0');
-        const yyyy = dt.getFullYear();
-        return `${dd}/${mm}/${yyyy}`;
+        return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()}`;
       }
 
       function formatTimeBr(isoStr) {
         const dt = new Date(isoStr);
         if (Number.isNaN(dt.getTime())) return '';
-        const dd = String(dt.getDate()).padStart(2, '0');
-        const mm = String(dt.getMonth() + 1).padStart(2, '0');
-        const hh = String(dt.getHours()).padStart(2, '0');
-        const mi = String(dt.getMinutes()).padStart(2, '0');
-        return `${dd}/${mm} às ${hh}:${mi}`;
+        return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')} às ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
       }
 
       function stripTags(html) {
@@ -1715,9 +1928,7 @@
 
       function stopSpeaking() {
         if (!speechSupported) return;
-        try {
-          window.speechSynthesis.cancel();
-        } catch (e) {}
+        try { window.speechSynthesis.cancel(); } catch (e) {}
         resetSpeakButtons();
       }
 
@@ -1728,9 +1939,7 @@
           return;
         }
         stopSpeaking();
-        if (!btn.dataset.originalHtml) {
-          btn.dataset.originalHtml = btn.innerHTML;
-        }
+        if (!btn.dataset.originalHtml) btn.dataset.originalHtml = btn.innerHTML;
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'pt-BR';
         utterance.rate = 0.94;
@@ -1764,25 +1973,26 @@
         const rule = document.getElementById('kpi-rule').textContent.trim();
         const spray = document.getElementById('kpi-spray').textContent.trim();
         const title = document.getElementById('summary-title').textContent.trim();
-        const msg = `Painel da Roça — Divinópolis (MG)\n${title}\nTemperatura: ${temp}\nChuva/Umidade: ${rain}\nRega: ${rule} | Pulverizar/Adubar: ${spray}\n\nVeja o painel completo:\nhttps://raphaelvitoi.github.io/roca/`;
+        const msg = `Painel da Roça — Divinópolis (MG)\n${title}\nTemperatura: ${temp}\nChuva/Umidade: ${rain}\nRega: ${rule} | Pulverizar/Adubar: ${spray}\n\nAbrir painel:\nhttps://raphaelvitoi.github.io/roca/`;
         waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       }
 
-      /* Renderização da cultura */
+      /* Renderização da cultura (100% dinâmica por solo: encharcado | umido | seco) */
       function renderCropPanel() {
+        ['milho', 'mamao', 'abacate'].forEach((key) => {
+          const tagEl = document.getElementById(`crop-tag-${key}`);
+          if (tagEl && CROP_DATA[key].tags[selectedSoil]) {
+            tagEl.textContent = CROP_DATA[key].tags[selectedSoil];
+          }
+        });
+
         const crop = CROP_DATA[selectedCrop];
+        const plant = crop.plantacao[selectedSoil];
         const hid = crop.hidratacao[selectedSoil];
-        let plant = crop.plantacao;
-        if (selectedCrop === 'mamao' && selectedSoil !== 'encharcado') {
-          plant = {
-            badge: '⚠️ Cuidar da drenagem',
-            badgeClass: 'badge-warn',
-            action: 'Mantenha o escoamento limpo para as próximas pancadas.',
-            desc: 'O mamoeiro não tolera água parada por 24 a 48 horas. Como hoje o solo não está encharcado, aproveite para roçar o mato, deixar o pé ventilado e preparar valetas antes de voltar a chuva forte. Mudas novas: sempre em cova elevada (camalhão).'
-          };
-        }
-        const container = document.getElementById('crop-pillars');
-        container.innerHTML = `
+        const col = crop.colheita[selectedSoil];
+        const watch = crop.watchout[selectedSoil];
+
+        document.getElementById('crop-pillars').innerHTML = `
           <article class="pillar-card">
             <div class="pillar-head">
               <h3 class="pillar-title">Plantação e Manejo</h3>
@@ -1802,17 +2012,19 @@
           <article class="pillar-card">
             <div class="pillar-head">
               <h3 class="pillar-title">Colheita</h3>
-              <span class="badge ${crop.colheita.badgeClass}">${crop.colheita.badge}</span>
+              <span class="badge ${col.badgeClass}">${col.badge}</span>
             </div>
-            <p class="pillar-action">${crop.colheita.action}</p>
-            <p class="pillar-desc">${crop.colheita.desc}</p>
+            <p class="pillar-action">${col.action}</p>
+            <p class="pillar-desc">${col.desc}</p>
           </article>
         `;
-        document.getElementById('crop-watchout').innerHTML = crop.watchout;
+
+        const watchEl = document.getElementById('crop-watchout');
+        watchEl.className = `watchout-box ${watch.tone || ''}`.trim();
+        watchEl.innerHTML = watch.html;
+
         const detailPanel = document.getElementById('crop-detail-panel');
-        if (detailPanel) {
-          detailPanel.setAttribute('aria-labelledby', `crop-tab-${selectedCrop}`);
-        }
+        if (detailPanel) detailPanel.setAttribute('aria-labelledby', `crop-tab-${selectedCrop}`);
       }
 
       function updateSoilButtonsUI() {
@@ -1823,58 +2035,161 @@
         });
       }
 
-      /* Renderização do Jornal dos Pares */
+      /* Renderização da edição dinâmica (El Niño, Mercado e Jornal dos Pares) */
+      function renderEditionSections() {
+        const ed = currentEdition || FALLBACK_EDITION;
+
+        // El Niño
+        const enso = ed.enso || FALLBACK_EDITION.enso;
+        document.getElementById('enso-badge').textContent = enso.badge || 'Atualizado';
+        document.getElementById('enso-subtitle').textContent = enso.subtitle || '';
+        document.getElementById('enso-grid').innerHTML = (enso.steps || []).map((step) => `
+          <article class="enso-step">
+            <div class="enso-period">${escapeHtml(step.period || '')}</div>
+            <h3 class="enso-headline">${escapeHtml(step.headline || '')}</h3>
+            <p class="enso-text">${escapeHtml(step.text || '')}</p>
+          </article>
+        `).join('');
+
+        // Mercado
+        const mercado = Array.isArray(ed.mercado) ? ed.mercado : [];
+        document.getElementById('mercado-badge').textContent = `${mercado.length} ${mercado.length === 1 ? 'notícia' : 'notícias'}`;
+        document.getElementById('mercado-list').innerHTML = mercado.map((item) => {
+          const cta = item.lang === 'en' ? 'Abrir fonte original (em inglês) ↗' : 'Ler matéria completa ↗';
+          return `
+            <a class="news-item" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+              <div class="news-meta">
+                <span class="badge ${escapeHtml(item.badgeClass || 'badge-ok')}">${escapeHtml(item.badge || 'Mercado')}</span>
+                <span>${escapeHtml(item.meta || '')}</span>
+              </div>
+              <h3 class="news-title">${escapeHtml(item.title || '')}</h3>
+              <p class="news-summary">${escapeHtml(item.summary || '')}</p>
+              <span class="news-cta">${cta}</span>
+            </a>
+          `;
+        }).join('');
+
+        // Cabeçalho do Jornal + botão WhatsApp da edição
+        const label = ed.edicao_label || 'Edição atual';
+        document.getElementById('jornal-kicker').textContent = `Edição: ${label} • De produtor para produtor`;
+        const jornal = Array.isArray(ed.jornal) ? ed.jornal : [];
+        const filterAllBtn = document.querySelector('.soil-chip[data-peer-filter="todos"]');
+        if (filterAllBtn) filterAllBtn.textContent = `Todas (${jornal.length})`;
+
+        const highlights = jornal.slice(0, 2).map((s, i) => `${i + 1}. ${s.title}`).join('\n');
+        const waJornalMsg = `Jornal dos Pequenos Produtores — ${label}\n\n${highlights}\n\nLeia tudo sem anúncios no Painel da Roça:\nhttps://raphaelvitoi.github.io/roca/`;
+        const waJornalBtn = document.getElementById('btn-wa-jornal');
+        if (waJornalBtn) waJornalBtn.href = `https://wa.me/?text=${encodeURIComponent(waJornalMsg)}`;
+
+        renderPeerStories();
+      }
+
       function renderPeerStories() {
+        const stories = (currentEdition && Array.isArray(currentEdition.jornal)) ? currentEdition.jornal : [];
         const list = selectedPeerFilter === 'todos'
-          ? PEER_STORIES
-          : PEER_STORIES.filter((item) => item.tags.includes(selectedPeerFilter));
+          ? stories
+          : stories.filter((item) => Array.isArray(item.tags) && item.tags.includes(selectedPeerFilter));
+
         const container = document.getElementById('peer-stories');
+        if (!list.length) {
+          container.innerHTML = '<p class="notes-empty">Nenhuma história nesse filtro nesta edição. Toque em “Todas”.</p>';
+          return;
+        }
+
         container.innerHTML = list.map((item) => {
-          const waText = `Olha que ideia boa do Jornal dos Pequenos Produtores:\n\n${item.title}\n\nAproveitar no sítio: ${item.takeaway}\n\nMatéria: ${item.url}`;
+          const detailsArr = Array.isArray(item.details) ? item.details : [];
+          const hasDetails = detailsArr.length > 0;
+          const detailsId = `peer-details-${escapeHtml(item.id)}`;
+          const isEnglish = item.source_lang === 'en';
+          const sourceLabel = isEnglish
+            ? 'Fonte original (em inglês) ↗'
+            : 'Fonte original (site externo) ↗';
+          const sourceClass = isEnglish ? 'btn btn-source-en' : 'btn btn-subtle';
+          const waText = `Olha que ideia boa do Jornal dos Pequenos Produtores:\n\n${item.title}\n\nAproveitar no sítio: ${item.takeaway}\n\nAbrir no Painel da Roça:\nhttps://raphaelvitoi.github.io/roca/`;
           const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
           const speakBtnHtml = speechSupported
-            ? `<button class="btn btn-subtle speak-btn" type="button" data-story-id="${item.id}" aria-pressed="false"><span aria-hidden="true">🔊</span> Ouvir história</button>`
+            ? `<button class="btn btn-subtle speak-btn" type="button" data-story-id="${escapeHtml(item.id)}" aria-pressed="false"><span aria-hidden="true">🔊</span> Ouvir história</button>`
             : '';
+          const expandBtnHtml = hasDetails
+            ? `<button class="btn btn-primary peer-expand-btn" type="button" aria-expanded="false" aria-controls="${detailsId}"><span aria-hidden="true">📖</span> Ler mais aqui</button>`
+            : '';
+          const detailsHtml = hasDetails
+            ? `<div id="${detailsId}" class="peer-details" hidden>${detailsArr.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>`
+            : '';
+
           return `
             <article class="peer-card">
               <div class="news-meta">
-                <span class="badge ${item.badgeClass}">${item.badge}</span>
-                <span>${item.date}</span>
+                <span class="badge ${escapeHtml(item.badgeClass || 'badge-ok')}">${escapeHtml(item.badge || 'História')}</span>
+                <span>${escapeHtml(item.date || '')}</span>
               </div>
-              <h3 class="news-title">${item.title}</h3>
-              <p class="news-summary">${item.body}</p>
+              <h3 class="news-title">${escapeHtml(item.title || '')}</h3>
+              <p class="news-summary">${escapeHtml(item.body || '')}</p>
+              ${detailsHtml}
               <div class="peer-idea-box">
-                <strong>O que dá pra aproveitar no sítio:</strong> ${item.takeaway}
+                <strong>O que dá pra aproveitar no sítio:</strong> ${escapeHtml(item.takeaway || '')}
               </div>
               <div class="action-row">
+                ${expandBtnHtml}
                 ${speakBtnHtml}
                 <a class="btn btn-whatsapp" href="${waHref}" target="_blank" rel="noopener noreferrer">
                   <span aria-hidden="true">📲</span> Enviar no WhatsApp
                 </a>
-                <a class="btn btn-subtle" href="${item.url}" target="_blank" rel="noopener noreferrer">
-                  Ler matéria completa →
+                <a class="${sourceClass}" href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer">
+                  ${sourceLabel}
                 </a>
               </div>
             </article>
           `;
         }).join('');
 
+        container.querySelectorAll('.peer-expand-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.getAttribute('aria-controls'));
+            if (!target) return;
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            target.hidden = expanded;
+            btn.innerHTML = expanded
+              ? '<span aria-hidden="true">📖</span> Ler mais aqui'
+              : '<span aria-hidden="true">▲</span> Fechar leitura';
+          });
+        });
+
         if (speechSupported) {
           container.querySelectorAll('[data-story-id]').forEach((btn) => {
             btn.addEventListener('click', () => {
-              const story = PEER_STORIES.find((s) => s.id === btn.dataset.storyId);
+              const story = stories.find((s) => s.id === btn.dataset.storyId);
               if (!story) return;
-              const speechText = `${story.title}. ${story.body} O que dá para aproveitar no sítio: ${story.takeaway}`;
+              const extra = Array.isArray(story.details) ? story.details.join(' ') : '';
+              const speechText = `${story.title}. ${story.body} ${extra} O que dá para aproveitar no sítio: ${story.takeaway}`;
               toggleSpeak(speechText, btn);
             });
           });
         }
       }
 
+      async function loadEditionJson() {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch('./data/edicao.json', { cache: 'no-cache', signal: ctrl.signal });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error('Falha ao carregar edição');
+          const data = await res.json();
+          if (data && Array.isArray(data.jornal) && data.jornal.length > 0 && Array.isArray(data.mercado)) {
+            currentEdition = data;
+            writeStorage(STORAGE_KEYS.edition, data);
+            renderEditionSections();
+          }
+        } catch (e) {
+          /* Mantém cache offline ou fallback embutido */
+        }
+      }
+
       /* Cartões dos próximos 5 dias */
       function renderForecastCards() {
-        const el = document.getElementById('forecast-cards');
-        el.innerHTML = forecast.slice(0, 5).map((d) => {
+        document.getElementById('forecast-cards').innerHTML = forecast.slice(0, 5).map((d) => {
           const tempStr = d.max != null ? `${d.min}° / ${d.max}°C` : `Mín ${d.min}°C`;
           let extra = d.cond;
           if (d.rainMm != null) {
@@ -1894,7 +2209,7 @@
         }).join('');
       }
 
-      /* Gráfico vetorial SVG inline (zero dependências, números visíveis nos pontos) */
+      /* Gráfico vetorial SVG inline (5 dias inteiros no celular) */
       function renderChart() {
         const svg = document.getElementById('weather-svg');
         if (!svg) return;
@@ -1908,6 +2223,7 @@
         const plotW = W - padL - padR;
         const plotH = H - padT - padB;
         svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
         const days = forecast.slice(0, 5);
         const n = Math.max(days.length, 1);
 
@@ -1925,8 +2241,6 @@
         const yBarH = (v) => Math.max(0, (v / barMax) * (plotH * 0.72));
 
         const parts = [];
-
-        // Grades horizontais suaves de temperatura
         for (let step = 0; step <= 3; step++) {
           const val = Math.round(tMinDomain + (tRange / 3) * step);
           const y = yTemp(val);
@@ -1934,10 +2248,8 @@
           parts.push(`<text x="${padL - 7}" y="${y + 5}" text-anchor="end" font-size="14" font-weight="700" fill="var(--color-text-muted)">${val}°</text>`);
         }
 
-        // Eixo de base
         parts.push(`<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--color-border)" stroke-width="1.5"/>`);
 
-        // Barras de chuva (mm) ou umidade mínima (%)
         const barW = Math.min(48, (plotW / n) * 0.5);
         days.forEach((d, i) => {
           const cx = xAt(i);
@@ -1950,31 +2262,25 @@
             parts.push(`<rect x="${cx - barW / 2}" y="${by}" width="${barW}" height="${bh}" rx="6" fill="var(--chart-bar-fill)" stroke="var(--chart-bar)" stroke-width="1.5"/>`);
           }
           const barText = isLiveMode ? `${Math.round(val)}mm` : `${val}%`;
-          const textY = padT + plotH + 45;
-          parts.push(`<text x="${cx}" y="${textY}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--chart-bar)">${barText}</text>`);
+          parts.push(`<text x="${cx}" y="${padT + plotH + 45}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--chart-bar)">${barText}</text>`);
         });
 
-        // Polilinha de máxima
         const maxPts = [];
         days.forEach((d, i) => {
-          if (d.max != null) maxPts.push({ x: xAt(i), y: yTemp(d.max), v: d.max });
+          if (d.max != null) maxPts.push({ x: xAt(i), y: yTemp(d.max) });
         });
         if (maxPts.length > 1) {
-          const dStr = maxPts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-          parts.push(`<path d="${dStr}" fill="none" stroke="var(--chart-max)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+          parts.push(`<path d="${maxPts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="var(--chart-max)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`);
         }
 
-        // Polilinha de mínima
         const minPts = [];
         days.forEach((d, i) => {
-          if (d.min != null) minPts.push({ x: xAt(i), y: yTemp(d.min), v: d.min });
+          if (d.min != null) minPts.push({ x: xAt(i), y: yTemp(d.min) });
         });
         if (minPts.length > 1) {
-          const dStr = minPts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-          parts.push(`<path d="${dStr}" fill="none" stroke="var(--chart-min)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+          parts.push(`<path d="${minPts.map((p, idx) => `${idx === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" fill="none" stroke="var(--chart-min)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`);
         }
 
-        // Pontos e rótulos numéricos diretos (evitando colisão se máx e mín ficarem próximos)
         days.forEach((d, i) => {
           const cx = xAt(i);
           let yMaxLabel = d.max != null ? yTemp(d.max) - 12 : null;
@@ -1993,18 +2299,14 @@
             parts.push(`<circle cx="${cx}" cy="${py}" r="6" fill="var(--chart-min)" stroke="var(--color-surface)" stroke-width="2"/>`);
             parts.push(`<text x="${cx}" y="${Math.min(padT + plotH - 4, yMinLabel)}" text-anchor="middle" font-size="16" font-weight="800" fill="var(--chart-min)">${d.min}°</text>`);
           }
-          // Data no eixo X
           parts.push(`<text x="${cx}" y="${padT + plotH + 23}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--color-text-primary)">${d.short}</text>`);
         });
 
-        // Título lateral do eixo da barra (sutil, direita)
         const rightLabel = isLiveMode ? 'mm' : '%';
         parts.push(`<text x="${W - padR + 6}" y="${padT + plotH + 45}" text-anchor="start" font-size="12" font-weight="700" fill="var(--chart-bar)">${rightLabel}</text>`);
 
         const legendBar = document.getElementById('legend-bar-label');
-        if (legendBar) {
-          legendBar.textContent = isLiveMode ? 'Chuva prevista (mm)' : 'Umidade mín. (%)';
-        }
+        if (legendBar) legendBar.textContent = isLiveMode ? 'Chuva prevista (mm)' : 'Umidade mín. (%)';
 
         const ariaSummary = days.map((d) => {
           const t = d.max != null ? `mínima ${d.min} e máxima ${d.max} graus` : `mínima ${d.min} graus`;
@@ -2107,7 +2409,6 @@
           ? `Salvo offline • ${stamp}`
           : `Atualizado • ${stamp}`;
 
-        // Sugere solo automaticamente só se o usuário ainda não escolheu manualmente hoje
         const manual = readStorage(STORAGE_KEYS.soilManual, null);
         const noteEl = document.getElementById('soil-suggestion-note');
         if (!manual || manual.date !== todayIsoKey()) {
@@ -2117,7 +2418,7 @@
           selectedSoil = suggested;
           updateSoilButtonsUI();
           if (noteEl) {
-            noteEl.textContent = 'Sugerimos a opção acima com base na chuva prevista. Se aí no sítio estiver diferente, é só tocar no botão certo.';
+            noteEl.textContent = 'Ajustamos automaticamente pela previsão de hoje. Se aí no sítio estiver diferente, é só tocar na opção certa.';
             noteEl.hidden = false;
           }
         } else if (noteEl) {
@@ -2182,7 +2483,7 @@
         }
       }
 
-      /* Caderninho Rápido da Roça */
+      /* Caderninho Rápido da Roça + backup WhatsApp */
       function loadNotes() {
         const raw = readStorage(STORAGE_KEYS.notes, []);
         return Array.isArray(raw) ? raw : [];
@@ -2190,6 +2491,24 @@
 
       function renderNotes() {
         const notes = loadNotes();
+        const badgeEl = document.getElementById('notes-count-badge');
+        if (badgeEl) {
+          badgeEl.textContent = `${notes.length} ${notes.length === 1 ? 'anotação' : 'anotações'}`;
+        }
+
+        const backupRow = document.getElementById('notes-backup-row');
+        const waNotesBtn = document.getElementById('btn-wa-notes');
+        if (backupRow && waNotesBtn) {
+          if (notes.length > 0) {
+            const lines = notes.map((n) => `• ${formatTimeBr(n.at)} — ${n.text}`).join('\n');
+            const msg = `Caderninho da Roça (backup de ${formatBrDate(new Date())})\n\n${lines}\n\nPainel da Roça: https://raphaelvitoi.github.io/roca/`;
+            waNotesBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            backupRow.hidden = false;
+          } else {
+            backupRow.hidden = true;
+          }
+        }
+
         const listEl = document.getElementById('notes-list');
         const emptyEl = document.getElementById('notes-empty');
         if (!notes.length) {
@@ -2276,22 +2595,43 @@
         }
       }
 
-      /* Instalação PWA */
+      /* Gavetas recolhíveis acessíveis */
+      function bindDrawers() {
+        document.querySelectorAll('.drawer-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.getAttribute('aria-controls'));
+            if (!target) return;
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            target.hidden = expanded;
+            const chevron = btn.querySelector('.drawer-chevron');
+            if (chevron) chevron.textContent = expanded ? 'Abrir ▾' : 'Fechar ▴';
+          });
+        });
+      }
+
+      /* Instalação PWA (Android + iPhone) */
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+        || window.navigator.standalone === true;
+
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-        if (!readStorage(STORAGE_KEYS.installDismissed, false)) {
+        if (!isStandalone && !readStorage(STORAGE_KEYS.installDismissed, false)) {
           document.getElementById('install-banner').hidden = false;
         }
       });
 
       window.addEventListener('DOMContentLoaded', () => {
-        // Esconder botões de voz se navegador não suportar
         if (!speechSupported) {
           document.querySelectorAll('.speak-btn').forEach((btn) => { btn.hidden = true; });
         }
 
-        // Restaurar preferências
+        if (isStandalone) {
+          const footerInstallBtn = document.getElementById('btn-install-footer');
+          if (footerInstallBtn) footerInstallBtn.hidden = true;
+        }
+
         if (readStorage(STORAGE_KEYS.largeText, false)) {
           document.body.classList.add('large-text');
           const fontBtn = document.getElementById('btn-font');
@@ -2300,8 +2640,12 @@
           fontBtn.textContent = 'A- Letra Normal';
         }
 
-        const savedTheme = readStorage(STORAGE_KEYS.theme, 'light');
-        applyTheme(savedTheme);
+        applyTheme(readStorage(STORAGE_KEYS.theme, 'light'));
+
+        const savedEdition = readStorage(STORAGE_KEYS.edition, null);
+        if (savedEdition && Array.isArray(savedEdition.jornal) && savedEdition.jornal.length > 0) {
+          currentEdition = savedEdition;
+        }
 
         const savedCrop = readStorage(STORAGE_KEYS.crop, 'milho');
         if (CROP_DATA[savedCrop]) selectedCrop = savedCrop;
@@ -2311,7 +2655,8 @@
           selectedSoil = manualSoil.soil;
         }
 
-        // Sincronizar UI das culturas
+        bindDrawers();
+
         function activateCrop(btn) {
           selectedCrop = btn.dataset.crop;
           writeStorage(STORAGE_KEYS.crop, selectedCrop);
@@ -2331,7 +2676,6 @@
         if (activeCropBtn) activateCrop(activeCropBtn);
         bindTablistKeyboard(document.querySelector('.crop-tabs'), '.crop-btn', activateCrop);
 
-        // Sincronizar abas principais
         function activateMainTab(btn) {
           const target = btn.dataset.tab;
           document.querySelectorAll('.main-tab').forEach((b) => {
@@ -2349,7 +2693,6 @@
         });
         bindTablistKeyboard(document.querySelector('.main-nav'), '.main-tab', activateMainTab);
 
-        // Botões de condição do solo
         updateSoilButtonsUI();
         document.querySelectorAll('.soil-chip[data-soil]').forEach((chip) => {
           chip.addEventListener('click', () => {
@@ -2363,7 +2706,6 @@
           });
         });
 
-        // Filtros do Jornal dos Pares
         document.querySelectorAll('.soil-chip[data-peer-filter]').forEach((chip) => {
           chip.addEventListener('click', () => {
             selectedPeerFilter = chip.dataset.peerFilter;
@@ -2377,7 +2719,6 @@
           });
         });
 
-        // Tamanho da letra
         const fontBtn = document.getElementById('btn-font');
         fontBtn.addEventListener('click', () => {
           const on = document.body.classList.toggle('large-text');
@@ -2387,7 +2728,6 @@
           writeStorage(STORAGE_KEYS.largeText, on);
         });
 
-        // Alternar tema claro/escuro
         document.getElementById('btn-theme').addEventListener('click', () => {
           const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
           const next = isDark ? 'light' : 'dark';
@@ -2395,7 +2735,6 @@
           applyTheme(next);
         });
 
-        // Leitura em voz alta (resumo e cultura)
         if (speechSupported) {
           const speakSummaryBtn = document.getElementById('btn-speak-summary');
           speakSummaryBtn.addEventListener('click', () => toggleSpeak(getSummaryPlainText(), speakSummaryBtn));
@@ -2403,16 +2742,17 @@
           const speakCropBtn = document.getElementById('btn-speak-crop');
           speakCropBtn.addEventListener('click', () => {
             const crop = CROP_DATA[selectedCrop];
+            const plant = crop.plantacao[selectedSoil];
             const hid = crop.hidratacao[selectedSoil];
-            const text = `Orientações para ${crop.name}. Plantação: ${crop.plantacao.action} ${crop.plantacao.desc}. Hidratação: ${hid.action} ${hid.desc}. Colheita: ${crop.colheita.action} ${crop.colheita.desc}. ${stripTags(crop.watchout)}`;
+            const col = crop.colheita[selectedSoil];
+            const watch = crop.watchout[selectedSoil];
+            const text = `Orientações para ${crop.name}. Plantação: ${plant.action} ${plant.desc}. Hidratação: ${hid.action} ${hid.desc}. Colheita: ${col.action} ${col.desc}. ${stripTags(watch.html)}`;
             toggleSpeak(text, speakCropBtn);
           });
         }
 
-        // Atualizar tempo manualmente
         document.getElementById('btn-refresh').addEventListener('click', () => fetchLiveWeather(true));
 
-        // Caderninho Rápido da Roça
         document.querySelectorAll('.quick-note-btn').forEach((btn) => {
           btn.addEventListener('click', () => addNote(btn.dataset.quickNote));
         });
@@ -2429,7 +2769,6 @@
           input.focus();
         });
 
-        // Banner de instalação PWA
         document.getElementById('btn-install').addEventListener('click', async () => {
           if (!deferredInstallPrompt) return;
           deferredInstallPrompt.prompt();
@@ -2442,7 +2781,32 @@
           document.getElementById('install-banner').hidden = true;
         });
 
-        // Render inicial (cache offline imediato se existir, senão base INMET)
+        const footerInstallBtn = document.getElementById('btn-install-footer');
+        const installHelp = document.getElementById('install-help');
+        if (footerInstallBtn && installHelp) {
+          footerInstallBtn.addEventListener('click', async () => {
+            if (deferredInstallPrompt) {
+              deferredInstallPrompt.prompt();
+              await deferredInstallPrompt.userChoice;
+              deferredInstallPrompt = null;
+              document.getElementById('install-banner').hidden = true;
+              return;
+            }
+            if (!installHelp.hidden) {
+              installHelp.hidden = true;
+              return;
+            }
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            installHelp.innerHTML = isIOS
+              ? '<strong>No iPhone:</strong> toque no ícone <strong>Compartilhar</strong> (quadrado com seta para cima) e depois em <strong>“Adicionar à Tela de Início”</strong>.'
+              : '<strong>No Android (Chrome):</strong> toque nos <strong>3 pontinhos</strong> no canto de cima da tela e depois em <strong>“Adicionar à tela inicial”</strong> ou <strong>“Instalar app”</strong>.';
+            installHelp.hidden = false;
+          });
+        }
+
+        // Render inicial imediato
+        renderEditionSections();
+        renderNotes();
         const cached = readStorage(STORAGE_KEYS.weather, null);
         if (cached && Array.isArray(cached.days) && cached.days.length > 0) {
           applyLiveForecast(cached.days, cached.updatedAt, true);
@@ -2451,11 +2815,11 @@
           renderChart();
           updateWhatsAppSummaryLink();
         }
-        renderPeerStories();
-        renderNotes();
-        fetchLiveWeather(false);
 
-        // Registrar Service Worker para uso offline
+        // Atualiza clima ao vivo e edição semanal em paralelo
+        fetchLiveWeather(false);
+        loadEditionJson();
+
         if ('serviceWorker' in navigator && location.protocol !== 'file:') {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         }

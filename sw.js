@@ -1,7 +1,8 @@
-const CACHE_NAME = 'roca-v2';
+const CACHE_NAME = 'roca-v3';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
+  './data/edicao.json',
   './manifest.webmanifest',
   './icon.svg'
 ];
@@ -31,7 +32,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Cross-origin (ex.: Open-Meteo): deixa o app gerenciar cache no localStorage.
+  // Cross-origin (ex.: Open-Meteo): gerenciado via localStorage no app.
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -43,6 +44,10 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match('./index.html')))
+      .catch(() => caches.match(request).then((cached) => {
+        if (cached) return cached;
+        if (url.pathname.endsWith('.json')) return new Response('{}', { status: 503 });
+        return caches.match('./index.html');
+      }))
   );
 });

@@ -1,0 +1,162 @@
+{
+  "updated_at": "2026-12-29T11:50:00-03:00",
+  "edicao_label": "Semana de 29/12/2026",
+  "enso": {
+    "badge": "Forte (+2,3°C)",
+    "summary_short": "79–81% até fev–mar/2027",
+    "subtitle": "Boletim do INMET (28/12/2026) e monitoramento do Oceano Pacífico (10/12/2026) traduzidos para a rotina do sítio.",
+    "steps": [
+      {
+        "period": "Agora • Dez/2026 a Jan/2027",
+        "headline": "Calor alternado com pancadas fortes",
+        "text": "O El Niño forte (+2,3°C nas águas do Pacífico) traz verão mais quente e chuvas irregulares em Minas — dias seguidos de sol e calor forte alternados com pancadas volumosas. Em dias secos, atenção à rega; quando chover forte, atenção à enxurrada e fungos."
+      },
+      {
+        "period": "Fevereiro de 2027",
+        "headline": "Aproveitar janelas secas entre chuvas",
+        "text": "Grande parte do Centro-Oeste e Sul de MG ainda mantém boa água no solo, mas o INMET alerta: planejar tratos, colheita e plantio de 2ª safra aproveitando cada janela de 2–3 dias secos, sem depender só da média do mês."
+      },
+      {
+        "period": "Março a Junho de 2027",
+        "headline": "El Niño perde força no outono",
+        "text": "A chance de El Niño forte segue acima de 81% até março, com retorno à normalidade favorecido entre abril e junho de 2027. Boa janela para escalonar milho mais tarde e preparar a irrigação para o período seco."
+      }
+    ]
+  },
+  "mercado": [
+    {
+      "badge": "🌦️ Clima MG",
+      "badgeClass": "badge-warn",
+      "meta": "28/12/2026 • Sistema MPA (Divinópolis)",
+      "title": "Verão em Minas: calor agora e mais chuva até fevereiro de 2027",
+      "summary": "Painel El Niño com participação do INMET indica 79% de chance de intensidade muito forte até fevereiro. Destaque para bom armazenamento de água em grande parte de MG e importância de aproveitar janelas secas para colheita e plantio de milho.",
+      "url": "https://www.sistemampa.com.br/planeta-diario/verao-em-minas-chuva-calor-2027/",
+      "lang": "pt"
+    },
+    {
+      "badge": "🌽 Milho",
+      "badgeClass": "badge-info",
+      "meta": "28/12/2026 • Compre Rural",
+      "title": "Maior oferta pressiona cotações do milho no fechamento do ano",
+      "summary": "Mesmo com demanda interna firme, a oferta grande segura os preços do milho. Para o produtor menor, o ganho está em evitar perdas na lavoura (pragas e adubo lavado por chuva forte) e valorizar o milho verde e a venda local.",
+      "url": "https://www.comprerural.com/maior-oferta-pressiona-cotacoes-do-milho-mesmo-com-avanco-da-demanda-interna/",
+      "lang": "pt"
+    },
+    {
+      "badge": "✅ Safra MG",
+      "badgeClass": "badge-ok",
+      "meta": "02–15/12/2026 • Agência Minas / Conab",
+      "title": "Minas Gerais projeta safra recorde de 19,6 milhões de toneladas em 2026/27",
+      "summary": "A Conab estima alta de 2,8% na produção mineira de grãos (e 365,3 milhões de toneladas no Brasil no levantamento de 15/12), com avanço da área de milho e atenção redobrada aos extremos climáticos ao longo do verão.",
+      "url": "https://www.agenciaminas.mg.gov.br/noticia/minas-gerais-deve-ter-recorde-de-producao-de-graos-na-safra-20262027",
+      "lang": "pt"
+    },
+    {
+      "badge": "🍈 Frutas • Mamão e Abacate",
+      "badgeClass": "badge-ok",
+      "meta": "18/12/2026 • Boletim Conab",
+      "title": "Frutas mantêm estabilidade no atacado com boa procura no fim de ano",
+      "summary": "Levantamento da Conab aponta mercado estável para frutas nos entrepostos e fluxo ativo no mamão. Fruta colhida no ponto certo e sem manchas garante preço e gira muito mais rápido.",
+      "url": "https://www.jornalolabaro.com.br/boletim-da-conab-aponta-estabilidade-nas-frutas-e-alternancia-entre-altas-e-quedas-nas-hortalicas-em-novembro/",
+      "lang": "pt"
+    }
+  ],
+  "jornal": [
+    {
+      "id": "mg-fruticultura",
+      "tags": ["brasil"],
+      "badge": "🌱 Minas Gerais • Fruticultura",
+      "badgeClass": "badge-ok",
+      "date": "25/12/2026 • Correio da Cidade / Notícias Agrícolas",
+      "title": "Fruticultura mineira cresce 29% em dez anos e projetos de campo alcançam mais de 3 mil produtores",
+      "body": "Levantamentos recentes mostram que a fruticultura em Minas Gerais avançou 29% na última década, empurrada também pelas feiras e compras da agricultura familiar.",
+      "details": [
+        "Em 2026, projetos de agroecologia e capacitação no estado chegaram a mais de 3 mil pessoas, enquanto municípios vizinhos na região central mineira (como Betim) reforçaram a entrega de mudas frutíferas para diversificar pequenos sítios.",
+        "Para quem vende em pequena escala, a vantagem está em não depender de uma cultura só: quando o milho está com preço mais apertado, frutas de giro constante (como mamão e abacate) ajudam a manter caixa no mês inteiro."
+      ],
+      "takeaway": "Combinar milho com frutas como mamão e abacate está exatamente no caminho que mais gera renda estável para pequenos produtores em Minas.",
+      "url": "https://www.jornalcorreiodacidade.com.br/noticias/52558-projetos-de-agroecologia-capacita-produtores-rurais-e-gera-renda-em-minas",
+      "source_lang": "pt"
+    },
+    {
+      "id": "embrapa-cisternas",
+      "tags": ["brasil", "agua"],
+      "badge": "💧 Brasil • Água, Solo e Máquinas",
+      "badgeClass": "badge-info",
+      "date": "04/12/2026 • Embrapa Clima Temperado",
+      "title": "Pequenos agricultores mostram máquinas adaptadas, cisternas de chuva e casas de sementes com a Embrapa",
+      "body": "No encontro Agroecologia 2026, pequenos produtores, Emater e Embrapa realizaram a 3ª Exposição de Máquinas para a Agricultura Familiar e destacaram cisternas de placas para guardar água da chuva.",
+      "details": [
+        "Também foi firmado acordo até 2029 para fortalecer guardiões e feiras de sementes crioulas — reduzindo o custo de compra de sementes toda safra e preservando variedades mais adaptadas ao clima local.",
+        "O manejo de palhada sobre o solo foi apresentado como solução barata para dois extremos: segurar umidade em dias quentes e secos e impedir que a chuva forte compacte ou lave a terra fértil."
+      ],
+      "takeaway": "Boa tecnologia no sítio não precisa ser cara: guardar água da chuva em cisterna e manter palhada cobrindo a terra protege a raiz tanto no calor quanto no aguaceiro.",
+      "url": "https://www.embrapa.br/busca-de-noticias/-/noticia/150979838/agroecologia-2026-celebra-pioneiros-e-firma-acordo-para-a-conservacao-de-sementes",
+      "source_lang": "pt"
+    },
+    {
+      "id": "mg-mudas",
+      "tags": ["brasil", "agua"],
+      "badge": "🌳 Minas Gerais • Apoio ao Produtor",
+      "badgeClass": "badge-ok",
+      "date": "10/12/2026 • Agência Minas",
+      "title": "Minas Gerais entrega 300 mil mudas para proteção de nascentes e fortalecimento de sítios familiares",
+      "body": "A Secretaria de Agricultura de Minas Gerais e parceiros anunciaram a entrega de 300 mil mudas florestais voltadas a produtores rurais e agricultura familiar, além da ampliação de kits de feiras livres.",
+      "details": [
+        "O objetivo é recuperar áreas ao redor de nascentes e córregos — o que garante água mais firme na seca dos próximos anos — e facilitar a venda direta em feiras municipais.",
+        "Kits de feira e chamadas públicas para agricultura familiar costumam ser divulgados diretamente pelas prefeituras e escritórios locais da Emater-MG."
+      ],
+      "takeaway": "Vale dar uma passada no escritório local da Emater-MG em Divinópolis: boa parte das entregas de mudas, orientações técnicas e programas para agricultura familiar sai direto por lá.",
+      "url": "https://www.agenciaminas.mg.gov.br/noticia/secretaria-de-estado-de-agricultura-e-parceiros-vao-entregar-300-mil-mudas-florestais-a-produtores-rurais",
+      "source_lang": "pt"
+    },
+    {
+      "id": "quenia-abacate",
+      "tags": ["mundo", "agua"],
+      "badge": "🥑 Abacate • Quênia",
+      "badgeClass": "badge-ok",
+      "date": "28/12/2026 • Resumo traduzido (China Daily)",
+      "title": "Pequenos produtores de abacate se juntam em cooperativa e montam empacotadora própria",
+      "body": "Na região de Gatanga (Quênia), pequenos produtores de abacate organizaram uma cooperativa e investiram em uma casa de embalagem própria para vender direto para mercados de melhor preço.",
+      "details": [
+        "Antes da cooperativa, cada produtor vendia sozinho e aceitava o preço imposto por atravessadores na porteira. Unindo o volume de dezenas de sítios pequenos, eles conseguiram selecionar, padronizar por tamanho e negociar direto com compradores maiores.",
+        "O cuidado simples na colheita — tirar o fruto firme, com tesoura e sem machucar a casca — foi o ponto que mais reduziu descarte e aumentou o pagamento por caixa."
+      ],
+      "takeaway": "Mesmo em propriedade menor, caprichar no padrão da fruta (colhida firme com cabinho) e somar volume com vizinhos da região aumenta muito o poder de venda.",
+      "url": "https://www.chinadaily.com.cn/a/202612/29/WS6b330ba2e4b03ebf851a4e8a.html",
+      "source_lang": "en"
+    },
+    {
+      "id": "fao-desidratacao",
+      "tags": ["mundo", "agua"],
+      "badge": "🍈 Frutas • Prêmio FAO",
+      "badgeClass": "badge-warn",
+      "date": "02/12/2026 • Resumo traduzido (FAO / ONU)",
+      "title": "Serviço compartilhado de desidratação salva colheita de frutas de pequenos agricultores",
+      "body": "Premiada pela FAO neste mês de dezembro, uma iniciativa no Quênia criou um modelo de desidratação sob demanda para evitar que pequenos produtores percam frutas que amadurecem rápido demais.",
+      "details": [
+        "Quando a colheita vem toda junta, o preço cai e parte da fruta estraga antes de vender. Com secagem compartilhada, o produtor transforma o excedente em produto que dura meses e vende fora da safra.",
+        "Na mesma premiação global da FAO, uma iniciativa brasileira do Ceará também recebeu destaque por fortalecer a rede local de alimentos da agricultura familiar."
+      ],
+      "takeaway": "Quando mamão ou outras frutas amadurecerem tudo de uma vez, transformar o excedente em fruta seca, polpa congelada ou doce caseiro evita prejuízo.",
+      "url": "https://www.fao.org/newsroom/detail/fao-innovation-award-2026-recognizes-moroccan-company-using-ai-to-improve-crop-health/en",
+      "source_lang": "en"
+    },
+    {
+      "id": "irrigacao-solar",
+      "tags": ["mundo", "agua"],
+      "badge": "☀️ Água • Irrigação Solar",
+      "badgeClass": "badge-info",
+      "date": "2026 • Resumo traduzido (IWMI / IFPRI)",
+      "title": "Produtores adotam bomba solar compartilhada e gotejamento para cortar gasto de água pela metade",
+      "body": "Em experiências documentadas em 2026 com pequenos produtores de milho e hortaliças, sistemas solares ligados a gotejamento reduziram o consumo de água entre 35% e 55%.",
+      "details": [
+        "Em vez de cada chácara comprar uma bomba cara, alguns agricultores adquiriram bombas solares e passaram a fornecer água sob demanda para vizinhos por um valor mensal baixo.",
+        "Com água garantida sem depender de diesel ou conta de luz pesada, os sítios conseguiram colher justamente na entressafra seca, quando o preço na feira costuma subir bem mais."
+      ],
+      "takeaway": "Na hora de pensar em irrigação para a seca de 2027, gotejamento com energia solar (ou rateado entre vizinhos) paga a conta muito mais rápido do que bomba a diesel ou conta de luz alta.",
+      "url": "https://www.ifpri.org/blog/irrigation-as-a-service-expanding-water-access-for-smallholder-and-women-farmers/",
+      "source_lang": "en"
+    }
+  ]
+}
