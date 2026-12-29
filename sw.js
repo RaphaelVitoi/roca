@@ -1,8 +1,9 @@
-const CACHE_NAME = 'roca-v3';
+const CACHE_NAME = 'roca-v4';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './data/edicao.json',
+  './data/jornal_diario.json',
   './manifest.webmanifest',
   './icon.svg'
 ];

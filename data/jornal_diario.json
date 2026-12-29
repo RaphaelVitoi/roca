@@ -1,0 +1,187 @@
+{
+  "updated_at": "2026-12-29T12:02:02-03:00",
+  "date_label": "29/12/2026",
+  "time_label": "12:02",
+  "sections": [
+    {
+      "id": "agricultura",
+      "label": "Agricultura",
+      "emoji": "🌾",
+      "badge": "🌾 Agricultura",
+      "badgeClass": "badge-ok",
+      "items": [
+        {
+          "id": "agricultura-plantio-de-soja-chega-a-96-no-br",
+          "title": "Plantio de soja chega a 96% no Brasil, mas avanço ainda é desigual; veja estados que lideram",
+          "summary": "Destaque de Agricultura publicado por Canal Rural. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "Canal Rural",
+          "date": "29/12/2026",
+          "scope": "Brasil",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRU9NTzFGWXExTDNzUWFuVlRyZTdIU1dzamUyM0IzeGhaRWFqOHdIOFRENFZYR01ZRGpLWlRQLUxBdXJiTlVIRzJyUjhTemlNckRFdUZMV0FmTmJMUmZ3N2hsVy1FYlpScFlaclNNR2dTZ2RhNms0ZEJqcElnZk02UmtHb2RRb1BOalBvVnNDYkp2MzNrWWR2NXVLRlJ6V0NISm5mTDJPcHdiNHFWUVRBMDdpY3FEX01UVWxzVnJRU0kwMEZHYVBqSGNFazI?oc=5"
+        },
+        {
+          "id": "agricultura-calor-extremo-conab-projeta-1816",
+          "title": "Calor extremo: Conab projeta 181,6 mi de toneladas de soja no Brasil",
+          "summary": "Destaque de Agricultura publicado por band.com.br. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "band.com.br",
+          "date": "29/12/2026",
+          "scope": "Brasil",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa1FNZzEtOG10SXMtM3dfT1ZOTDNMekhyUVV6YjFFeGdZX3dNdC0tRGZwaDJGaTNCTkRVTUwyaUNsRG92bzRqZ0QtNW1mTjlaUE16djExbmc4SF9COXJNOUw0N1l2ekJOLUh6UnR3N1lYOFhta1VhY2lzdUhmbzU4MHAzdTNlWlBvOVV6cngyaU4xc1JiRTJmWjhFMVRYZjUyQ0tMZ2p4TWg1dw?oc=5"
+        },
+        {
+          "id": "agricultura-exportaes-de-caf-de-mg-caem-116",
+          "title": "Exportações de café de MG caem 11,6% em 2026, mas produto segue liderando vendas do agronegócio",
+          "summary": "Destaque de Agricultura publicado por G1. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "G1",
+          "date": "29/12/2026",
+          "scope": "Brasil",
+          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQOXVCQXlnT0lqOW5XYUQxcGMxV2hwTXhmRUVHRlhYRE9UdXM3N1hybzhIbkp0bXNoOUJQRjlaT1hxSEo3ZXIzSU5MV0pESkYwSDcyX1FnVVJhTEhXcmNGQUZ3NmhYb1V1OWVvbllYVElWRk5EWElIcU05QzNwQS1tV3NLVWd5enJQeXAtUi0wOW5zNmRzaTFoUXIwNDRTMm80UThpUjdxcnNBc0N4Ul9nYklKc3dtRVNQQ3dvWUZjM0lEdXNDcVZqZWNMNFkwV2xjNURta3VsNGtrTVpwelNNNkhhcGQ0UHB0RW5FZ0RHcVlraTDSAYICQVVfeXFMTUZWZF9PZUoya1FwUkxjWWsyTjVrTkVfWHR0QnFFd29WNzJyWHgyYUEzRTBkb1ZSNENHZ0ZqQTlQd2tNM3YwZ3hFZHFPeWI1ZmFXNTFjeHd4OVhUYnZxS2dHVnZycWdvNVJxVFp0WmpPYzRHRE1wYUt5OS14anotVUJFNms1NVdkbklEa1RaQ01VUjVoVk9HSmZzYnlWcVhnZy1lZjY1dV9hNmJyUFBBZmk3ZFEzTldmdk9lcXBVRTcxMC1xcEU0cGRFaTRwQzJ0bzN3dnFkdG5QNzE0TmN1cGdWM3FkREVuOVFrZmRUbkV1QTA4UjFKVXpDdTZDNDFoWS1n?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "politica",
+      "label": "Política",
+      "emoji": "🏛️",
+      "badge": "🏛️ Política",
+      "badgeClass": "badge-info",
+      "items": [
+        {
+          "id": "politica-alcolumbre-promulga-reajustes-sa",
+          "title": "Alcolumbre promulga reajustes salariais de servidores do Judiciário, MPU, Senado e TCU",
+          "summary": "Destaque de Política publicado por CNN Brasil. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "CNN Brasil",
+          "date": "29/12/2026",
+          "scope": "Brasil",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaDVuVlFoTVRvbV9FYl9LQkZGMjEtaDlWV0xOWjRvd1JNb2p6blhncWRQNmo4STgwSnh5NGJzZjRmNHQ3TWNTOXVsWGxjUTdXUEtnLVYxZUdQRDY1RkJtV19udjJDbmtmV295eVZhcThtMVIybXQ3OWpOZGpKZE1IWlhpN3RodFhYeEpudGZFSEt6Q3NrRFBneFF6Q2dBd0htUVk5NE5Mb2piY09NcS1GcUdaaVZsSHJTMlhFalBfRjY?oc=5"
+        },
+        {
+          "id": "politica-fachin-prope-mudanas-nas-regras",
+          "title": "Fachin propõe mudanças nas regras do STF",
+          "summary": "Destaque de Política publicado por G1. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "G1",
+          "date": "29/12/2026",
+          "scope": "Brasil",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSjNwdU1qVU9uaEZpQTNFS3BRYXRmVTY3OVl3Y25wMVNXR191dXc5ckEtelcyeW90QzJsOXZUOEJuVC1JTU40ZUtzUjhiTjRjVnpoVEJES0FlemNaYlljeEJwVTBJOHE2cklBT1JPajdJV1BUUVRTYjBTamJ3dnRReGtobnVFcndKYTQxOTdOeGZZR3Zwd3hrekRUNV83Z9IBrAFBVV95cUxQZGNpdmFralpldU5wbGRmM21zVzFGb2hVQVkway0zeGZ1YnZZNXRaTVUtLWFpU3M2NVFidWVBR1ZlaEV3X0dOamEzQU5WSTZoUG1aV1Jxd0ozU0M0aHN4cngtS1d5TVRwMTFBWGN2cDJ1SUlOOHNhamQ1VWdJblBXLUt6czFCQmFmM1NKVzJuVjhqVVVGMGtycHpuOHpWazNFd0JRTjBtbFNPNnRl?oc=5"
+        },
+        {
+          "id": "politica-trump--o-presidente-dos-eua-que",
+          "title": "Trump é o presidente dos EUA que mais atacou fora da 2ª Guerra",
+          "summary": "Destaque de Política publicado por Folha de S.Paulo. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "Folha de S.Paulo",
+          "date": "29/12/2026",
+          "scope": "Exterior",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbHRaaVpBTWlJNmVNSF9TZEVrczdvZEdoTWh2RlpWMkZkT3dvSlMxSkNUa3FtVzZnaDhrczFzNUlCRWM5SFl5QXJ5UWVxclVlNVVtRUp1aWVDS0JLQlZ3c0FYY3pmSGwyNnpXdUlKNWxhYWUxNXUtUlFjajI0VzNGMDNtWlFkbVQ2cVVVc3ZkWXVNT3ZuakYxWTRncWxic3dFM3dDYVQ0VUdCN0VBalFVeFBR?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "futebol",
+      "label": "Futebol",
+      "emoji": "⚽",
+      "badge": "⚽ Futebol",
+      "badgeClass": "badge-ok",
+      "items": [
+        {
+          "id": "futebol-cruzeiro-ter-economia-milionria",
+          "title": "Cruzeiro terá economia milionária com novo empréstimo de Gabigol",
+          "summary": "Destaque de Futebol publicado por Terra. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "Terra",
+          "date": "29/12/2026",
+          "scope": "",
+          "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOelhDSXJteWVUQW5iQ0pyYzJJOHVJd0daSXltLV9Iejg4OGg3VFFRMlVwOHlvX0pqUTBxdDY1WkdrUmRYeXkzc2Q5NlI5LWktS28zdVdrLWtsdExoNU1aOUN5WE93MDVuZlNkakNyYm9tblg0Rm1DNGtiVnFZRXJNbkVUZkxOZzZEYzVKWjhzcDA3Vkg1dy1BLS1UaXYzWUNDSFBVaHk3LURRSW5nYlZnOWVRRkFiZlFBR3BCenYtTy02R1J6RFhuTVp1cU9OSmlIOEVSUm8yMDB4d1lqeDhIMUxDUFVwVVptRjlDNE5pa0ZkclU1TWo4RFJkREQ?oc=5"
+        },
+        {
+          "id": "futebol-cruzeiro-oficializa-sada-de-mata",
+          "title": "Cruzeiro oficializa saída de Matías Viña, que retorna ao Flamengo",
+          "summary": "Destaque de Futebol publicado por ge. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "ge",
+          "date": "29/12/2026",
+          "scope": "",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPSm5Xeng0dXl5VlZEVGFhS3BXUGVOa09aTUpDQkhLTV9RT1dyZnBJakRTbkw0U3RPLWhiQUEzUlkwRTNfN3NMQnZTdVpnLUtzaXlzSDZfQmxKZUljN2xYSmxHNXZNVXREUHlyNHdUZnBjazVLa21zOUdmMXpldUQtbFBGSkFXbm9mTVZjLVRwcVpjV2R1NkRMXzZhdDRrVkVEM1JKU0U1ZkI1dDF0SlJZdEQxZnNTTkp6bTdOeE9n0gHMAUFVX3lxTE9RYzhfbWdKX2V5MXdxRGg0TU1INldNRk9tRFNxbmNuSkUwcENSVVdTZnlsVUtsTWYxQU4tY2RnWW1MOWNJaFktZ0tGUVBNYm0tN1dxNno0cGpuRUtyOXRCY2JkNW9QLWdyMUpDbWxrWVFWNkdmT2F0cDNiR3M0dDJnLXJybm5Dd2Y0a0hKSzlBTDV5eUotU1F6eDUyS1AtRWRZSWpfMXQxOGx4Yk1HdG9yZGs1WDFjdHR6NVdXb3pwVVg5bUx1VVVFUDNGXw?oc=5"
+        },
+        {
+          "id": "futebol-sem-acordo-por-renovao-cruzeiro",
+          "title": "Sem acordo por renovação, Cruzeiro se despede do lateral Viña",
+          "summary": "Destaque de Futebol publicado por O Tempo. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "O Tempo",
+          "date": "29/12/2026",
+          "scope": "",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVVJxZTZxSlN2Y3lHSFhqcW13Nkl0MzVNTzF3a2JaNzdxM2ljNjJQZmtqTWNCNlZSc24wQWs5cng0YWI0Sy14elRzNGNCdkl3WFd5dEZQbVlhVzRsSkh6Sjl3OS1kMDNMSUs0UUk2SE5zTUtObHFid0xMTkQ0NnZ2SVZ0WGg3bFdSLVhjZHM3X041Z1hoRW9GamhkRUhYdGJQY3NPMXFYcGU5UFhfbzZ2Y09Rbw?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "geopolitica",
+      "label": "Geopolítica",
+      "emoji": "🌍",
+      "badge": "🌍 Geopolítica",
+      "badgeClass": "badge-warn",
+      "items": [
+        {
+          "id": "geopolitica-janana-reunio-da-onu-sobre-ataqu",
+          "title": "Janaína: Reunião da ONU sobre ataque dos EUA a Cuba tem valor simbólico",
+          "summary": "Destaque de Geopolítica publicado por UOL Notícias. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "UOL Notícias",
+          "date": "29/12/2026",
+          "scope": "Mundo",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQSDlvR2REazFnYkNfZ2xycW54TWptWEV2Um02ZURIRUxJOEs1OTd4MlhqQzBqVXFhQkNfNFQ5N0U0TG9adld4VUR3WUVKc0VJOXNwMkdmZTFwa1JDYWIyOV9RdkphdXNGNTFFLVNkekFQcjRYdVVrNmRiQnE1UWVLZE1TOHIxQWFZalBUaW9QQVpheE9OZ1lyX3hXcUpJd0dZVWxUdnJOTTRZemlLMTg5bF9TdEpqQ0RHa00zQjRaYzdzS1FENmNJN0FDWWY3X3k3T05SZ2VfZ2E4MHlIekFncTdQTmFrUQ?oc=5"
+        },
+        {
+          "id": "geopolitica-onu-alerta-para-aumento-de-ataqu",
+          "title": "ONU alerta para aumento de ataques contra pessoas LGBTQ+ no mundo",
+          "summary": "Destaque de Geopolítica publicado por Agência Brasil. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "Agência Brasil",
+          "date": "29/12/2026",
+          "scope": "Mundo",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOVDJCZnRGN3lnMW9nOTBSTElGY1RMWXVLU3hWTkYwQkdpVlRmMmRaUkxpMnRFLW5ENFZrZEdCZjBGbnFLNXNDMGVIaXdmTlFzNHphNFp0X3FEYnpHUV9nVVUxa2dKOUd0YTQ3bFpMMGJ5TkQ3M0g1WDdRN0xTVUNYR3Q1NWNpaUY5RWU3UVdrOVN0bkc2UmIyV2NiZzVQZC1EVTRxVmo4dER2SXdFTmpXVmJkSTctVG9wZFJwNHlaUEljOXVOQWFOOFR3?oc=5"
+        },
+        {
+          "id": "geopolitica-anlise-reunio-da-onu-sobre-cuba",
+          "title": "Análise: Reunião da ONU sobre Cuba tem limitações, mas marca resistência de países-chave",
+          "summary": "Destaque de Geopolítica publicado por Valor Econômico. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "Valor Econômico",
+          "date": "29/12/2026",
+          "scope": "Mundo",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQbVRmRzZFTUNmQ3A1dGZoVUFLQXc2MVo2RVpZR0thbG9Kc1pIbXhQdG9WOVJ3cjBiX1hQemhveFNiYXktUVhwaHFVZGhLNXFWSHZZQUlIM0lyRnVuUWstMlZ3Y2Nzb20yeWtWOERfeUVFN1RrRG95c2hYLUNsbmpXMWJhNU9teTJwRVdQWnlvNW9jaDE3RjFZcU0wOXVHc2l5ZUVSYXNxX0xrRnlPd0pYcl9PZkd6bThmS3oyTjk4TWExV3pzSlVMMm5Zd1NsSUZLUzZfTE9xb3PSAecBQVVfeXFMUDhvakNmUU02ZEJxcWJIc1FIdGs5eU01bTdEODNhbE41MF9NUGxNTENsOGRyM3R2dUxUMm1vTXd5bFpzdFFfZ1VJVXVBclFQSFhJSUlsMUI2SlhlTHU3NEZNc0g1ZzhER19wNGFMRVlIUWN0WUJFXzdweVpCSW1IVFZPZllrS1hGbmtnUFN4Sno1b0JwWWpVeUFhbUJKU1ZSV3RfcmdZMEI3SG5uUDhWSk1zMjFpYUZwX3NjUU9OdDQ1cllJMEtpNmpTb09PQzA4OU5YTFktZnRuY01JNU1VUml1NU8zYTNR?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "curiosidades",
+      "label": "Curiosidades",
+      "emoji": "💡",
+      "badge": "💡 Curiosidades",
+      "badgeClass": "badge-info",
+      "items": [
+        {
+          "id": "curiosidades-quando-a-natureza-vira-infraestr",
+          "title": "Quando a natureza vira infraestrutura, as cidades ganham proteção contra o clima",
+          "summary": "Destaque de Curiosidades publicado por Estadão. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "Estadão",
+          "date": "28/12/2026",
+          "scope": "",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQamYxeHg3NE5HbmEtT25tMEYyR184b00xZ0g3c1Z2aTlmeXQ4V3pyeEFqcU1kaHl1QzE1ckJhWUJxWEFSX2M2TzZOU2dBNTh6UTlVdFFvOXAzOHptazUxSE1mdFFQS1NoQ01MQXQ1RmhXS2w5d0V0cklVeF9FVHFMTW96VFE2X2hMbm9yZUVIcHhDQnktWGdWRWxJYVZjMktKcWcxd2FSTDR6MHFLUURGNWIwU1pPZGJ5UDZwVEpBYnBBZw?oc=5"
+        },
+        {
+          "id": "curiosidades-5-destaques-da-astronomia-que-no",
+          "title": "5 destaques da astronomia que nos surpreenderam em 2026",
+          "summary": "Destaque de Curiosidades publicado por National Geographic Portugal. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "National Geographic Portugal",
+          "date": "28/12/2026",
+          "scope": "",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNODdRZFFDNGRFZXMwUjFVdUNPLTZKVkpTRE45ZjFicGE3ZWxZZmd3amc5SDRxeGJNT2swTzN4NlR4TjEzdXBXR3VOY2RHU0Y2eEVENDZtUDREMVoySzV6Z1JJMFdORHBQM3FXbHQ0RkIxSFR3a1hnaEFqWlJrN1ZFQTdITkM3UjgzcVZ4alFEa01fQjBYOHdYMEpHclJkVnZzQ2RtbXZR?oc=5"
+        },
+        {
+          "id": "curiosidades-turismo-natureza-vira-essencial",
+          "title": "Turismo: Natureza vira essencial para relaxar em viagens",
+          "summary": "Destaque de Curiosidades publicado por Portal Terra da Luz. Toque em “Ler na fonte” se quiser abrir a reportagem completa.",
+          "source": "Portal Terra da Luz",
+          "date": "28/12/2026",
+          "scope": "",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOd2dTeEJVN2FicmZuTVlSaE8zZE9oWXF4bHB3N3FUd0NUazRwTlhVTTlVZkNkaGVMUk5HX25ZS3RLem5ZNE5tQTF2X2NnTWliRUJzelpubmtVMWRuVF9aVUZzWnp6aFpxVzNoSExtaDJSc3NSMjZQc3ZJVml2U0ZtWlBBRGlMWlVFMFgxZzBMekZsOS1ZcWdSM3BCOHkwajhFYmU4Y0t1UVBLNGl6?oc=5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+name: Atualizar Jornal do Dia
+
+on:
+  schedule:
+    # Todo dia às 05h00 de Brasília (08h00 UTC)
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar-diario:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Gerar data/jornal_diario.json via RSS pt-BR
+        run: python scripts/atualizar_jornal_diario.py
+
+      - name: Validar JSON gerado
+        run: python -m json.tool data/jornal_diario.json > /dev/null
+
+      - name: Publicar edição do dia
+        run: |
+          if git diff --quiet data/jornal_diario.json; then
+            echo "Sem mudanças no Jornal do Dia."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jornal_diario.json
+          git commit -m "chore: atualiza Jornal do Dia"
+          git push

@@ -405,11 +405,11 @@
       display: none;
     }
 
-    /* Abas principais (2 abas grandes, contraste instantâneo sem lag de transição) */
+    /* Abas principais (3 abas grandes, contraste instantâneo sem lag de transição) */
     .main-nav {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
     }
     .main-tab {
       display: flex;
@@ -1206,10 +1206,13 @@
       }
     }
 
-    @media (max-width: 44rem) {
+    @media (max-width: 52rem) {
       .main-nav {
         grid-template-columns: 1fr;
       }
+    }
+
+    @media (max-width: 44rem) {
       .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1250,7 +1253,7 @@
     <header class="topbar">
       <div class="brand">
         <h1>Painel da Roça — Divinópolis (MG)</h1>
-        <p>Clima, milho, mamão, abacate e jornal dos pequenos produtores</p>
+        <p>Clima, roça, pequenos produtores e jornal diário</p>
       </div>
       <div class="top-actions">
         <span id="live-status" class="status-pill">Base INMET • 29/12/2026</span>
@@ -1279,6 +1282,13 @@
         <span class="main-tab-body">
           <span>Jornal dos Pequenos Produtores</span>
           <span class="main-tab-sub">Histórias práticas em MG e no mundo</span>
+        </span>
+      </button>
+      <button id="main-tab-diario" class="main-tab" data-tab="diario" type="button" role="tab" aria-selected="false" aria-controls="tab-diario" tabindex="-1">
+        <span class="main-tab-icon" aria-hidden="true">🗞️</span>
+        <span class="main-tab-body">
+          <span>Jornal do Dia</span>
+          <span class="main-tab-sub">Agro, Política, Futebol, Mundo e Curiosidades</span>
         </span>
       </button>
     </nav>
@@ -1508,11 +1518,41 @@
 
         <div id="peer-stories" class="peer-grid"></div>
       </div>
+
+      <!-- ABA 3: JORNAL DO DIA (atualizado diariamente) -->
+      <div id="tab-diario" class="tab-panel hidden" role="tabpanel" aria-labelledby="main-tab-diario">
+        <section class="newspaper-masthead" aria-labelledby="diario-titulo">
+          <div id="diario-kicker" class="masthead-kicker">Edição diária • Atualizado todo dia às 05h</div>
+          <h2 id="diario-titulo" class="masthead-title">Jornal do Dia</h2>
+          <p class="masthead-desc">
+            Filtro diário do que aconteceu de mais importante em <strong>Agricultura, Política, Futebol, Geopolítica e Curiosidades</strong> — sem precisar procurar. Começa no <strong>Resumo (5)</strong> com 1 destaque por assunto.
+          </p>
+          <div class="action-row">
+            <button id="btn-speak-diario" class="btn btn-primary speak-btn" type="button" data-speak-target="diario">
+              <span aria-hidden="true">🔊</span> Ouvir resumo do dia
+            </button>
+            <a id="btn-wa-diario" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">📲</span> Enviar resumo no WhatsApp
+            </a>
+          </div>
+          <div id="daily-filters" class="peer-filters" role="group" aria-label="Filtrar editorias do Jornal do Dia">
+            <button class="soil-chip active" data-daily-filter="resumo" type="button" aria-pressed="true"><span aria-hidden="true">⭐</span> Resumo (5)</button>
+            <button class="soil-chip" data-daily-filter="agricultura" type="button" aria-pressed="false"><span aria-hidden="true">🌾</span> Agricultura</button>
+            <button class="soil-chip" data-daily-filter="politica" type="button" aria-pressed="false"><span aria-hidden="true">🏛️</span> Política</button>
+            <button class="soil-chip" data-daily-filter="futebol" type="button" aria-pressed="false"><span aria-hidden="true">⚽</span> Futebol</button>
+            <button class="soil-chip" data-daily-filter="geopolitica" type="button" aria-pressed="false"><span aria-hidden="true">🌍</span> Geopolítica</button>
+            <button class="soil-chip" data-daily-filter="curiosidades" type="button" aria-pressed="false"><span aria-hidden="true">💡</span> Curiosidades</button>
+            <button class="soil-chip" data-daily-filter="todas" type="button" aria-pressed="false"><span aria-hidden="true">📋</span> Todas (15)</button>
+          </div>
+        </section>
+
+        <div id="daily-stories" class="peer-grid"></div>
+      </div>
     </main>
 
     <footer class="footer-note">
       <p><strong>Apoio em Minas Gerais e emergência:</strong> em caso de chuva muito forte, enxurrada ou risco de queda de árvore/encosta, ligue para a <strong>Defesa Civil: 199</strong>. Para assistência técnica, mudas e programas da agricultura familiar em Divinópolis, procure a <a class="footer-link" href="https://www.emater.mg.gov.br/" target="_blank" rel="noopener noreferrer">Emater-MG</a>.</p>
-      <p>Fontes: INMET, Open-Meteo, Conab, Embrapa, Agência Minas, Sistema MPA e FAO. As notícias e histórias são renovadas automaticamente toda segunda-feira.</p>
+      <p>Fontes: INMET, Open-Meteo, Conab, Embrapa, Agência Minas, Agência Brasil e portais jornalísticos brasileiros. O <strong>Jornal do Dia</strong> é renovado todo dia às 05h e o dos <strong>Pequenos Produtores</strong> toda segunda-feira.</p>
       <div id="install-help" class="install-help" hidden></div>
       <div class="footer-links">
         <button id="btn-install-footer" class="btn btn-subtle" type="button">
@@ -1532,6 +1572,7 @@
         theme: 'roca_theme_v1',
         weather: 'roca_weather_cache_v1',
         edition: 'roca_edicao_cache_v1',
+        daily: 'roca_diario_cache_v1',
         soilManual: 'roca_soil_manual_v1',
         notes: 'roca_notes_v1',
         crop: 'roca_crop_v1',
@@ -1852,12 +1893,40 @@
         { label: 'Sáb (02/01)', short: '02/01', min: 22, max: null, humMin: null, humMax: null, rainMm: null, rainProb: null, windMax: null, cond: 'Encoberto (INMET)', icon: '☁️', today: false }
       ];
 
+      const FALLBACK_DAILY = {
+        updated_at: '2026-12-29T12:02:00-03:00',
+        date_label: '29/12/2026',
+        time_label: '12:02',
+        sections: [
+          {
+            id: 'agricultura',
+            label: 'Agricultura',
+            emoji: '🌾',
+            badge: '🌾 Agricultura',
+            badgeClass: 'badge-ok',
+            items: [
+              {
+                id: 'ag-fallback',
+                title: 'Carregando notícias de Agricultura de hoje',
+                summary: 'Quando houver sinal de internet, o painel busca automaticamente os destaques mais recentes do dia.',
+                source: 'Painel da Roça',
+                date: '29/12/2026',
+                scope: 'Brasil',
+                url: 'https://raphaelvitoi.github.io/roca/'
+              }
+            ]
+          }
+        ]
+      };
+
       let forecast = BASE_FORECAST.slice();
       let isLiveMode = false;
       let currentEdition = FALLBACK_EDITION;
+      let currentDaily = FALLBACK_DAILY;
       let selectedCrop = 'milho';
       let selectedSoil = 'umido';
       let selectedPeerFilter = 'todos';
+      let selectedDailyFilter = 'resumo';
       let deferredInstallPrompt = null;
       let activeSpeakBtn = null;
 
@@ -2184,6 +2253,119 @@
           }
         } catch (e) {
           /* Mantém cache offline ou fallback embutido */
+        }
+      }
+
+      /* Jornal do Dia (Agricultura, Política, Futebol, Geopolítica, Curiosidades) */
+      function getDailySummaryItems() {
+        const sections = (currentDaily && Array.isArray(currentDaily.sections)) ? currentDaily.sections : [];
+        return sections
+          .filter((sec) => Array.isArray(sec.items) && sec.items.length > 0)
+          .map((sec) => ({ sec, item: sec.items[0] }));
+      }
+
+      function renderDailyNewspaper() {
+        const daily = currentDaily || FALLBACK_DAILY;
+        const sections = Array.isArray(daily.sections) ? daily.sections : [];
+        const totalCount = sections.reduce((acc, s) => acc + (Array.isArray(s.items) ? s.items.length : 0), 0);
+
+        const kicker = document.getElementById('diario-kicker');
+        if (kicker) {
+          kicker.textContent = `Edição diária de ${daily.date_label || 'hoje'}${daily.time_label ? ` • Atualizado às ${daily.time_label}` : ''}`;
+        }
+
+        const allBtn = document.querySelector('.soil-chip[data-daily-filter="todas"]');
+        if (allBtn) allBtn.innerHTML = `<span aria-hidden="true">📋</span> Todas (${totalCount})`;
+
+        const summaryPairs = getDailySummaryItems();
+        const resumoBtn = document.querySelector('.soil-chip[data-daily-filter="resumo"]');
+        if (resumoBtn) resumoBtn.innerHTML = `<span aria-hidden="true">⭐</span> Resumo (${summaryPairs.length})`;
+
+        // Link de WhatsApp com o resumo das 5 manchetes
+        const waBtn = document.getElementById('btn-wa-diario');
+        if (waBtn) {
+          const lines = summaryPairs.map(({ sec, item }) => `${sec.emoji} *${sec.label}:* ${item.title}`).join('\n');
+          const msg = `Jornal do Dia — ${daily.date_label || 'hoje'}\n\n${lines}\n\nLeia completo no Painel da Roça:\nhttps://raphaelvitoi.github.io/roca/`;
+          waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        }
+
+        // Selecionar itens conforme filtro ativo
+        let cards = [];
+        if (selectedDailyFilter === 'resumo') {
+          cards = summaryPairs;
+        } else if (selectedDailyFilter === 'todas') {
+          sections.forEach((sec) => {
+            (sec.items || []).forEach((item) => cards.push({ sec, item }));
+          });
+        } else {
+          const targetSec = sections.find((s) => s.id === selectedDailyFilter);
+          if (targetSec) {
+            (targetSec.items || []).forEach((item) => cards.push({ sec: targetSec, item }));
+          }
+        }
+
+        const container = document.getElementById('daily-stories');
+        if (!container) return;
+        if (!cards.length) {
+          container.innerHTML = '<p class="notes-empty">Nenhuma notícia disponível neste filtro agora. Toque em “Resumo”.</p>';
+          return;
+        }
+
+        container.innerHTML = cards.map(({ sec, item }) => {
+          const scopeLabel = item.scope ? ` • ${escapeHtml(item.scope)}` : '';
+          const waText = `${sec.emoji} ${sec.label} — ${daily.date_label || 'hoje'}\n\n${item.title}\nFonte: ${item.source}\n\nLeia no Painel da Roça:\nhttps://raphaelvitoi.github.io/roca/`;
+          const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+          const speakHtml = speechSupported
+            ? `<button class="btn btn-subtle speak-btn" type="button" data-daily-id="${escapeHtml(item.id)}" aria-pressed="false"><span aria-hidden="true">🔊</span> Ouvir</button>`
+            : '';
+          return `
+            <article class="peer-card">
+              <div class="news-meta">
+                <span class="badge ${escapeHtml(sec.badgeClass || 'badge-info')}">${escapeHtml(sec.badge || sec.label)}</span>
+                <span>${escapeHtml(item.date || daily.date_label || '')} • ${escapeHtml(item.source || '')}${scopeLabel}</span>
+              </div>
+              <h3 class="news-title">${escapeHtml(item.title || '')}</h3>
+              <p class="news-summary">${escapeHtml(item.summary || '')}</p>
+              <div class="action-row">
+                ${speakHtml}
+                <a class="btn btn-whatsapp" href="${waHref}" target="_blank" rel="noopener noreferrer">
+                  <span aria-hidden="true">📲</span> WhatsApp
+                </a>
+                <a class="btn btn-subtle" href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer">
+                  Ler na fonte ↗
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        if (speechSupported) {
+          container.querySelectorAll('[data-daily-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const pair = cards.find((c) => c.item.id === btn.dataset.dailyId);
+              if (!pair) return;
+              const speechText = `${pair.sec.label}. ${pair.item.title}. ${pair.item.summary}`;
+              toggleSpeak(speechText, btn);
+            });
+          });
+        }
+      }
+
+      async function loadDailyJson() {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch('./data/jornal_diario.json', { cache: 'no-cache', signal: ctrl.signal });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error('Falha ao carregar jornal diário');
+          const data = await res.json();
+          if (data && Array.isArray(data.sections) && data.sections.length > 0) {
+            currentDaily = data;
+            writeStorage(STORAGE_KEYS.daily, data);
+            renderDailyNewspaper();
+          }
+        } catch (e) {
+          /* Mantém cache offline ou fallback */
         }
       }
 
@@ -2647,6 +2829,11 @@
           currentEdition = savedEdition;
         }
 
+        const savedDaily = readStorage(STORAGE_KEYS.daily, null);
+        if (savedDaily && Array.isArray(savedDaily.sections) && savedDaily.sections.length > 0) {
+          currentDaily = savedDaily;
+        }
+
         const savedCrop = readStorage(STORAGE_KEYS.crop, 'milho');
         if (CROP_DATA[savedCrop]) selectedCrop = savedCrop;
 
@@ -2686,6 +2873,7 @@
           });
           document.getElementById('tab-roca').classList.toggle('hidden', target !== 'roca');
           document.getElementById('tab-jornal').classList.toggle('hidden', target !== 'jornal');
+          document.getElementById('tab-diario').classList.toggle('hidden', target !== 'diario');
           stopSpeaking();
         }
         document.querySelectorAll('.main-tab').forEach((btn) => {
@@ -2719,6 +2907,19 @@
           });
         });
 
+        document.querySelectorAll('.soil-chip[data-daily-filter]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            selectedDailyFilter = chip.dataset.dailyFilter;
+            document.querySelectorAll('.soil-chip[data-daily-filter]').forEach((c) => {
+              const on = c === chip;
+              c.classList.toggle('active', on);
+              c.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            stopSpeaking();
+            renderDailyNewspaper();
+          });
+        });
+
         const fontBtn = document.getElementById('btn-font');
         fontBtn.addEventListener('click', () => {
           const on = document.body.classList.toggle('large-text');
@@ -2736,6 +2937,20 @@
         });
 
         if (speechSupported) {
+          const speakDiarioBtn = document.getElementById('btn-speak-diario');
+          if (speakDiarioBtn) {
+            speakDiarioBtn.addEventListener('click', () => {
+              const pairs = getDailySummaryItems();
+              if (!pairs.length) return;
+              const speechLines = pairs.map(({ sec, item }, idx) => {
+                const prefix = idx === pairs.length - 1 ? 'E em' : 'Em';
+                return `${prefix} ${sec.label}: ${item.title}.`;
+              }).join(' ');
+              const intro = `Jornal do Dia, edição de ${(currentDaily && currentDaily.date_label) || 'hoje'}. `;
+              toggleSpeak(intro + speechLines, speakDiarioBtn);
+            });
+          }
+
           const speakSummaryBtn = document.getElementById('btn-speak-summary');
           speakSummaryBtn.addEventListener('click', () => toggleSpeak(getSummaryPlainText(), speakSummaryBtn));
 
@@ -2806,6 +3021,7 @@
 
         // Render inicial imediato
         renderEditionSections();
+        renderDailyNewspaper();
         renderNotes();
         const cached = readStorage(STORAGE_KEYS.weather, null);
         if (cached && Array.isArray(cached.days) && cached.days.length > 0) {
@@ -2816,9 +3032,10 @@
           updateWhatsAppSummaryLink();
         }
 
-        // Atualiza clima ao vivo e edição semanal em paralelo
+        // Atualiza clima ao vivo, edição semanal e jornal diário em paralelo
         fetchLiveWeather(false);
         loadEditionJson();
+        loadDailyJson();
 
         if ('serviceWorker' in navigator && location.protocol !== 'file:') {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
