@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T12:25:01-03:00",
+  "updated_at": "2026-12-29T12:27:03-03:00",
   "date_label": "29/12/2026",
-  "time_label": "12:25",
+  "time_label": "12:27",
   "sections": [
     {
       "id": "agricultura",
@@ -29,13 +29,13 @@
           "url": "https://www.canalrural.com.br/economia/agro-perde-202-mil-trabalhadores-em-tres-meses-aponta-ibge/"
         },
         {
-          "id": "agricultura-nao-sao-apenas-os-grandes-endivi",
-          "title": "Não são apenas os grandes: endividamento avança entre pequenos produtores rurais",
-          "summary": "Com 1.416 empresas do agronegócio em recuperação judicial e cerca de R$ 54,8 bilhões em operações inadimplentes no crédito rural direcionado à pessoa física, crise financeira no campo avança e ameaça a capacidade produtiva do...",
-          "source": "Compre Rural",
+          "id": "agricultura-ferramenta-gratuita-ajuda-produt",
+          "title": "Ferramenta gratuita ajuda produtor rural a planejar escala 5x2",
+          "summary": "Reorganizar equipes, garantir a continuidade das atividades no campo e dimensionar os custos com mão de obra estão entre os desafios dos produtores rurais diante das novas regras trabalhistas.",
+          "source": "Globo Rural",
           "date": "29/12/2026",
           "scope": "Brasil",
-          "url": "https://www.comprerural.com/nao-sao-apenas-os-grandes-endividamento-avanca-entre-pequenos-produtores-rurais/"
+          "url": "https://globorural.globo.com/conteudo-de-marca/a-forca-do-campo/noticia/2026/12/ferramenta-gratuita-ajuda-produtor-rural-a-planejar-escala-5x2.ghtml"
         }
       ]
     },
