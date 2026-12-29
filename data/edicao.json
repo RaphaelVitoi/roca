@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T12:25:25-03:00",
+  "updated_at": "2026-12-29T12:26:55-03:00",
   "edicao_label": "Semana de 29/12/2026",
   "enso": {
     "badge": "Forte (+2,3°C) • Bol. Dez/2026",
@@ -27,6 +27,24 @@
     {
       "badge": "🌽 Milho",
       "badgeClass": "badge-info",
+      "meta": "29/12/2026 • Canal Rural",
+      "title": "Ucrânia destina US$ 4,874 milhões para financiar produção agrícola",
+      "summary": "Programa de crédito com apoio estatal atendeu 267 empreendimentos e prevê empréstimos sem juros de até US$ 22,174 mil por produtor.",
+      "url": "https://www.canalrural.com.br/agricultura/ucrania-destina-us-4874-milhoes-para-financiar-producao-agricola/",
+      "lang": "pt"
+    },
+    {
+      "badge": "🌦️ Clima MG",
+      "badgeClass": "badge-warn",
+      "meta": "29/12/2026 • Globo Rural",
+      "title": "Feijão já subiu 40% por causa do El Niño",
+      "summary": "O consumidor acostumado a comer feijão todos os dias já reparou que o preço da leguminosa está pesando mais no bolso nos últimos meses.",
+      "url": "https://globorural.globo.com/agricultura/feijao/noticia/2026/12/feijao-ja-subiu-40percent-por-causa-do-el-nino.ghtml",
+      "lang": "pt"
+    },
+    {
+      "badge": "🌽 Milho",
+      "badgeClass": "badge-info",
       "meta": "29/12/2026 • Compre Rural",
       "title": "Bancos devem restringir crédito em 2027, mas produtor rural pode encontrar juros a partir de 3% ao ano",
       "summary": "Com o avanço da inadimplência e instituições financeiras mais rigorosas na concessão de empréstimos, ConsulttAgro, que já intermediou mais de R$ 700 milhões em crédito rural, apresenta alternativas de financiamento com juros a...",
@@ -40,24 +58,6 @@
       "title": "Plantio de soja chega a 96% no Brasil, mas avanço ainda é desigual; veja estados que lideram",
       "summary": "Oito estados já concluíram a semeadura, enquanto Pará e Maranhão seguem com os menores índices de plantio, segundo a Conab",
       "url": "https://www.canalrural.com.br/agricultura/plantio-de-soja-chega-a-96-no-brasil-mas-avanco-ainda-e-desigual-veja-estados-que-lideram/",
-      "lang": "pt"
-    },
-    {
-      "badge": "🌦️ Clima MG",
-      "badgeClass": "badge-warn",
-      "meta": "28/12/2026 • Sistema MPA (Divinópolis)",
-      "title": "Verão em Minas: calor agora e mais chuva até fevereiro de 2027",
-      "summary": "Painel El Niño com participação do INMET indica 79% de chance de intensidade muito forte até fevereiro. Destaque para bom armazenamento de água em grande parte de MG e importância de aproveitar janelas secas para colheita e plantio de milho.",
-      "url": "https://www.sistemampa.com.br/planeta-diario/verao-em-minas-chuva-calor-2027/",
-      "lang": "pt"
-    },
-    {
-      "badge": "🌽 Milho",
-      "badgeClass": "badge-info",
-      "meta": "28/12/2026 • Compre Rural",
-      "title": "Maior oferta pressiona cotações do milho no fechamento do ano",
-      "summary": "Mesmo com demanda interna firme, a oferta grande segura os preços do milho. Para o produtor menor, o ganho está em evitar perdas na lavoura (pragas e adubo lavado por chuva forte) e valorizar o milho verde e a venda local.",
-      "url": "https://www.comprerural.com/maior-oferta-pressiona-cotacoes-do-milho-mesmo-com-avanco-da-demanda-interna/",
       "lang": "pt"
     }
   ],
