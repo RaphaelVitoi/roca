@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T12:43:15-03:00",
-  "date_label": "29/12/2026",
-  "time_label": "12:43",
+  "updated_at": "2026-12-30T12:45:53-03:00",
+  "date_label": "30/12/2026",
+  "time_label": "12:45",
   "sections": [
     {
       "id": "agricultura",
@@ -11,31 +11,31 @@
       "badgeClass": "badge-ok",
       "items": [
         {
-          "id": "agricultura-faesp-articula-acoes-de-combate",
-          "title": "Faesp articula ações de combate a incêndios e melhoria das estradas rurais",
-          "summary": "Ampliar a proteção das propriedades rurais contra incêndios e melhorar as condições de acesso ao campo são os objetivos de duas iniciativas anunciadas pela Federação da Agricultura e Pecuária do Estado de São Paulo (Faesp).",
+          "id": "agricultura-oferta-restrita-de-cafes-de-qual",
+          "title": "Oferta restrita de cafés de qualidade deve influenciar preços em 2027, diz Cepea",
+          "summary": "O mercado de café deve iniciar 2027 atento às condições climáticas e às perspectivas para a safra brasileira 2027/28, de bienalidade baixa para o arábica.",
           "source": "Globo Rural",
-          "date": "29/12/2026",
+          "date": "30/12/2026",
           "scope": "Brasil",
-          "url": "https://globorural.globo.com/conteudo-de-marca/a-forca-do-campo/noticia/2026/12/faesp-articula-acoes-de-combate-a-incendios-e-melhoria-das-estradas-rurais.ghtml"
+          "url": "https://globorural.globo.com/agricultura/cafe/noticia/2026/12/oferta-restrita-de-cafes-de-qualidade-deve-influenciar-precos-em-2027-diz-cepea.ghtml"
         },
         {
-          "id": "agricultura-agro-perde-202-mil-trabalhadores",
-          "title": "Agro perde 202 mil trabalhadores em três meses, aponta IBGE",
-          "summary": "Ocupação nas atividades agropecuárias recuou 2,5% no trimestre encerrado em novembro, enquanto desemprego no Brasil atingiu mínima histórica de 5%",
+          "id": "agricultura-mapa-nomeia-62-aprovados-para-ca",
+          "title": "Mapa nomeia 62 aprovados para cargos na defesa agropecuária",
+          "summary": "Portaria publicada no Diário Oficial da União inclui agentes, técnicos de laboratório e auditores-fiscais com lotações em diferentes regiões do país.",
           "source": "Canal Rural",
-          "date": "29/12/2026",
+          "date": "30/12/2026",
           "scope": "Brasil",
-          "url": "https://www.canalrural.com.br/economia/agro-perde-202-mil-trabalhadores-em-tres-meses-aponta-ibge/"
+          "url": "https://www.canalrural.com.br/politica/mapa-nomeia-62-aprovados-para-cargos-na-defesa-agropecuaria-2/"
         },
         {
-          "id": "agricultura-nao-sao-apenas-os-grandes-endivi",
-          "title": "Não são apenas os grandes: endividamento avança entre pequenos produtores rurais",
-          "summary": "Com 1.416 empresas do agronegócio em recuperação judicial e cerca de R$ 54,8 bilhões em operações inadimplentes no crédito rural direcionado à pessoa física, crise financeira no campo avança e ameaça a capacidade produtiva do país",
-          "source": "Compre Rural",
-          "date": "29/12/2026",
+          "id": "agricultura-soja-opera-estavel-em-chicago-co",
+          "title": "Soja opera estável em Chicago com baixo volume de negociações",
+          "summary": "O preço da soja opera estável na bolsa de Chicago nesta quarta-feira (30/12). Os contratos com entrega para março de 2027 sobem 0,04%, cotados a US$ 12,62 o bushel.",
+          "source": "Globo Rural",
+          "date": "30/12/2026",
           "scope": "Brasil",
-          "url": "https://www.comprerural.com/nao-sao-apenas-os-grandes-endividamento-avanca-entre-pequenos-produtores-rurais/"
+          "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/soja-opera-estavel-em-chicago-com-baixo-volume-de-negociacoes.ghtml"
         }
       ]
     },
@@ -47,31 +47,31 @@
       "badgeClass": "badge-info",
       "items": [
         {
-          "id": "politica-lula-anuncia-kassab-em-cidades-e",
-          "title": "Lula anuncia Kassab em Cidades, e Fátima Bezerra na pasta de Mulheres",
-          "summary": "O presidente Luiz Inácio Lula da Silva anunciou neste sábado (26), durante live nas redes sociais, mais dois nomes que vão compor sua equipe de ministros a partir de 2027.",
+          "id": "politica-brasilia-tera-dois-pontos-facult",
+          "title": "Brasília terá dois pontos facultativos por causa da posse presidencial",
+          "summary": "Brasília terá ponto facultativo nos dias 4 e 5 de janeiro para os servidores públicos que atuam em órgãos e entidades da administração pública federal na Esplanada dos Ministérios , devido à preparação e à realização das...",
           "source": "Agência Brasil",
-          "date": "26/12/2026",
-          "scope": "Brasil",
-          "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-kassab-em-cidades-e-fatima-bezerra-na-pasta-de-mulheres"
-        },
-        {
-          "id": "politica-governo-propoe-avaliacao-de-r-54",
-          "title": "Governo propõe avaliação de R$ 547 bilhões em benefícios tributários",
-          "summary": "O governo federal pretende submeter os benefícios tributários a um sistema de monitoramento e avaliação periódica de resultados.",
-          "source": "Agência Brasil",
-          "date": "28/12/2026",
-          "scope": "Brasil",
-          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/governo-propoe-avaliacao-de-r-547-bilhoes-em-beneficios-tributarios"
-        },
-        {
-          "id": "politica-senado-autoriza-uso-de-cota-parl",
-          "title": "Senado autoriza uso de cota parlamentar para contratação de serviços de inteligência artificial",
-          "summary": "O presidente do Senado, Davi Alcolumbre (União-AP), autorizou os senadores a usar dinheiro público destinado ao pagamento de despesas do mandato para contratar serviços de inteligência artificial (IA) e de computação em nuvem.",
-          "source": "G1 Política",
           "date": "29/12/2026",
           "scope": "Brasil",
-          "url": "https://g1.globo.com/politica/noticia/2026/12/29/senado-autoriza-uso-de-cota-parlamentar-para-contratacao-de-servicos-de-inteligencia-artificial.ghtml"
+          "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/brasilia-tera-dois-pontos-facultativos-por-causa-da-posse-presidencial"
+        },
+        {
+          "id": "politica-deficit-do-governo-central-cai-5",
+          "title": "Déficit do Governo Central cai 55% em novembro",
+          "summary": "O Governo Central, formado pelo Tesouro Nacional, Previdência Social e Banco Central, registrou déficit primário de R$ 9,1 bilhões em novembro de 2026.",
+          "source": "Agência Brasil",
+          "date": "29/12/2026",
+          "scope": "Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/deficit-do-governo-central-cai-55-em-novembro"
+        },
+        {
+          "id": "politica-pt-vai-avaliar-abertura-de-proce",
+          "title": "PT vai avaliar abertura de processo disciplinar contra deputado acusado de transfobia após defesa de J.K. Rowling",
+          "summary": "Deputado estadual eleito Thiago Foltran (PT-PR) O PT do Paraná vai avaliar a abertura de um processo disciplinar contra o deputado estadual eleito Thiago Foltran (PT-PR) após declarações em defesa da escritora britânica J.K.",
+          "source": "G1 Política",
+          "date": "30/12/2026",
+          "scope": "Brasil",
+          "url": "https://g1.globo.com/pr/parana/noticia/2026/12/30/pt-parana-thiago-foltran-jk-rowling.ghtml"
         }
       ]
     },
@@ -83,31 +83,31 @@
       "badgeClass": "badge-ok",
       "items": [
         {
-          "id": "futebol-kesia-sena-renova-com-o-sao-paul",
-          "title": "Késia Sena renova com o São Paulo até 2029 e projeta novas conquistas",
-          "summary": "O São Paulo confirmou a renovação de contrato da atacante Késia Sena até 31 de dezembro de 2029, mantendo em evidência um dos nomes de Rondônia no futebol feminino nacional.",
+          "id": "futebol-corinthians-anuncia-saida-de-dud",
+          "title": "Corinthians anuncia saída de Duda Sampaio por valor recorde; meia defenderá clube dos EUA",
+          "summary": "O Corinthians anunciou nesta quarta-feira a saída da meio-campista Duda Sampaio.",
           "source": "ge",
-          "date": "29/12/2026",
+          "date": "30/12/2026",
           "scope": "",
-          "url": "https://ge.globo.com/ro/noticia/2026/12/29/kesia-sena-renova-com-o-sao-paulo-ate-2029-e-projeta-novas-conquistas.ghtml"
+          "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/30/corinthians-anuncia-saida-de-duda-sampaio-meia-defendera-clube-norte-americano.ghtml"
         },
         {
-          "id": "futebol-vina-retorna-ao-flamengo-mas-tem",
-          "title": "Viña retorna ao Flamengo, mas tem permanência incerta e será reavaliado por Joaquín Papa",
-          "summary": "Viña não chega a acordo com o Cruzeiro e deve voltar ao Flamengo",
+          "id": "futebol-irmao-de-diogenes-lamenta-morte",
+          "title": "Irmão de Diógenes lamenta morte de familiares após acidente com lancha em Búzios",
+          "summary": "Policia Civil confirma morte de Diógenes, goleiro do Santos O goleiro Isaac Soares, do sub-17 do Palmeiras, lamentou a morte dos familiares no acidente de lancha que causou a morte de quatro pessoas: Diógenes, goleiro do Santos e...",
           "source": "ge",
-          "date": "29/12/2026",
+          "date": "30/12/2026",
           "scope": "",
-          "url": "https://ge.globo.com/futebol/times/flamengo/noticia/2026/12/29/vina-retorna-ao-flamengo-mas-passara-por-reavaliacao-com-joaquin-papa-para-definir-futuro.ghtml"
+          "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/irmao-de-diogenes-lamenta-morte-de-familiares-apos-acidente-com-lancha-em-buzios.ghtml"
         },
         {
-          "id": "futebol-retrospectiva-palmeiras-sobressa",
-          "title": "Retrospectiva: Palmeiras sobressai na temporada e seleção decepciona",
-          "summary": "Qual a sua maior lembrança do futebol em 2026? Bruno Guimarães perdendo pênalti na Copa do Mundo masculina? O Flamengo campeão brasileiro pela 10ª vez? O Palmeiras tetracampeão da Copa Libertadores?",
+          "id": "futebol-futebol-feminino-2026-foi-de-nov",
+          "title": "Futebol feminino: 2026 foi de novos protagonistas e seleção irregular",
+          "summary": "O ano que antecede o da Copa do Mundo Feminina no Brasil foi histórico. A seleção brasileira colocou mais uma taça no armário, desta vez a primeira em um torneio da Federação Internacional de Futebol (Fifa).",
           "source": "Agência Brasil",
-          "date": "28/12/2026",
+          "date": "30/12/2026",
           "scope": "",
-          "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/retrospectiva-palmeiras-sobressai-na-temporada-e-selecao-decepciona"
+          "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/futebol-feminino-2026-foi-de-novos-protagonistas-e-selecao-irregular"
         }
       ]
     },
@@ -119,31 +119,31 @@
       "badgeClass": "badge-warn",
       "items": [
         {
-          "id": "geopolitica-conselho-de-seguranca-da-onu-se",
-          "title": "Conselho de Segurança da ONU se reúne para discutir ataque a Cuba",
-          "summary": "O Conselho de Segurança da Organização das Nações Unidas se reunirá nesta terça-feira (29), às 12h (horário de Brasília), após o ataque militar dos Estados Unidos a Cuba .",
+          "id": "geopolitica-papa-leao-xiv-pede-dialogo-urgen",
+          "title": "Papa Leão XIV pede diálogo urgente entre EUA e Cuba",
+          "summary": "O papa Leão XIV fez um apelo para que Estados Unidos e Cuba iniciem um diálogo urgente após os ataques militares do governo de Donald Trump ao país caribenho na última segunda-feira (28).",
           "source": "Agência Brasil",
-          "date": "29/12/2026",
+          "date": "30/12/2026",
           "scope": "Mundo",
-          "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/conselho-de-seguranca-da-onu-se-reune-para-discutir-ataque-cuba"
+          "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/papa-leao-xiv-pede-dialogo-urgente-entre-eua-e-cuba"
         },
         {
-          "id": "geopolitica-trump-anuncia-troca-de-14-mil-pr",
-          "title": "Trump anuncia troca de 1,4 mil prisioneiros entre Rússia e Ucrânia nos dias 30 e 31 de dezembro",
-          "summary": "O presidente dos EUA, Donald Trump, anunciou nesta terça-feira (29) uma troca de 1,4 mil prisioneiros de guerra entre Rússia e Ucrânia, que ocorrerá em Belarus nos dias 30 e 31 de dezembro.",
+          "id": "geopolitica-gucci-e-alvo-de-criticas-apos-ex",
+          "title": "Gucci é alvo de críticas após executivos dizerem que clientes foram 'roubados' e 'ordenhados como vacas'",
+          "summary": "A grife italiana Gucci e a Kering, grupo francês que controla a marca, são alvo de críticas após a divulgação de vídeos em que executivos das duas empresas dizem que clientes foram \"roubados\" e \"ordenhados como vacas\".",
           "source": "G1 Mundo",
-          "date": "29/12/2026",
+          "date": "30/12/2026",
           "scope": "Mundo",
-          "url": "https://g1.globo.com/mundo/noticia/2026/12/29/trump-anuncia-troca-de-14-mil-prisioneiros-entre-russia-e-ucrania-nos-dias-30-e-31-de-dezembro.ghtml"
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/30/gucci-executivos-criticas-clientes.ghtml"
         },
         {
-          "id": "geopolitica-eua-violaram-direito-internacion",
-          "title": "EUA violaram direito internacional em Cuba? Quais as consequências para Trump?",
-          "summary": "Professores de direito internacional dizem que ação militar não se enquadra nas exceções que permitem o uso da força; Congresso dos EUA também questiona operação.",
+          "id": "geopolitica-por-que-menino-de-11-anos-escolh",
+          "title": "Por que menino de 11 anos escolhido como líder budista na Mongólia provoca a ira da China",
+          "summary": "Em 2023, o Dalai Lama reconheceu publicamente a criança como a mais recente reencarnação de Bogd, a figura mais importante do budismo tibetano na Mongólia.",
           "source": "BBC News Brasil",
-          "date": "29/12/2026",
+          "date": "30/12/2026",
           "scope": "Mundo",
-          "url": "https://www.bbc.com/portuguese/articles/cmvgge379gp8o?at_medium=RSS&at_campaign=rss"
+          "url": "https://www.bbc.com/portuguese/articles/ck200lveqq22o?at_medium=RSS&at_campaign=rss"
         }
       ]
     },
@@ -164,22 +164,22 @@
           "url": "https://revistapesquisa.fapesp.br/ia-propoe-270-descobertas-em-biologia-ainda-por-comprovar/"
         },
         {
-          "id": "curiosidades-onda-de-calor-deve-se-prolongar",
-          "title": "Onda de calor deve se prolongar até 7 de janeiro; veja áreas afetadas",
-          "summary": "Onda de calor deve durar até sexta-feira A onda de calor que atinge boa parte do Brasil desde a semana do Natal deve persistir até pelo menos 7 de janeiro, segundo uma atualização da previsão divulgada pela Climatempo nesta...",
+          "id": "curiosidades-onda-de-calor-pode-levar-sp-a-re",
+          "title": "Onda de calor pode levar SP a recorde histórico de 38°C na tarde desta quarta; virada terá calor e risco de temporais no país",
+          "summary": "Frente fria deve aliviar o calor em parte do país nos primeiros dias de 2027",
           "source": "G1 Meio Ambiente",
-          "date": "29/12/2026",
+          "date": "30/12/2026",
           "scope": "",
-          "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/29/onda-de-calor-janeiro-areas-afetadas.ghtml"
+          "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/30/onda-de-calor-sp-recorde-virada-calor-e-risco-de-temporai.ghtml"
         },
         {
-          "id": "curiosidades-ministerio-reforca-combate-em-ar",
-          "title": "Ministério reforça combate em áreas que levam fumaça a Santarém",
-          "summary": "A partir desta terça-feira (29), seis aviões Air Tractor, usados no lançamento de água, passam a atuar no combate aos incêndios na Reserva Extrativista (Resex) Verde para Sempre, em Porto de Moz (PA), uma das principais origens...",
+          "id": "curiosidades-exposicao-ao-sol-exige-cuidados",
+          "title": "Exposição ao sol exige cuidados para evitar complicações; veja dicas",
+          "summary": "A exposição direta e excessiva ao sol em dias de altas temperaturas pode provocar consequências mais imediatas, como queimaduras, exaustão térmica, desidratação e insolação, além de efeitos de longo prazo, como indisposição...",
           "source": "Agência Brasil",
-          "date": "29/12/2026",
+          "date": "30/12/2026",
           "scope": "",
-          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/ministerio-reforca-combate-em-areas-que-levam-fumaca-santarem"
+          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/exposicao-ao-sol-exige-cuidados-para-evitar-complicacoes-veja-dicas"
         }
       ]
     }
