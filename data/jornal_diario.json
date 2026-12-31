@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T12:45:53-03:00",
-  "date_label": "30/12/2026",
-  "time_label": "12:45",
+  "updated_at": "2026-12-31T12:51:48-03:00",
+  "date_label": "31/12/2026",
+  "time_label": "12:51",
   "sections": [
     {
       "id": "agricultura",
@@ -11,31 +11,31 @@
       "badgeClass": "badge-ok",
       "items": [
         {
-          "id": "agricultura-oferta-restrita-de-cafes-de-qual",
-          "title": "Oferta restrita de cafés de qualidade deve influenciar preços em 2027, diz Cepea",
-          "summary": "O mercado de café deve iniciar 2027 atento às condições climáticas e às perspectivas para a safra brasileira 2027/28, de bienalidade baixa para o arábica.",
+          "id": "agricultura-soja-sobe-na-bolsa-de-chicago-ap",
+          "title": "Soja sobe na bolsa de Chicago após compras chinesas",
+          "summary": "O preço da soja opera em alta na bolsa de Chicago nesta quinta-feira (31/12). Os contratos com entrega para março de 2027 sobem 0,87%, cotados a US$ 12,71 o bushel.",
           "source": "Globo Rural",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "Brasil",
-          "url": "https://globorural.globo.com/agricultura/cafe/noticia/2026/12/oferta-restrita-de-cafes-de-qualidade-deve-influenciar-precos-em-2027-diz-cepea.ghtml"
+          "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/soja-sobe-na-bolsa-de-chicago-apos-compras-chinesas.ghtml"
         },
         {
-          "id": "agricultura-mapa-nomeia-62-aprovados-para-ca",
-          "title": "Mapa nomeia 62 aprovados para cargos na defesa agropecuária",
-          "summary": "Portaria publicada no Diário Oficial da União inclui agentes, técnicos de laboratório e auditores-fiscais com lotações em diferentes regiões do país.",
+          "id": "agricultura-brasil-abre-mercados-na-argelia",
+          "title": "Brasil abre mercados na Argélia, Namíbia, Gabão e Costa Rica",
+          "summary": "Novas autorizações envolvem feno, malte de cevada, ovos férteis, pintos de um dia e uvas frescas, segundo Mapa e MRE.",
           "source": "Canal Rural",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "Brasil",
-          "url": "https://www.canalrural.com.br/politica/mapa-nomeia-62-aprovados-para-cargos-na-defesa-agropecuaria-2/"
+          "url": "https://www.canalrural.com.br/economia/brasil-abre-mercados-na-argelia-namibia-gabao-e-costa-rica/"
         },
         {
-          "id": "agricultura-soja-opera-estavel-em-chicago-co",
-          "title": "Soja opera estável em Chicago com baixo volume de negociações",
-          "summary": "O preço da soja opera estável na bolsa de Chicago nesta quarta-feira (30/12). Os contratos com entrega para março de 2027 sobem 0,04%, cotados a US$ 12,62 o bushel.",
+          "id": "agricultura-morre-a-pecuarista-e-agronoma-an",
+          "title": "Morre a pecuarista e agrônoma Anna Luiza Sampaio",
+          "summary": "Morreu nesta quarta-feira (30/12) a pecuarista e agrônoma Anna Luiza Sampaio, aos 72 anos, no Rio de Janeiro (RJ), onde realizava tratamento de câncer. O velório deve acontecer em Pelotas (RS), sem data definida ainda.",
           "source": "Globo Rural",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "Brasil",
-          "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/soja-opera-estavel-em-chicago-com-baixo-volume-de-negociacoes.ghtml"
+          "url": "https://globorural.globo.com/pecuaria/boi/noticia/2026/12/morre-pecuarista-agronoma-anna-luiza-sampaio.ghtml"
         }
       ]
     },
@@ -56,22 +56,22 @@
           "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/brasilia-tera-dois-pontos-facultativos-por-causa-da-posse-presidencial"
         },
         {
-          "id": "politica-deficit-do-governo-central-cai-5",
-          "title": "Déficit do Governo Central cai 55% em novembro",
-          "summary": "O Governo Central, formado pelo Tesouro Nacional, Previdência Social e Banco Central, registrou déficit primário de R$ 9,1 bilhões em novembro de 2026.",
+          "id": "politica-desoneracao-da-gasolina-e-prorro",
+          "title": "Desoneração da gasolina é prorrogada até 31 de janeiro, com novo valor",
+          "summary": "O governo prorrogou até 31 de janeiro a desoneração dos tributos federais sobre a gasolina. De acordo com decreto publicado no Diário Oficial da União , o desconto teve redução de R$ 0,10 por litro.",
           "source": "Agência Brasil",
-          "date": "29/12/2026",
+          "date": "31/12/2026",
           "scope": "Brasil",
-          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/deficit-do-governo-central-cai-55-em-novembro"
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-da-gasolina-e-prorrogada-ate-31-de-janeiro-com-novo-valor"
         },
         {
-          "id": "politica-pt-vai-avaliar-abertura-de-proce",
-          "title": "PT vai avaliar abertura de processo disciplinar contra deputado acusado de transfobia após defesa de J.K. Rowling",
-          "summary": "Deputado estadual eleito Thiago Foltran (PT-PR) O PT do Paraná vai avaliar a abertura de um processo disciplinar contra o deputado estadual eleito Thiago Foltran (PT-PR) após declarações em defesa da escritora britânica J.K.",
+          "id": "politica-fachin-diz-que-confianca-do-povo",
+          "title": "Fachin diz que confiança do povo no Judiciário depende da conduta de magistrados, defende ética e regras claras de remuneração",
+          "summary": "O presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin, afirmou, em uma mensagem de fim de ano, que a confiança da sociedade no Judiciário \"depende da conduta de seus integrantes\" e da \"integridade na administração...",
           "source": "G1 Política",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "Brasil",
-          "url": "https://g1.globo.com/pr/parana/noticia/2026/12/30/pt-parana-thiago-foltran-jk-rowling.ghtml"
+          "url": "https://g1.globo.com/politica/noticia/2026/12/31/em-mensagem-de-fim-de-ano-fachin-diz-que-confianca-da-sociedade-no-judiciario-depende-da-conduta-de-juizes.ghtml"
         }
       ]
     },
@@ -83,31 +83,31 @@
       "badgeClass": "badge-ok",
       "items": [
         {
-          "id": "futebol-corinthians-anuncia-saida-de-dud",
-          "title": "Corinthians anuncia saída de Duda Sampaio por valor recorde; meia defenderá clube dos EUA",
-          "summary": "O Corinthians anunciou nesta quarta-feira a saída da meio-campista Duda Sampaio.",
+          "id": "futebol-com-bruno-samudio-e-nomes-do-sub",
+          "title": "Com Bruno Samudio e nomes do sub-17, Botafogo divulga inscritos na Copinha 2027; veja lista",
+          "summary": "O Botafogo divulgou, nesta quarta-feira, a lista de jogadores inscritos para a disputa da Copa São Paulo de Futebol Júnior em 2027.",
           "source": "ge",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "",
-          "url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/30/corinthians-anuncia-saida-de-duda-sampaio-meia-defendera-clube-norte-americano.ghtml"
+          "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/com-bruno-samudio-botafogo-divulga-lista-de-inscritos-na-copinha-2027-veja-nomes.ghtml"
         },
         {
-          "id": "futebol-irmao-de-diogenes-lamenta-morte",
-          "title": "Irmão de Diógenes lamenta morte de familiares após acidente com lancha em Búzios",
-          "summary": "Policia Civil confirma morte de Diógenes, goleiro do Santos O goleiro Isaac Soares, do sub-17 do Palmeiras, lamentou a morte dos familiares no acidente de lancha que causou a morte de quatro pessoas: Diógenes, goleiro do Santos e...",
+          "id": "futebol-quais-sao-as-pendencias-do-vasco",
+          "title": "Quais são as pendências do Vasco no mercado para 2027? Veja posições",
+          "summary": "Goiás desiste de vender Lucas Rodrigues para o Vasco O ano de 2027 se inicia nesta sexta-feira, e o Brasileirão já começa em menos de quatro semanas.",
           "source": "ge",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "",
-          "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/30/irmao-de-diogenes-lamenta-morte-de-familiares-apos-acidente-com-lancha-em-buzios.ghtml"
+          "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/31/quais-sao-as-pendencias-do-vasco-no-mercado-para-2027-veja-posicoes.ghtml"
         },
         {
-          "id": "futebol-futebol-feminino-2026-foi-de-nov",
-          "title": "Futebol feminino: 2026 foi de novos protagonistas e seleção irregular",
-          "summary": "O ano que antecede o da Copa do Mundo Feminina no Brasil foi histórico. A seleção brasileira colocou mais uma taça no armário, desta vez a primeira em um torneio da Federação Internacional de Futebol (Fifa).",
+          "id": "futebol-corpo-de-goleiro-do-santos-e-enc",
+          "title": "Corpo de goleiro do Santos é encontrado após acidente em Búzios",
+          "summary": "O corpo do goleiro Diógenes Vinicius da Silva, do Santos, foi encontrado na manhã desta quarta-feira (30), após buscas realizadas pelo Corpo de Bombeiros no mar de Búzios, onde ocorreu um acidente envolvendo duas lanchas na...",
           "source": "Agência Brasil",
           "date": "30/12/2026",
           "scope": "",
-          "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/futebol-feminino-2026-foi-de-novos-protagonistas-e-selecao-irregular"
+          "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/corpo-de-goleiro-do-santos-e-encontrado-apos-acidente-em-buzios"
         }
       ]
     },
@@ -119,31 +119,31 @@
       "badgeClass": "badge-warn",
       "items": [
         {
-          "id": "geopolitica-papa-leao-xiv-pede-dialogo-urgen",
-          "title": "Papa Leão XIV pede diálogo urgente entre EUA e Cuba",
-          "summary": "O papa Leão XIV fez um apelo para que Estados Unidos e Cuba iniciem um diálogo urgente após os ataques militares do governo de Donald Trump ao país caribenho na última segunda-feira (28).",
+          "id": "geopolitica-trump-impoe-tarifa-de-15-sobre-i",
+          "title": "Trump impõe tarifa de 15% sobre importações de cobre refinado",
+          "summary": "O presidente dos Estados Unidos , Donald Trump, impôs tarifa de 15% sobre as importações de cobre refinado a partir de 1º de janeiro, na tentativa de reduzir a dependência do país do abastecimento estrangeiro e expandir a...",
           "source": "Agência Brasil",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "Mundo",
-          "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/papa-leao-xiv-pede-dialogo-urgente-entre-eua-e-cuba"
+          "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado"
         },
         {
-          "id": "geopolitica-gucci-e-alvo-de-criticas-apos-ex",
-          "title": "Gucci é alvo de críticas após executivos dizerem que clientes foram 'roubados' e 'ordenhados como vacas'",
-          "summary": "A grife italiana Gucci e a Kering, grupo francês que controla a marca, são alvo de críticas após a divulgação de vídeos em que executivos das duas empresas dizem que clientes foram \"roubados\" e \"ordenhados como vacas\".",
+          "id": "geopolitica-viagem-no-tempo-37-voos-vao-deco",
+          "title": "'Viagem no tempo': 37 voos vão decolar em 2027 e pousar em 2026; entenda",
+          "summary": "Imagina poder comemorar a chegada de 2027 duas vezes? Segundo dados do AirNav Radar, site especializado em monitoramento aéreo, 37 voos têm decolagem prevista para 1º de janeiro de 2027 e pouso em 31 de dezembro de 2026.",
           "source": "G1 Mundo",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "Mundo",
-          "url": "https://g1.globo.com/mundo/noticia/2026/12/30/gucci-executivos-criticas-clientes.ghtml"
+          "url": "https://g1.globo.com/mundo/noticia/2026/12/31/viagem-no-tempo-37-voos-vao-decolar-em-2027-e-pousar-em-2026-entenda.ghtml"
         },
         {
-          "id": "geopolitica-por-que-menino-de-11-anos-escolh",
-          "title": "Por que menino de 11 anos escolhido como líder budista na Mongólia provoca a ira da China",
-          "summary": "Em 2023, o Dalai Lama reconheceu publicamente a criança como a mais recente reencarnação de Bogd, a figura mais importante do budismo tibetano na Mongólia.",
+          "id": "geopolitica-concordar-que-estou-cansada-seri",
+          "title": "'Concordar que estou cansada seria concordar que estou cansada de viver', diz Marina após ser preterida por Lula",
+          "summary": "Ex-ministra rebateu declaração do presidente de que estaria cansada de ocupar o cargo, agradeceu pelo apoio recebido durante o governo e deixou um alerta sobre o futuro da política ambiental brasileira.",
           "source": "BBC News Brasil",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "Mundo",
-          "url": "https://www.bbc.com/portuguese/articles/ck200lveqq22o?at_medium=RSS&at_campaign=rss"
+          "url": "https://www.bbc.com/portuguese/articles/c64gg9km0pkxo?at_medium=RSS&at_campaign=rss"
         }
       ]
     },
@@ -155,31 +155,31 @@
       "badgeClass": "badge-info",
       "items": [
         {
-          "id": "curiosidades-ia-propoe-270-descobertas-em-bio",
-          "title": "IA propõe 270 descobertas em biologia ainda por comprovar",
-          "summary": "Catálogo da Anthropic reúne ideias promissoras, mas ineditismo e relevância são incertos, avaliam pesquisadores brasileiros",
+          "id": "curiosidades-as-reportagens-mais-lidas-de-cad",
+          "title": "As reportagens mais lidas de cada edição",
+          "summary": "Carro voador, super El Niño, sinais precoces do Alzheimer e a matemática diante da IA estão entre os destaques do ano",
           "source": "Pesquisa FAPESP",
-          "date": "28/12/2026",
+          "date": "31/12/2026",
           "scope": "",
-          "url": "https://revistapesquisa.fapesp.br/ia-propoe-270-descobertas-em-biologia-ainda-por-comprovar/"
+          "url": "https://revistapesquisa.fapesp.br/as-reportagens-mais-lidas-de-cada-edicao/"
         },
         {
-          "id": "curiosidades-onda-de-calor-pode-levar-sp-a-re",
-          "title": "Onda de calor pode levar SP a recorde histórico de 38°C na tarde desta quarta; virada terá calor e risco de temporais no país",
-          "summary": "Frente fria deve aliviar o calor em parte do país nos primeiros dias de 2027",
+          "id": "curiosidades-reveillon-tera-calor-em-grande-p",
+          "title": "Réveillon terá calor em grande parte do Brasil e risco de chuva em algumas capitais; veja a previsão para a virada",
+          "summary": "O último dia de 2026 será marcado por temperaturas elevadas em grande parte do Brasil. A chegada de uma frente fria, porém, deve mudar as condições do tempo em áreas do Sul e do Sudeste nesta quinta-feira (31), aumentando a...",
           "source": "G1 Meio Ambiente",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "",
-          "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/30/onda-de-calor-sp-recorde-virada-calor-e-risco-de-temporai.ghtml"
+          "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/31/reveillon-tera-calor-em-grande-parte-do-brasil-e-risco-de-chuva-em-algumas-capitais-veja-a-previsao-para-a-virada.ghtml"
         },
         {
-          "id": "curiosidades-exposicao-ao-sol-exige-cuidados",
-          "title": "Exposição ao sol exige cuidados para evitar complicações; veja dicas",
-          "summary": "A exposição direta e excessiva ao sol em dias de altas temperaturas pode provocar consequências mais imediatas, como queimaduras, exaustão térmica, desidratação e insolação, além de efeitos de longo prazo, como indisposição...",
+          "id": "curiosidades-protesto-em-santarem-cobra-medid",
+          "title": "Protesto em Santarém cobra medidas urgentes contra queimadas e fumaça",
+          "summary": "Uma manifestação em frente à Prefeitura de Santarém, no oeste do Pará, cobra medidas urgentes das autoridades para combater queimadas e fumaça que há meses intoxicam a população local.",
           "source": "Agência Brasil",
           "date": "30/12/2026",
           "scope": "",
-          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/exposicao-ao-sol-exige-cuidados-para-evitar-complicacoes-veja-dicas"
+          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/protesto-em-santarem-cobra-medidas-urgentes-contra-queimadas-e-fumaca"
         }
       ]
     }
