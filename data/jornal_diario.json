@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T12:51:48-03:00",
-  "date_label": "31/12/2026",
-  "time_label": "12:51",
+  "updated_at": "2027-01-01T13:12:05-03:00",
+  "date_label": "01/01/2027",
+  "time_label": "13:12",
   "sections": [
     {
       "id": "agricultura",
@@ -11,31 +11,31 @@
       "badgeClass": "badge-ok",
       "items": [
         {
-          "id": "agricultura-soja-sobe-na-bolsa-de-chicago-ap",
-          "title": "Soja sobe na bolsa de Chicago após compras chinesas",
-          "summary": "O preço da soja opera em alta na bolsa de Chicago nesta quinta-feira (31/12). Os contratos com entrega para março de 2027 sobem 0,87%, cotados a US$ 12,71 o bushel.",
+          "id": "agricultura-vetos-de-lula-a-ldo-atingem-orca",
+          "title": "Vetos de Lula à LDO atingem orçamento e seguro rural",
+          "summary": "Os vetos do presidente Luiz Inácio Lula da Silva à Lei de Diretrizes Orçamentárias (LDO) de 2027 atingem diretamente o orçamento e os mecanismos de proteção do agronegócio, segundo a Confederação da Agricultura e Pecuária do...",
           "source": "Globo Rural",
-          "date": "31/12/2026",
+          "date": "01/01/2027",
           "scope": "Brasil",
-          "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/soja-sobe-na-bolsa-de-chicago-apos-compras-chinesas.ghtml"
+          "url": "https://globorural.globo.com/politica/noticia/2027/01/vetos-lula-ldo-atingem-orcamento-mecanismos-protecao-agro.ghtml"
         },
         {
-          "id": "agricultura-brasil-abre-mercados-na-argelia",
-          "title": "Brasil abre mercados na Argélia, Namíbia, Gabão e Costa Rica",
-          "summary": "Novas autorizações envolvem feno, malte de cevada, ovos férteis, pintos de um dia e uvas frescas, segundo Mapa e MRE.",
+          "id": "agricultura-el-nino-ameaca-safra-de-soja-e-p",
+          "title": "El Niño ameaça safra de soja e pode impulsionar preços em 2027",
+          "summary": "Irregularidade das chuvas e temperaturas elevadas preocupam produtores em meio à expectativa de forte demanda",
           "source": "Canal Rural",
-          "date": "31/12/2026",
+          "date": "01/01/2027",
           "scope": "Brasil",
-          "url": "https://www.canalrural.com.br/economia/brasil-abre-mercados-na-argelia-namibia-gabao-e-costa-rica/"
+          "url": "https://www.canalrural.com.br/agricultura/soja/el-nino-ameaca-safra-de-soja-e-pode-impulsionar-precos-em-2027/"
         },
         {
-          "id": "agricultura-morre-a-pecuarista-e-agronoma-an",
-          "title": "Morre a pecuarista e agrônoma Anna Luiza Sampaio",
-          "summary": "Morreu nesta quarta-feira (30/12) a pecuarista e agrônoma Anna Luiza Sampaio, aos 72 anos, no Rio de Janeiro (RJ), onde realizava tratamento de câncer. O velório deve acontecer em Pelotas (RS), sem data definida ainda.",
+          "id": "agricultura-de-onde-vem-a-agua-do-coco",
+          "title": "De onde vem a água do coco?",
+          "summary": "A água de coco não vem da chuva que entra pela casca, nem é armazenada no fruto por alguma abertura. Ela chega pela própria planta, que absorve água do solo pelas raízes e a transporta por tecidos vasculares até os frutos em...",
           "source": "Globo Rural",
-          "date": "31/12/2026",
+          "date": "01/01/2027",
           "scope": "Brasil",
-          "url": "https://globorural.globo.com/pecuaria/boi/noticia/2026/12/morre-pecuarista-agronoma-anna-luiza-sampaio.ghtml"
+          "url": "https://globorural.globo.com/agricultura/hortifruti/noticia/2027/01/de-onde-vem-a-agua-do-coco.ghtml"
         }
       ]
     },
@@ -56,22 +56,22 @@
           "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/brasilia-tera-dois-pontos-facultativos-por-causa-da-posse-presidencial"
         },
         {
-          "id": "politica-desoneracao-da-gasolina-e-prorro",
-          "title": "Desoneração da gasolina é prorrogada até 31 de janeiro, com novo valor",
-          "summary": "O governo prorrogou até 31 de janeiro a desoneração dos tributos federais sobre a gasolina. De acordo com decreto publicado no Diário Oficial da União , o desconto teve redução de R$ 0,10 por litro.",
+          "id": "politica-anac-prorroga-prazo-para-obras-n",
+          "title": "Anac prorroga prazo para obras no Aeroporto de Fernando de Noronha",
+          "summary": "A Agência Nacional de Aviação Civil (Anac) informou que aprovou a revisão do cronograma das obras de recuperação do pavimento do Aeroporto de Fernando de Noronha (PE).",
           "source": "Agência Brasil",
           "date": "31/12/2026",
           "scope": "Brasil",
-          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-da-gasolina-e-prorrogada-ate-31-de-janeiro-com-novo-valor"
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/anac-prorroga-prazo-para-obras-no-aeroporto-de-fernando-de-noronha"
         },
         {
-          "id": "politica-fachin-diz-que-confianca-do-povo",
-          "title": "Fachin diz que confiança do povo no Judiciário depende da conduta de magistrados, defende ética e regras claras de remuneração",
-          "summary": "O presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin, afirmou, em uma mensagem de fim de ano, que a confiança da sociedade no Judiciário \"depende da conduta de seus integrantes\" e da \"integridade na administração...",
+          "id": "politica-fux-propoe-acabar-com-turmas-do",
+          "title": "Fux propõe acabar com Turmas do STF, limitar decisões individuais de ministros e mudança nas regras de julgamentos",
+          "summary": "O ministro Luiz Fux, do Supremo Tribunal Federal (STF), apresentou uma proposta de reforma do Regimento Interno da Corte para limitar decisões individuais dos ministros, extinguir as Turmas e estabelecer novas regras para a...",
           "source": "G1 Política",
           "date": "31/12/2026",
           "scope": "Brasil",
-          "url": "https://g1.globo.com/politica/noticia/2026/12/31/em-mensagem-de-fim-de-ano-fachin-diz-que-confianca-da-sociedade-no-judiciario-depende-da-conduta-de-juizes.ghtml"
+          "url": "https://g1.globo.com/politica/noticia/2026/12/31/fux-propoe-acabar-com-turmas-do-stf-limitar-decisoes-individuais-de-ministros-e-mudanca-nas-regras-de-julgamentos.ghtml"
         }
       ]
     },
@@ -83,22 +83,22 @@
       "badgeClass": "badge-ok",
       "items": [
         {
-          "id": "futebol-com-bruno-samudio-e-nomes-do-sub",
-          "title": "Com Bruno Samudio e nomes do sub-17, Botafogo divulga inscritos na Copinha 2027; veja lista",
-          "summary": "O Botafogo divulgou, nesta quarta-feira, a lista de jogadores inscritos para a disputa da Copa São Paulo de Futebol Júnior em 2027.",
+          "id": "futebol-alnassr-x-alhilal-campeonato-sau",
+          "title": "Al-Nassr x Al-Hilal - Campeonato Saudita 2026/27 - Ao vivo - globoesporte.com",
+          "summary": "Campeonato Saudita 2026/27 no globoesporte.com - acompanhe tudo sobre Al-Nassr x Al-Hilal: escalação, informações sobre o jogo, fotos e muito mais",
           "source": "ge",
-          "date": "31/12/2026",
+          "date": "01/01/2027",
           "scope": "",
-          "url": "https://ge.globo.com/futebol/times/botafogo/noticia/2026/12/31/com-bruno-samudio-botafogo-divulga-lista-de-inscritos-na-copinha-2027-veja-nomes.ghtml"
+          "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/jogo/01-01-2027/al-nassr-sau-alhilal.ghtml"
         },
         {
-          "id": "futebol-quais-sao-as-pendencias-do-vasco",
-          "title": "Quais são as pendências do Vasco no mercado para 2027? Veja posições",
-          "summary": "Goiás desiste de vender Lucas Rodrigues para o Vasco O ano de 2027 se inicia nesta sexta-feira, e o Brasileirão já começa em menos de quatro semanas.",
+          "id": "futebol-sao-paulo-anuncia-a-contratacao",
+          "title": "São Paulo anuncia a contratação de Rafael Guanaes",
+          "summary": "O São Paulo anunciou a contratação do técnico Rafael Guanaes. O treinador assume o novo clube com contrato de duas temporadas.",
           "source": "ge",
-          "date": "31/12/2026",
+          "date": "01/01/2027",
           "scope": "",
-          "url": "https://ge.globo.com/futebol/times/vasco/noticia/2026/12/31/quais-sao-as-pendencias-do-vasco-no-mercado-para-2027-veja-posicoes.ghtml"
+          "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2027/01/01/sao-paulo-anuncia-a-contratacao-de-rafael-guanaes.ghtml"
         },
         {
           "id": "futebol-corpo-de-goleiro-do-santos-e-enc",
@@ -128,22 +128,22 @@
           "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado"
         },
         {
-          "id": "geopolitica-viagem-no-tempo-37-voos-vao-deco",
-          "title": "'Viagem no tempo': 37 voos vão decolar em 2027 e pousar em 2026; entenda",
-          "summary": "Imagina poder comemorar a chegada de 2027 duas vezes? Segundo dados do AirNav Radar, site especializado em monitoramento aéreo, 37 voos têm decolagem prevista para 1º de janeiro de 2027 e pouso em 31 de dezembro de 2026.",
+          "id": "geopolitica-jogador-brasileiro-arthur-sales",
+          "title": "Jogador brasileiro Arthur Sales, do Mamelodi Sundowns, morre após choque de cabeça em treino",
+          "summary": "Morre jogador Arthur Salles, do Mamelodi Sundowns, aos 24 anos",
           "source": "G1 Mundo",
-          "date": "31/12/2026",
+          "date": "01/01/2027",
           "scope": "Mundo",
-          "url": "https://g1.globo.com/mundo/noticia/2026/12/31/viagem-no-tempo-37-voos-vao-decolar-em-2027-e-pousar-em-2026-entenda.ghtml"
+          "url": "https://g1.globo.com/mundo/noticia/2027/01/01/jogador-brasileiro-arthur-sales-do-mamelodi-sundonws-morre.ghtml"
         },
         {
-          "id": "geopolitica-concordar-que-estou-cansada-seri",
-          "title": "'Concordar que estou cansada seria concordar que estou cansada de viver', diz Marina após ser preterida por Lula",
-          "summary": "Ex-ministra rebateu declaração do presidente de que estaria cansada de ocupar o cargo, agradeceu pelo apoio recebido durante o governo e deixou um alerta sobre o futuro da política ambiental brasileira.",
+          "id": "geopolitica-raul-castro-afirma-que-cuba-supe",
+          "title": "Raúl Castro afirma que Cuba 'superará os obstáculos', enquanto Trump diz que os Castros podem deixar o país",
+          "summary": "Raúl Castro faz primeira declaração desde ataque contra Havana; nos EUA, veículos de comunicação informaram que avaliações da inteligência americana concluíram que as armas cubanas não seriam capazes de atingir o país.",
           "source": "BBC News Brasil",
-          "date": "31/12/2026",
+          "date": "01/01/2027",
           "scope": "Mundo",
-          "url": "https://www.bbc.com/portuguese/articles/c64gg9km0pkxo?at_medium=RSS&at_campaign=rss"
+          "url": "https://www.bbc.com/portuguese/articles/cmgjj82nz1wyo?at_medium=RSS&at_campaign=rss"
         }
       ]
     },
@@ -164,22 +164,22 @@
           "url": "https://revistapesquisa.fapesp.br/as-reportagens-mais-lidas-de-cada-edicao/"
         },
         {
-          "id": "curiosidades-reveillon-tera-calor-em-grande-p",
-          "title": "Réveillon terá calor em grande parte do Brasil e risco de chuva em algumas capitais; veja a previsão para a virada",
-          "summary": "O último dia de 2026 será marcado por temperaturas elevadas em grande parte do Brasil. A chegada de uma frente fria, porém, deve mudar as condições do tempo em áreas do Sul e do Sudeste nesta quinta-feira (31), aumentando a...",
+          "id": "curiosidades-primeiro-dia-do-ano-tera-risco-d",
+          "title": "Primeiro dia do ano terá risco de temporais no Sudeste, e calor perde força no fim de semana; veja previsão",
+          "summary": "O primeiro dia de 2027 será marcado por calor intenso e risco de temporais em parte do Brasil. A frente fria que provocou chuvas fortes na Região Sul nos últimos dias avança pelo Sudeste nesta sexta-feira (1º), favorecendo a...",
           "source": "G1 Meio Ambiente",
-          "date": "31/12/2026",
+          "date": "01/01/2027",
           "scope": "",
-          "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/31/reveillon-tera-calor-em-grande-parte-do-brasil-e-risco-de-chuva-em-algumas-capitais-veja-a-previsao-para-a-virada.ghtml"
+          "url": "https://g1.globo.com/meio-ambiente/noticia/2027/01/01/primeiro-dia-do-ano-tera-risco-de-temporais-no-sudeste-e-calor-perde-forca-no-fim-de-semana-veja-previsao.ghtml"
         },
         {
-          "id": "curiosidades-protesto-em-santarem-cobra-medid",
-          "title": "Protesto em Santarém cobra medidas urgentes contra queimadas e fumaça",
-          "summary": "Uma manifestação em frente à Prefeitura de Santarém, no oeste do Pará, cobra medidas urgentes das autoridades para combater queimadas e fumaça que há meses intoxicam a população local.",
+          "id": "curiosidades-porto-alegre-decreta-situacao-de",
+          "title": "Porto Alegre decreta situação de emergência após temporal",
+          "summary": "A prefeitura de Porto Alegre decretou situação de emergência em razão do vendaval que atingiu a capital rio-grandense na última quarta-feira (30). A cidade registrou rajadas superiores a 100 quilômetros por hora (km/h).",
           "source": "Agência Brasil",
-          "date": "30/12/2026",
+          "date": "31/12/2026",
           "scope": "",
-          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/protesto-em-santarem-cobra-medidas-urgentes-contra-queimadas-e-fumaca"
+          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/porto-alegre-decreta-situacao-de-emergencia-apos-temporal"
         }
       ]
     }
