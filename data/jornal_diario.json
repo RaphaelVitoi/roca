@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01T13:12:05-03:00",
-  "date_label": "01/01/2027",
-  "time_label": "13:12",
+  "updated_at": "2027-01-02T11:55:34-03:00",
+  "date_label": "02/01/2027",
+  "time_label": "11:55",
   "sections": [
     {
       "id": "agricultura",
@@ -11,31 +11,31 @@
       "badgeClass": "badge-ok",
       "items": [
         {
-          "id": "agricultura-vetos-de-lula-a-ldo-atingem-orca",
-          "title": "Vetos de Lula à LDO atingem orçamento e seguro rural",
-          "summary": "Os vetos do presidente Luiz Inácio Lula da Silva à Lei de Diretrizes Orçamentárias (LDO) de 2027 atingem diretamente o orçamento e os mecanismos de proteção do agronegócio, segundo a Confederação da Agricultura e Pecuária do...",
+          "id": "agricultura-o-tomate-segue-caro-veja-como-co",
+          "title": "O tomate segue caro? Veja como comprar e conservar para evitar desperdício",
+          "summary": "Com o tomate ainda caro nas feiras e no setor de hortifrúti dos supermercados, cada parte desperdiçada do alimento representa dinheiro perdido para o consumidor brasileiro.",
           "source": "Globo Rural",
-          "date": "01/01/2027",
+          "date": "02/01/2027",
           "scope": "Brasil",
-          "url": "https://globorural.globo.com/politica/noticia/2027/01/vetos-lula-ldo-atingem-orcamento-mecanismos-protecao-agro.ghtml"
+          "url": "https://globorural.globo.com/agricultura/hortifruti/noticia/2027/01/o-tomate-segue-caro-veja-como-comprar-e-conservar-para-evitar-desperdicio.ghtml"
         },
         {
-          "id": "agricultura-el-nino-ameaca-safra-de-soja-e-p",
-          "title": "El Niño ameaça safra de soja e pode impulsionar preços em 2027",
-          "summary": "Irregularidade das chuvas e temperaturas elevadas preocupam produtores em meio à expectativa de forte demanda",
+          "id": "agricultura-os-desafios-da-politica-externa",
+          "title": "Os desafios da política externa brasileira para o agronegócio em 2027",
+          "summary": "Relação com Estados Unidos e União Europeia é repleta de desafios que requerem diplomacia, mas também firmeza institucional",
           "source": "Canal Rural",
-          "date": "01/01/2027",
+          "date": "02/01/2027",
           "scope": "Brasil",
-          "url": "https://www.canalrural.com.br/agricultura/soja/el-nino-ameaca-safra-de-soja-e-pode-impulsionar-precos-em-2027/"
+          "url": "https://www.canalrural.com.br/opiniao-noticias/os-desafios-da-politica-externa-brasileira-para-o-agronegocio-em-2027/"
         },
         {
-          "id": "agricultura-de-onde-vem-a-agua-do-coco",
-          "title": "De onde vem a água do coco?",
-          "summary": "A água de coco não vem da chuva que entra pela casca, nem é armazenada no fruto por alguma abertura. Ela chega pela própria planta, que absorve água do solo pelas raízes e a transporta por tecidos vasculares até os frutos em...",
+          "id": "agricultura-drink-de-maracuja-sem-alcool-e-o",
+          "title": "Drink de maracujá sem álcool é opção refrescante para começar o ano",
+          "summary": "Depois das celebrações de Ano-Novo, uma bebida gelada e fácil de preparar pode ser uma opção para o começo do ano. A receita leva poucos ingredientes, fica pronta em poucos minutos e ainda pode ser servida em taças decoradas com...",
           "source": "Globo Rural",
-          "date": "01/01/2027",
+          "date": "02/01/2027",
           "scope": "Brasil",
-          "url": "https://globorural.globo.com/agricultura/hortifruti/noticia/2027/01/de-onde-vem-a-agua-do-coco.ghtml"
+          "url": "https://globorural.globo.com/vida-na-fazenda/receitas/noticia/2027/01/drink-de-maracuja-sem-alcool-e-opcao-refrescante-para-comecar-o-ano.ghtml"
         }
       ]
     },
@@ -56,22 +56,22 @@
           "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/brasilia-tera-dois-pontos-facultativos-por-causa-da-posse-presidencial"
         },
         {
-          "id": "politica-anac-prorroga-prazo-para-obras-n",
-          "title": "Anac prorroga prazo para obras no Aeroporto de Fernando de Noronha",
-          "summary": "A Agência Nacional de Aviação Civil (Anac) informou que aprovou a revisão do cronograma das obras de recuperação do pavimento do Aeroporto de Fernando de Noronha (PE).",
+          "id": "politica-nova-regra-muda-destinacao-da-po",
+          "title": "Nova regra muda destinação da poupança para imóveis",
+          "summary": "A partir deste ano, entra em vigor um novo modelo de destinação dos recursos captados em depósitos de poupança para o financiamento imobiliário .",
           "source": "Agência Brasil",
-          "date": "31/12/2026",
+          "date": "02/01/2027",
           "scope": "Brasil",
-          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/anac-prorroga-prazo-para-obras-no-aeroporto-de-fernando-de-noronha"
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/nova-regra-muda-destinacao-da-poupanca-para-imoveis"
         },
         {
-          "id": "politica-fux-propoe-acabar-com-turmas-do",
-          "title": "Fux propõe acabar com Turmas do STF, limitar decisões individuais de ministros e mudança nas regras de julgamentos",
-          "summary": "O ministro Luiz Fux, do Supremo Tribunal Federal (STF), apresentou uma proposta de reforma do Regimento Interno da Corte para limitar decisões individuais dos ministros, extinguir as Turmas e estabelecer novas regras para a...",
+          "id": "politica-reforma-tributaria-veja-as-regra",
+          "title": "Reforma tributária: veja as regras para nano, microempreendedores, empresas do Simples e saiba quem precisa de CNPJ técnico",
+          "summary": "A reforma tributária sobre o consumo teve seu início adiado para março, quando começa efetivamente a cobrança da CBS do governo federal, com alíquota de 10,5%, e o IBS dos estados e municípios, com alíquota marginal neste ano.",
           "source": "G1 Política",
-          "date": "31/12/2026",
+          "date": "02/01/2027",
           "scope": "Brasil",
-          "url": "https://g1.globo.com/politica/noticia/2026/12/31/fux-propoe-acabar-com-turmas-do-stf-limitar-decisoes-individuais-de-ministros-e-mudanca-nas-regras-de-julgamentos.ghtml"
+          "url": "https://g1.globo.com/economia/noticia/2027/01/02/reforma-tributaria-veja-as-regras-para-nano-microempreendedores-empresas-do-simples-e-saiba-quem-precisa-de-cnpj-tecnico.ghtml"
         }
       ]
     },
@@ -83,31 +83,31 @@
       "badgeClass": "badge-ok",
       "items": [
         {
-          "id": "futebol-alnassr-x-alhilal-campeonato-sau",
-          "title": "Al-Nassr x Al-Hilal - Campeonato Saudita 2026/27 - Ao vivo - globoesporte.com",
-          "summary": "Campeonato Saudita 2026/27 no globoesporte.com - acompanhe tudo sobre Al-Nassr x Al-Hilal: escalação, informações sobre o jogo, fotos e muito mais",
+          "id": "futebol-arsenal-x-ipswich-campeonato-ing",
+          "title": "Arsenal x Ipswich - Campeonato Inglês 2026/27 - Ao vivo - globoesporte.com",
+          "summary": "Campeonato Inglês 2026/27 no globoesporte.com - acompanhe tudo sobre Arsenal x Ipswich: escalação, informações sobre o jogo, fotos e muito mais",
           "source": "ge",
-          "date": "01/01/2027",
+          "date": "02/01/2027",
           "scope": "",
-          "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-saudita/jogo/01-01-2027/al-nassr-sau-alhilal.ghtml"
+          "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/jogo/02-01-2027/Arsenal-ipswich-town.ghtml"
         },
         {
-          "id": "futebol-sao-paulo-anuncia-a-contratacao",
-          "title": "São Paulo anuncia a contratação de Rafael Guanaes",
-          "summary": "O São Paulo anunciou a contratação do técnico Rafael Guanaes. O treinador assume o novo clube com contrato de duas temporadas.",
+          "id": "futebol-brighton-deslancha-no-segundo-te",
+          "title": "Brighton deslancha no segundo tempo, vence United e é vice-líder da Premier League",
+          "summary": "Fantasma do Natal passado: United tem missão quase impossível contra o rebaixamento",
           "source": "ge",
-          "date": "01/01/2027",
+          "date": "02/01/2027",
           "scope": "",
-          "url": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2027/01/01/sao-paulo-anuncia-a-contratacao-de-rafael-guanaes.ghtml"
+          "url": "https://ge.globo.com/futebol/futebol-internacional/futebol-ingles/noticia/2027/01/02/brighton-deslancha-no-segundo-tempo-vence-united-e-e-vice-lider-da-premier-league.ghtml"
         },
         {
-          "id": "futebol-corpo-de-goleiro-do-santos-e-enc",
-          "title": "Corpo de goleiro do Santos é encontrado após acidente em Búzios",
-          "summary": "O corpo do goleiro Diógenes Vinicius da Silva, do Santos, foi encontrado na manhã desta quarta-feira (30), após buscas realizadas pelo Corpo de Bombeiros no mar de Búzios, onde ocorreu um acidente envolvendo duas lanchas na...",
+          "id": "futebol-campea-da-libertadores-byanca-br",
+          "title": "Campeã da Libertadores, Byanca Brasil se consagra Rainha da América",
+          "summary": "Campeã da Libertadores Feminina pelo Cruzeiro, Byanca Brasil foi a ganhadora do prêmio Rainha da América, organizado pelo jornal uruguaio El País .",
           "source": "Agência Brasil",
-          "date": "30/12/2026",
+          "date": "01/01/2027",
           "scope": "",
-          "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/corpo-de-goleiro-do-santos-e-encontrado-apos-acidente-em-buzios"
+          "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2027-01/campea-da-libertadores-byanca-brasil-se-consagra-rainha-da-america"
         }
       ]
     },
@@ -128,22 +128,22 @@
           "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado"
         },
         {
-          "id": "geopolitica-jogador-brasileiro-arthur-sales",
-          "title": "Jogador brasileiro Arthur Sales, do Mamelodi Sundowns, morre após choque de cabeça em treino",
-          "summary": "Morre jogador Arthur Salles, do Mamelodi Sundowns, aos 24 anos",
+          "id": "geopolitica-mojtaba-khamenei-o-que-faz-um-li",
+          "title": "Mojtaba Khamenei: o que faz um líder supremo do Irã?",
+          "summary": "Irã afirma que Líder Supremo está vivo O líder supremo do Irã, Mojtaba Khamenei, estava em um bunker atingido por um dos ataques lançados pelos Estados Unidos e por Israel contra o país nesta sexta-feira (1º), afirmou o...",
           "source": "G1 Mundo",
-          "date": "01/01/2027",
+          "date": "02/01/2027",
           "scope": "Mundo",
-          "url": "https://g1.globo.com/mundo/noticia/2027/01/01/jogador-brasileiro-arthur-sales-do-mamelodi-sundonws-morre.ghtml"
+          "url": "https://g1.globo.com/mundo/noticia/2027/01/02/mojtaba-khamenei-o-que-faz-um-lider-supremo-do-ira.ghtml"
         },
         {
-          "id": "geopolitica-raul-castro-afirma-que-cuba-supe",
-          "title": "Raúl Castro afirma que Cuba 'superará os obstáculos', enquanto Trump diz que os Castros podem deixar o país",
-          "summary": "Raúl Castro faz primeira declaração desde ataque contra Havana; nos EUA, veículos de comunicação informaram que avaliações da inteligência americana concluíram que as armas cubanas não seriam capazes de atingir o país.",
+          "id": "geopolitica-analise-trump-reacende-a-guerra",
+          "title": "Análise: Trump reacende a guerra com o Irã e se prepara para o confronto com o Congresso",
+          "summary": "O presidente lançou grandes ações militares em Cuba e no Irã poucos dias antes de os democratas assumirem o controle do Congresso, escreve Anthony Zurcher.",
           "source": "BBC News Brasil",
-          "date": "01/01/2027",
+          "date": "02/01/2027",
           "scope": "Mundo",
-          "url": "https://www.bbc.com/portuguese/articles/cmgjj82nz1wyo?at_medium=RSS&at_campaign=rss"
+          "url": "https://www.bbc.com/portuguese/articles/crkggqpkppv0o?at_medium=RSS&at_campaign=rss"
         }
       ]
     },
@@ -164,22 +164,22 @@
           "url": "https://revistapesquisa.fapesp.br/as-reportagens-mais-lidas-de-cada-edicao/"
         },
         {
-          "id": "curiosidades-primeiro-dia-do-ano-tera-risco-d",
-          "title": "Primeiro dia do ano terá risco de temporais no Sudeste, e calor perde força no fim de semana; veja previsão",
-          "summary": "O primeiro dia de 2027 será marcado por calor intenso e risco de temporais em parte do Brasil. A frente fria que provocou chuvas fortes na Região Sul nos últimos dias avança pelo Sudeste nesta sexta-feira (1º), favorecendo a...",
+          "id": "curiosidades-como-cidades-globais-se-preparam",
+          "title": "Como cidades globais se preparam para era de calor extremo",
+          "summary": "Pessoas se refrescam na fonte do Trocadéro, diante da Torre Eiffel, durante uma onda de calor em Paris, na França.",
           "source": "G1 Meio Ambiente",
-          "date": "01/01/2027",
+          "date": "02/01/2027",
           "scope": "",
-          "url": "https://g1.globo.com/meio-ambiente/noticia/2027/01/01/primeiro-dia-do-ano-tera-risco-de-temporais-no-sudeste-e-calor-perde-forca-no-fim-de-semana-veja-previsao.ghtml"
+          "url": "https://g1.globo.com/meio-ambiente/noticia/2027/01/02/cidades-globais-se-preparam-para-era-de-calor-extremo.ghtml"
         },
         {
-          "id": "curiosidades-porto-alegre-decreta-situacao-de",
-          "title": "Porto Alegre decreta situação de emergência após temporal",
-          "summary": "A prefeitura de Porto Alegre decretou situação de emergência em razão do vendaval que atingiu a capital rio-grandense na última quarta-feira (30). A cidade registrou rajadas superiores a 100 quilômetros por hora (km/h).",
+          "id": "curiosidades-rs-tera-novos-temporais-a-partir",
+          "title": "RS terá novos temporais a partir deste sábado, alerta Defesa Civil",
+          "summary": "O Rio Grande do Sul poderá registrar novos temporais a partir da tarde deste sábado (2), com possibilidade de queda de granizo, ventos fortes e chuva intensa em diferentes regiões.",
           "source": "Agência Brasil",
-          "date": "31/12/2026",
+          "date": "02/01/2027",
           "scope": "",
-          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/porto-alegre-decreta-situacao-de-emergencia-apos-temporal"
+          "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2027-01/rs-tera-novos-temporais-partir-deste-sabado-alerta-defesa-civil"
         }
       ]
     }
